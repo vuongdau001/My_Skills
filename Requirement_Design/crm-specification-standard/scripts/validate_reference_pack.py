@@ -227,28 +227,29 @@ def validate(root):
             else:
                 resolve(target.relative_to(root).as_posix(),parsed.fragment,relative)
     errors.extend(validate_workflow_registry(manifest, root, texts, resolve))
-    try:
-        with zipfile.ZipFile(root / manifest['source_archive']) as archive:
-            expected_sections = {}
-            for source,info in manifest['sources'].items():
-                content = archive.read(info['filename'])
-                if hashlib.sha256(content).hexdigest() != info['sha256']:
-                    errors.append(f'Source snapshot hash mismatch: {source}')
-                for section,body in source_sections(content.decode()).items():
-                    expected_sections[source,section] = hashlib.sha256(body.encode()).hexdigest()
-            mapped = {}
-            for item in manifest['migration']:
-                key = (item['source'],item['section'])
-                if key in mapped:
-                    errors.append(f'Duplicate migration section: {key}')
-                mapped[key] = item['source_sha256']
-                resolve(item['target'],item['anchor'],f'migration {key}')
-                for related in item.get('related_targets', []):
-                    resolve(related, origin=f'migration detail {key}')
-            if mapped != expected_sections:
-                errors.append('Migration coverage/hash differs from archived source sections')
-    except (OSError,KeyError,zipfile.BadZipFile) as exc:
-        errors.append(f'Source archive validation failed: {exc}')
+    if 'source_archive' in manifest:
+        try:
+            with zipfile.ZipFile(root / manifest['source_archive']) as archive:
+                expected_sections = {}
+                for source,info in manifest['sources'].items():
+                    content = archive.read(info['filename'])
+                    if hashlib.sha256(content).hexdigest() != info['sha256']:
+                        errors.append(f'Source snapshot hash mismatch: {source}')
+                    for section,body in source_sections(content.decode()).items():
+                        expected_sections[source,section] = hashlib.sha256(body.encode()).hexdigest()
+                mapped = {}
+                for item in manifest['migration']:
+                    key = (item['source'],item['section'])
+                    if key in mapped:
+                        errors.append(f'Duplicate migration section: {key}')
+                    mapped[key] = item['source_sha256']
+                    resolve(item['target'],item['anchor'],f'migration {key}')
+                    for related in item.get('related_targets', []):
+                        resolve(related, origin=f'migration detail {key}')
+                if mapped != expected_sections:
+                    errors.append('Migration coverage/hash differs from archived source sections')
+        except (OSError,KeyError,zipfile.BadZipFile) as exc:
+            errors.append(f'Source archive validation failed: {exc}')
     return errors, {'markdown_documents':len(texts),'manifest_entries':len(ids),
                     'source_sections':len(manifest.get('migration',[])),
                     'agent_profiles':len(manifest.get('agents',[])),

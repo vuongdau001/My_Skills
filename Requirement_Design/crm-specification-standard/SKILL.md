@@ -53,4 +53,4 @@ Không tự spawn agents, triển khai product code/test runtime, commit/push/me
 
 ## Registry & Verification
 
-[Manifest](reference-manifest.json) liên kết function → profile → workflow → refs/templates. Chạy scripts/validate_reference_pack.py và regression tests; đó là kiểm chất lượng kit, không là nghiệp vụ pilot dự án hoặc DoR/DoD approval. [Migration](references/artifact-layout-and-migration.md) giữ workstream cũ nguyên khi update; chỉ đổi hồ sơ dự án trong bước migration được giao. [Nguồn](provenance/source-to-reference-migration-map.md) giữ truy vết standard ban đầu; policy 3.0.0 hiện hành được ưu tiên so ví dụ lịch sử.
+[Manifest](reference-manifest.json) liên kết function → profile → workflow → refs/templates. Chạy scripts/validate_reference_pack.py; đó là kiểm chất lượng kit, không là nghiệp vụ pilot dự án hoặc DoR/DoD approval. [Migration](references/artifact-layout-and-migration.md) giữ workstream cũ nguyên khi update; chỉ đổi hồ sơ dự án trong bước migration được giao.

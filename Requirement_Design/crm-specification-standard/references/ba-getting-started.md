@@ -141,9 +141,9 @@ Dev/TL làm rõ contract và cơ chế đạt postcondition khi lỗi/đồng th
 
 Khi chuẩn bị Story, chọn subset và pin shared model/rule revision; viết delta ở Story. Không sao chép toàn Epic. [Story S01–S12](story-specification-catalog.md) cho biết nội dung cần có; [phân rã/INVEST](backlog-hierarchy-and-decomposition.md) giúp kiểm kích thước và giá trị.
 
-Dev/QA lập kế hoạch: API/data, UI integration, verification có thể là checklist hoặc Task riêng nếu có nhu cầu giao đầu ra. [Ví dụ quyết định Task](examples/decomposition-and-task-decisions.md) giải thích cả hai cách. Task Done chưa chứng minh Story đáp ứng AC tích hợp.
+Dev/QA lập kế hoạch: API/data, UI integration, verification có thể là checklist hoặc Task riêng nếu có nhu cầu giao đầu ra. Task Done chưa chứng minh Story đáp ứng AC tích hợp.
 
-Review ghi findings, tác giả sửa bằng workflow authoring, rồi review lại revision. Chuẩn bị revision áp dụng và approval/merge theo [revision áp dụng/change control](revision-and-change-impact.md); kiểm DoR theo [gate](readiness-completion-and-approval-gates.md). Tạo draft, review đặc tả, revision áp dụng approval, đủ DoR và runtime acceptance là các kết luận riêng. [Walkthrough revision áp dụng → delivery](examples/spec-to-delivery-walkthrough.md) tiếp tục phần sau của bài học.
+Review ghi findings, tác giả sửa bằng workflow authoring, rồi review lại revision. Chuẩn bị revision áp dụng và approval/merge theo [revision áp dụng/change control](revision-and-change-impact.md); kiểm DoR theo [gate](readiness-completion-and-approval-gates.md). Tạo draft, review đặc tả, revision áp dụng approval, đủ DoR và runtime acceptance là các kết luận riêng.
 
 <a id="depth"></a>
 

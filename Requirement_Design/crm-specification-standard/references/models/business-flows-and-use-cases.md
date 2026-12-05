@@ -2,7 +2,7 @@
 
 Mã tài liệu **D01** · CRM Workflow Kit 2.0.0
 
-Dùng khi soạn E03, review hành vi hoặc phân bổ Story. Mỗi Epic sở hữu một Use Case `user-goal` theo [policy Epic](../epic-use-case-policy.md). Đầu ra gồm hồ sơ hành vi, inventory đường đi, refs và questions. [Mẫu Epic](../../assets/templates/epic-specification-template.md) và [ví dụ hoàn chỉnh](../examples/project-code-request-specification.md) minh họa cách ghi.
+Dùng khi soạn E03, review hành vi hoặc phân bổ Story. Mỗi Epic sở hữu một Use Case `user-goal` theo [policy Epic](../epic-use-case-policy.md). Đầu ra gồm hồ sơ hành vi, inventory đường đi, refs và questions. [Mẫu Epic](../../assets/templates/epic-specification-template.md) minh họa cách ghi.
 
 <a id="spec-d01"></a>
 

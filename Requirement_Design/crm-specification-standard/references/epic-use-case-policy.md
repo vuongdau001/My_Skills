@@ -35,8 +35,6 @@ Epic đã có `use_case.id` theo mẫu cũ vẫn đọc được với trace MOD
 3. Tạo revision mới cho hồ sơ hiện hành. Xác định consumer và evidence bị ảnh hưởng trước khi cập nhật bản canonical; Git chứa lịch sử đã commit. Review lại phạm vi chịu tác động và hạ trạng thái review phần thiếu evidence mới. Giữ câu hỏi chưa quyết cùng phạm vi ảnh hưởng và authority.
 4. Chạy lint và gate theo target. Ghi disposition từng Epic, trace nào chuyển, evidence nào giữ hoặc cần review lại. Nếu inventory rỗng, ghi số 0 và kiểm quy trình bằng fixture. Package rollback và khôi phục artifact là hai thao tác riêng. Dùng backup/receipt cho package, revision/consumer review cho artifact, lịch sử qua Git.
 
-[Xem ví dụ Project Code](examples/project-code-request-specification.md).
-
 ## Heading links, Unicode và chuyển đổi
 
 Heading mới dùng chữ thường/hoa theo nội dung và giữ ID nghiệp vụ; ưu tiên dạng `#### B02 Dữ liệu thiếu hoặc sai format`, không cần dấu trang trí giữa ID và tên. Dùng Unicode NFC cho chữ tiếng Việt, giữ nguyên dấu. Fragment theo quy ước GitHub-style của helper: chữ thường, bỏ dấu câu/markup, đổi dấu cách thành dấu gạch ngang và giữ chữ Unicode. URL literal Unicode hoặc mã hóa UTF-8 đều được kiểm sau khi decode và normalize NFC. Không tự bỏ dấu tiếng Việt hoặc đoán slug từ ID ngắn.
