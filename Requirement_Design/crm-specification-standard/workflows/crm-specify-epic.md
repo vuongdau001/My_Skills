@@ -1,6 +1,6 @@
 # Specify Epic
 
-ID: **crm-specify-epic** · CRM Workflow Kit 2.0.0 · 06/11/2026
+ID: **crm-specify-epic** · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 Function: **`crm-specify-epic`** · Agent: **[Requirements Analyst](../agents/profiles/crm-requirements-analyst.md)**  
 Supported targets: Epic  
@@ -29,6 +29,8 @@ Nếu scope Epic lấy từ function list hoặc đang đổi ranh giới, áp d
 Đọc target và refs trước khi chỉnh sửa. Đối soát scope/version với request, source/authority và previous records; hỏi lựa chọn khi có nhiều target hợp lý. Ghi input còn thiếu, phần bị chặn, owner nếu biết và next action. Tiếp tục phần độc lập; không tự điền expected behavior/policy để hoàn thiện đầu ra.
 
 Biên bản là input: đọc file trong thư mục nguồn đã khai ở workstream.sources; không tạo folder meeting hoặc Meeting record trong spec. Khi có meeting/chat/decision/assumption/constraint ảnh hưởng target, đọc [knowledge records](../references/knowledge-records-and-evidence.md), đối chiếu revision và dependency closure. Lấy nơi ghi từ artifact_paths trong context; [layout policy](../references/artifact-layout-and-migration.md) giữ tương thích config cũ. Chỉ author record trong scope đã giao; không suy discussion hoặc action item thành approval/product Task.
+
+Áp dụng [chuẩn hấp thụ vào Epic](../references/epic-specification-catalog.md#nội-dung-hiện-hành-và-hấp-thụ-hồ-sơ-tri-thức). Kết luận ASM cục bộ vào mục sở hữu, không DEC cầu nối. Giữ guard/invariant, quyền, state, commit/side effect, evidence và AC; E13 tách proposal khỏi solution đã chọn, E16 không changelog.
 
 ## Execution Steps
 

@@ -1,6 +1,6 @@
 # Assess Change
 
-ID: **crm-assess-change** · CRM Workflow Kit 1.4.0 · 03/11/2026
+ID: **crm-assess-change** · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 Function: **`crm-assess-change`** · Agent: **[Delivery Coordinator](../agents/profiles/crm-delivery-coordinator.md)**  
 Supported targets: Capability, Epic, Story, Task, Epic, Policy
@@ -26,6 +26,8 @@ Context chung: target/logical ID, selected scope, input revision/canonical locat
 Đọc target và refs trước khi chỉnh sửa. Đối soát scope/version với request, source/authority và previous records; hỏi lựa chọn khi có nhiều target hợp lý. Ghi input còn thiếu, phần bị chặn, owner nếu biết và next action. Tiếp tục phần độc lập; không tự điền expected behavior/policy để hoàn thiện đầu ra.
 
 Biên bản là input: đọc file trong thư mục nguồn đã khai ở workstream.sources; không tạo folder meeting hoặc Meeting record trong spec. Khi có meeting/chat/decision/assumption/constraint ảnh hưởng target, đọc [knowledge records](../references/knowledge-records-and-evidence.md), đối chiếu revision và dependency closure. Lấy nơi ghi từ artifact_paths trong context; [layout policy](../references/artifact-layout-and-migration.md) giữ tương thích config cũ. Chỉ author record trong scope đã giao; không suy discussion hoặc action item thành approval/product Task.
+
+Khi đánh giá chỉnh lý, dùng [review theo chủ đề](../references/requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề) để trình gói câu chữ đích, scope, mệnh đề/đích/hành động/lý do/consumer/AC/căn cứ còn thiếu. Tách duyệt tổ chức khỏi xác nhận nghiệp vụ. ASM có thể hấp thụ vào CAP/Epic/shared model/contract hoặc DEC hiện có; chưa tự áp dụng plan vào target.
 
 ## Execution Steps
 

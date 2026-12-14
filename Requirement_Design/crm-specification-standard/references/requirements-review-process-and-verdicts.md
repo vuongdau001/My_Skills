@@ -1,6 +1,6 @@
 # Quy trình review, evidence và điều kiện kết luận
 
-Mã tài liệu: **CRM-REVIEW** · Gói CRM 1.3.1 · 03/11/2026
+Mã tài liệu: **CRM-REVIEW** · Gói CRM 3.1.0 · 12/12/2026
 
 **Mục đích:** Xác định ai kiểm, kiểm phạm vi nào và được kết luận đến đâu.
 
@@ -153,3 +153,23 @@ Không lấy “AI review đạt” hoặc đủ số section làm gate duy nh�
 ## Record mức hoàn thiện tùy yêu cầu
 
 [Scoring guideline](definition-maturity-scoring.md) bổ sung chỉ số mức hoàn thiện phân tích 0–3 có evidence khi user yêu cầu. Đây là record riêng, không thêm review verdict hoặc bù trừ Q01–Q07; full/targeted review và hard gates ở trên giữ nguyên. Mức 3 cần review evidence, không tự nâng AI self-check; tính arithmetic không là semantic approval.
+
+## Review chỉnh lý theo chủ đề
+
+Áp dụng khi được giao chỉnh lý nhiều hồ sơ liên quan. Chủ đề nghiệp vụ là đơn vị xét duyệt, nhãn lỗi audit chỉ hỗ trợ tìm hồ sơ. Không bắt áp quy trình dài cho sửa nhỏ không đổi nghĩa; dùng lại xác nhận hợp lệ đúng nội dung/phạm vi/revision, không hỏi lại máy móc.
+
+1. Khảo sát nguồn, hồ sơ hiện hành, consumer và dependency; tách từng mệnh đề, giữ locator/evidence. Khảo sát liên nhóm để phát hiện giới hạn trước khi chốt.
+2. Phân tích bằng tình huống/counterexample: dữ liệu, quyền, trạng thái, thời điểm ghi, side effect và recovery; phân biệt guard với invariant. Chỉ rõ các cách hiểu và tác động, không chọn bên thắng theo ngày mới hơn.
+3. Trình bảng phân bổ sau; có thể kèm câu chữ đích dự kiến để người duyệt xem nội dung thật.
+
+| Mệnh đề và nguồn | Đích dự kiến | Giữ/tách/gộp/xóa | Lý do | Consumer và AC bị ảnh hưởng | Căn cứ còn thiếu/người cần xác nhận |
+|---|---|---|---|---|---|
+| Locator và revision thực | ID/path/mục sở hữu | Hành động đề xuất | Căn cứ tổ chức và tác động | Refs/revision và coverage cần đổi | Câu hỏi, scope bị chặn, authority nếu biết |
+
+4. Tách hai kết luận: người dùng được giao duyệt tổ chức/phạm vi; PO/BA/chủ sở hữu hoặc người có thẩm quyền thực tế xác nhận nghĩa nghiệp vụ. Một người có thể kiêm vai trò nếu có căn cứ; không mặc định người yêu cầu có quyền chốt mọi policy. Đồng ý gộp file không là xác nhận statement/rationale.
+5. Chốt câu chữ đích, phạm vi, evidence/authority, consumer/AC và điều kiện thực hiện của gói thay đổi trước khi chuyển sang authoring được giao. Review/check/assess không tự sửa target; lịch sử qua Git khi được giao commit. Không tự gửi câu hỏi cho người khác khi chưa được giao liên hệ.
+6. Tiếp tục phần độc lập, giữ rõ phần còn chờ và scope bị ảnh hưởng. ASM được đóng theo [nơi sở hữu kết luận](knowledge-records-and-evidence.md#đóng-assumption-theo-nơi-sở-hữu-kết-luận), không ép tạo DEC để hoàn thành checklist. Không xóa hồ sơ hỗn hợp trước khi mọi mệnh đề còn áp dụng có đích và mọi consumer được xử lý.
+
+Ưu tiên xét phụ thuộc mô hình/bất biến → vòng đời → cơ chế tự động → quyền → tích hợp → xử lý dữ liệu hàng loạt → chi tiết. Quyền/khả thi được kiểm xuyên suốt, thứ tự không ngăn đọc nguồn liên quan sớm. Không hardcode nhóm, số lượng DEC mục tiêu hoặc ID của một dự án.
+
+Kết quả hiện hành có thể được duyệt cách tổ chức nhưng còn thiếu xác nhận nghiệp vụ. Ghi hai sự kiện và evidence riêng; không tự nâng thành Ready. Không tạo approval field/gate mới hoặc report theo mỗi lần chạy; dùng review hiện hành theo target/scope hoặc chat khi chỉ được giao phân tích.

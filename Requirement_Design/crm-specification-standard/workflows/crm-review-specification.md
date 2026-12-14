@@ -1,6 +1,6 @@
 # Review Specification
 
-ID: **crm-review-specification** · CRM Workflow Kit 1.11.0 · 05/11/2026
+ID: **crm-review-specification** · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 Function: **`crm-review-specification`** · Agent: **[Quality Reviewer](../agents/profiles/crm-quality-reviewer.md)**  
 Supported targets: Capability, Epic, Story, Task
@@ -30,6 +30,8 @@ Khi review scope/allocation, dùng [checkpoint nguồn scope](../references/sour
 Đọc target và refs trước khi chỉnh sửa. Đối soát scope/version với request, source/authority và previous records; hỏi lựa chọn khi có nhiều target hợp lý. Ghi input còn thiếu, phần bị chặn, owner nếu biết và next action. Tiếp tục phần độc lập; không tự điền expected behavior/policy để hoàn thiện đầu ra.
 
 Biên bản là input: đọc file trong thư mục nguồn đã khai ở workstream.sources; không tạo folder meeting hoặc Meeting record trong spec. Khi có meeting/chat/decision/assumption/constraint ảnh hưởng target, đọc [knowledge records](../references/knowledge-records-and-evidence.md), đối chiếu revision và dependency closure. Lấy nơi ghi từ artifact_paths trong context; [layout policy](../references/artifact-layout-and-migration.md) giữ tương thích config cũ. Chỉ ghi findings/check record; không đổi record nguồn để qua gate. Lint --gate kiểm record obligations, không thay toàn bộ review/DoR hoặc authority.
+
+Khi chỉnh lý nhiều hồ sơ, thực hiện [review theo chủ đề](../references/requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề), bảng phân bổ từng mệnh đề và câu chữ đích. Tách duyệt tổ chức khỏi xác nhận nghiệp vụ, không tự sửa target. Kiểm đích hấp thụ ASM, evidence và mọi consumer thay vì bắt DEC.
 
 ## Execution Steps
 
@@ -65,7 +67,7 @@ Khi review có actor, thẩm quyền hoặc Decision/Assumption/Constraint, đ�
 
 Review minh họa theo [CRM-VISUAL-REVIEW](../references/review-visualization-standard.md): so source/render với flow/rule/permission/contract/AC; thử nhánh rủi ro và witness. Ghi finding có locator khi thiếu hoặc mâu thuẫn nghĩa, che gap hay ngầm thêm quyết định. Không đánh trượt chỉ vì thiếu diagram nếu bảng/text đã đủ rõ; parse/render và semantic review là các kiểm khác nhau. Chỉ ghi record/findings, không tự sửa target.
 
-Khi review DEC/ASM/CST hoặc dependency của chúng, kiểm [cấu trúc/current-state policy](../references/knowledge-records-and-evidence.md#record-current-state): template đủ mục, prose và metadata cùng state/revision, evidence đúng statement hiện hành, không có timeline/statement cũ cạnh tranh. Kiểm source/Git revision đúng pin khi cần audit; helper không tự đọc commit cũ để đóng stale-reference. Chỉ ghi findings.
+Khi review DEC/ASM/CST hoặc dependency của chúng, kiểm [cấu trúc/current-state policy](../references/knowledge-records-and-evidence.md#record-current-state): template đủ mục, prose và metadata cùng nội dung/revision, không state cho schema 3, evidence đúng statement hiện hành, không có timeline/statement cũ cạnh tranh. Kiểm source/Git revision đúng pin khi cần audit; helper không tự đọc commit cũ để đóng stale-reference. Chỉ ghi findings.
 
 Kiểm [phân cấp Markdown](../references/artifact-writing-standard.md#13-phân-cấp-thị-giác-bằng-markdown-thuần) trong scope review: heading phản ánh cấu trúc, item có mã/tên rõ, hành vi khác gap và trace không che kết quả. Ghi witness cụ thể khi khó đọc/mất nghĩa; không đánh giá bằng số bullet/separator và không sửa target trong lượt review.
 

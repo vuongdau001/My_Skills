@@ -5,7 +5,7 @@ description: "Soạn và review đặc tả CRM Capability/Epic/Story, solution,
 
 # CRM Workflow Kit
 
-Phiên bản **3.0.0**. Một public skill, 10 function nội bộ; không giả lập slash commands.
+Phiên bản **3.1.0**. Một public skill, 10 function nội bộ; không giả lập slash commands.
 
 ## Installation and Admin Requests
 
@@ -21,7 +21,7 @@ Cài/nâng cấp đọc [BOOTSTRAP](BOOTSTRAP.md) và [INSTALL](INSTALL.md). Pyt
 2. Capability dùng CAP-CRM IDs, C01–C08. Epic sở hữu một user-goal Use Case E03 theo [use-case policy](references/epic-use-case-policy.md), E01–E16. Story S01–S12; Task tùy nhu cầu. Một Epic không mặc định là một Bounded Context.
 3. Function list/WBS/estimation cần [scope checkpoint](references/source-scope-and-decomposition-checkpoint.md). Giữ ID nguồn, giải thích allocation/parent; không ép một dòng nguồn thành Epic.
 4. Author dùng [writing standard](references/artifact-writing-standard.md), [visual review](references/review-visualization-standard.md) khi phù hợp và [metadata](assets/templates/artifact-metadata-template.md). Trả lời tiếng Việt rõ, giữ thuật ngữ tech/DDD và ID. Links có nhãn có nghĩa, heading Unicode NFC; không tạo bản đọc phụ mặc định.
-5. DEC/ASM/CST mới theo [knowledge records](references/knowledge-records-and-evidence.md), schema 3 không state; meeting notes chỉ là input. ASM được xác nhận thì chuyển DEC, cập nhật consumer rồi xóa ASM khi được giao. Source không tự là approval.
+5. DEC/ASM/CST mới theo [knowledge records](references/knowledge-records-and-evidence.md), schema 3 không state; meeting notes chỉ là input. ASM được xác minh thì phân bổ kết luận về đúng CAP/Epic/shared model/contract hoặc DEC; không bắt tạo DEC mới. Chỉ xóa khi evidence và mọi dependency đã được xử lý. Source không tự là approval.
 6. Có UI thì dùng [Prototype](references/prototype-workflow-and-epic-gate.md), đối chiếu spec hai chiều và walkthrough trong scope. Không lấy mockup làm signed contract.
 7. Sau author chạy lint. Gate readiness kiểm cấu trúc/evidence closure, không thay authority/semantic/runtime verdict. Review/check chỉ sửa kết quả của mình, không sửa target. Sửa target bằng workflow tác giả riêng.
 8. Thay đổi nội dung đã dùng cần crm-assess-change, kiểm consumer/revision/evidence. Chuyển profile vẫn là self-check; không giả independent review, approval, QA hoặc Business acceptance.
@@ -54,3 +54,9 @@ Không tự spawn agents, triển khai product code/test runtime, commit/push/me
 ## Registry & Verification
 
 [Manifest](reference-manifest.json) liên kết function → profile → workflow → refs/templates. Chạy scripts/validate_reference_pack.py; đó là kiểm chất lượng kit, không là nghiệp vụ pilot dự án hoặc DoR/DoD approval. [Migration](references/artifact-layout-and-migration.md) giữ workstream cũ nguyên khi update; chỉ đổi hồ sơ dự án trong bước migration được giao.
+
+## Chuẩn hồ sơ và duyệt chủ đề — 3.1.0
+
+DEC giữ quyết định hiện hành, lý do có căn cứ, phạm vi và căn cứ; metadata cuối, không timeline/options đã bỏ. Theo [knowledge records](references/knowledge-records-and-evidence.md), ASM xác minh xong có thể đi thẳng vào CAP/Epic/shared model/contract hoặc hồ sơ hiện có; không bắt DEC mới. Cập nhật evidence và mọi consumer trước khi xóa, giữ phần chưa xác minh.
+
+CAP/Epic giữ một nơi định nghĩa cho nội dung sở hữu và ref chính sách dùng chung; không đưa chi tiết màn hình lên CAP hoặc ép mọi shared rule thành DEC. Chỉnh lý nhiều hồ sơ dùng [review theo chủ đề](references/requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề), tách duyệt tổ chức khỏi xác nhận nghiệp vụ. Không tự áp dụng vào spec khi chỉ update package; schema, 10 functions và C01–C08/E01–E16 giữ nguyên.

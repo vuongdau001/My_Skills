@@ -1,6 +1,6 @@
 # Define Capability
 
-ID: **crm-define-capability** · CRM Workflow Kit 2.0.1 · 06/11/2026
+ID: **crm-define-capability** · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 Function: **`crm-define-capability`** · Agent: **[Requirements Analyst](../agents/profiles/crm-requirements-analyst.md)**  
 Supported targets: Capability
@@ -38,6 +38,8 @@ Với hai đầu ra ứng viên, trả kết quả phân loại trong phản h�
 Đọc target và refs trước khi chỉnh sửa. Đối soát scope/version với request, source/authority và previous records; hỏi lựa chọn khi có nhiều target hợp lý. Ghi input còn thiếu, phần bị chặn, owner nếu biết và next action. Tiếp tục phần độc lập; không tự điền expected behavior/policy để hoàn thiện đầu ra.
 
 Biên bản là input: đọc file trong thư mục nguồn đã khai ở workstream.sources; không tạo folder meeting hoặc Meeting record trong spec. Khi có meeting/chat/decision/assumption/constraint ảnh hưởng target, đọc [knowledge records](../references/knowledge-records-and-evidence.md), đối chiếu revision và dependency closure. Lấy nơi ghi từ artifact_paths trong context; [layout policy](../references/artifact-layout-and-migration.md) giữ tương thích config cũ. Chỉ author record trong scope đã giao; không suy discussion hoặc action item thành approval/product Task.
+
+Áp dụng [chuẩn nội dung CAP](../references/capability-specification-catalog.md#nội-dung-hiện-hành-và-nơi-sở-hữu). ASM được xác minh có thể đi thẳng vào mục CAP sở hữu, không bắt DEC. C05/C06/C07/C08 giữ shared ownership, allocation hiện hành, tác động liên Epic và thẩm quyền riêng.
 
 ## Execution Steps
 

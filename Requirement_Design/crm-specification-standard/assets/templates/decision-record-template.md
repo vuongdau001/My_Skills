@@ -1,24 +1,26 @@
 # Mẫu Decision không state
 
-ID: TPL-DECISION · CRM Workflow Kit 2.7.0
+ID: TPL-DECISION · CRM Workflow Kit 3.1.0 · 12/12/2026
 
-Đọc [mô hình record](../../references/knowledge-records-and-evidence.md). Mỗi ID một nội dung hiện hành. Không có trường state, không thêm timeline; metadata ở cuối.
+Hướng dẫn tác giả: đọc [chuẩn knowledge records](../../references/knowledge-records-and-evidence.md). Thay nội dung mẫu bằng dữ liệu thật; không sao chép hướng dẫn quản trị vào hồ sơ. Kết luận thiếu xác nhận/rationale có căn cứ phải giữ finding/question rõ trong review, không tự điền để qua gate.
 
-# DEC-CRM-001 — Tên nội dung
+# DEC-CRM-001 — Tên quyết định
 
-Nội dung được lựa chọn/xác nhận.
+## 1. Quyết định
 
-## 1. Nội dung
+Kết luận hiện hành đã lựa chọn/xác nhận, đủ điều kiện và ngoại lệ. Không lặp cùng statement ở phần mở đầu.
 
-Ghi statement và scope. Thiếu nội dung/xác nhận thì nêu gap, không tự điền để qua lint.
+## 2. Lý do
 
-## 2. Căn cứ và nơi sử dụng
+Lý do chọn có căn cứ. Không đưa phương án đã bỏ, timeline hoặc nhật ký BA–AI vào hồ sơ.
 
-Nguồn/evidence có path, revision và SHA-256; người xác nhận hoặc người kiểm nếu được giao. Dẫn consumer thực sự. Không dựng approval, giờ hoặc nguồn chưa đọc.
+## 3. Phạm vi
 
-## 3. Sửa, chuyển hoặc bỏ
+Đối tượng/nghiệp vụ áp dụng và ngoại lệ phạm vi cần thiết; dẫn consumer thực sự.
 
-Sửa cùng vấn đề giữ ID và tăng revision. ASM được xác nhận thì chuyển sang DEC ID, cập nhật consumer rồi xóa ASM. Decision/Constraint không còn dùng thì cập nhật nơi tham chiếu trước khi bỏ. Lịch sử qua Git, không tự commit.
+## 4. Căn cứ
+
+Nguồn và locator, revision, SHA-256; người xác nhận và phạm vi xác nhận theo evidence thật. Không dựng approval/timestamp. Metadata cuối file giữ schema 3, không state và statement cùng nghĩa với nội dung trên.
 
 ## Metadata
 
@@ -40,5 +42,3 @@ Sửa cùng vấn đề giữ ID và tăng revision. ASM được xác nhận th
   }
 }
 ```
-
-Áp dụng [hồ sơ hiện hành](../../references/current-state-and-history.md): cập nhật vị trí canonical theo target/scope, không tạo file theo lần chạy hoặc timeline. Review/check không tự sửa target; evidence stale phải được đánh giá lại.

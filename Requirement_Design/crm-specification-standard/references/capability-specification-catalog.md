@@ -1,6 +1,6 @@
 # Danh mục nội dung và tiêu chí Capability
 
-Mã tài liệu: **CRM-CAPABILITY** · Gói CRM 1.3.1 · 03/11/2026
+Mã tài liệu: **CRM-CAPABILITY** · Gói CRM 3.1.0 · 12/12/2026
 
 **Đọc khi:** tiếp nhận năng lực/phạm vi, phân rã thành Epic, nghiệm thu liên Epic. **Đầu vào:** nhu cầu và source có authority, constraints, các Epic hiện có. **Đầu ra:** Capability brief, scope allocation, phương pháp acceptance và quyết định; dùng [mẫu Capability](../assets/templates/capability-specification-template.md).
 
@@ -39,3 +39,11 @@ C02 ghi riêng (a) kết quả cần có để nghiệm thu sản phẩm, (b) l�
 Nếu hợp đồng/authority quy định lợi ích là điều kiện nghiệm thu thì ghi rõ và tuân theo; không tự tách để đóng sớm. Nếu được đo sau acceptance, ghi kế hoạch theo dõi và kết quả Pending cho tới khi có dữ liệu. Outcome định tính vẫn phải có phương pháp/điều kiện đánh giá, không dùng “cải thiện trải nghiệm” không thể kiểm chứng.
 
 **Evidence:** source/outcome record, scope allocation/trace, shared refs, acceptance method, reviewed revision và decisions. Thiếu đầu vào = Chưa kiểm; gap/conflict = Không đạt cho bước ảnh hưởng; phần không áp dụng có reason/authority. PM không thay chuyên môn, AI không điền quyết định còn thiếu.
+
+## Nội dung hiện hành và nơi sở hữu
+
+C01–C04 giữ nhu cầu, outcome và ranh giới hiện hành; proposal/gap còn thực phải được nhận diện rõ. C05 chỉ rõ nơi định nghĩa requirement/control dùng chung; tham chiếu DEC/CST/ASM/shared model đúng revision, không chép thành định nghĩa cạnh tranh. Không đưa layout, validation field hoặc câu lỗi cục bộ lên Capability; rule dùng chung có thể thuộc CAP/shared model, không bắt mọi rule thành DEC.
+
+C06 giữ allocation được chọn và lý do có căn cứ; không nối lịch sử các lần phân rã. C07 kiểm kết quả và tác động dây chuyền liên Epic, không lặp toàn bộ AC cục bộ. C08 tách quyết định đã xác nhận, câu hỏi mở và trách nhiệm bàn giao. Duyệt tổ chức khác xác nhận nghiệp vụ.
+
+Kết luận ASM thuộc trách nhiệm Capability có thể cập nhật trực tiếp vào mục sở hữu cùng evidence, revision và consumers theo [knowledge records](knowledge-records-and-evidence.md#đóng-assumption-theo-nơi-sở-hữu-kết-luận), không cần DEC trung gian. Không xoá gap hoặc làm mất phạm vi chưa kiểm để tạo cảm giác final.

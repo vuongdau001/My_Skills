@@ -1,24 +1,22 @@
 # Mẫu Assumption không state
 
-ID: TPL-ASSUMPTION · CRM Workflow Kit 2.7.0
+ID: TPL-ASSUMPTION · CRM Workflow Kit 3.1.0 · 12/12/2026
 
-Đọc [mô hình record](../../references/knowledge-records-and-evidence.md). Mỗi ID một nội dung hiện hành. Không có trường state, không thêm timeline; metadata ở cuối.
+Hướng dẫn tác giả: đọc [quy trình đóng ASM](../../references/knowledge-records-and-evidence.md#đóng-assumption-theo-nơi-sở-hữu-kết-luận). Kết quả có thể được hấp thụ trực tiếp vào CAP/Epic/shared model/contract hoặc DEC hiện có; không bắt tạo DEC mới. Xác minh một phần thì giữ phần chưa kiểm và dependency tương ứng. Chỉ xóa sau khi đích, evidence và mọi consumer được xử lý; không giữ ASM làm archive hoặc đổi kind mà giữ mã ASM. Không sao chép hướng dẫn này thành nội dung nghiệp vụ.
 
-# ASM-CRM-001 — Tên nội dung
+# ASM-CRM-001 — Tên giả định
 
-Điều chưa được xác nhận.
+## 1. Giả định và phạm vi
 
-## 1. Nội dung
+Điều đang tạm tin nhưng chưa xác nhận; phạm vi sử dụng cụ thể.
 
-Ghi statement và scope. Thiếu nội dung/xác nhận thì nêu gap, không tự điền để qua lint.
+## 2. Căn cứ và cách kiểm
 
-## 2. Căn cứ và nơi sử dụng
+Căn cứ tạm tin, phương pháp xác minh, người phụ trách và thời hạn nếu được giao. Nguồn thật có locator/revision/hash; chưa biết người phụ trách thì null, không bịa.
 
-Nguồn/evidence có path, revision và SHA-256; người xác nhận hoặc người kiểm nếu được giao. Dẫn consumer thực sự. Không dựng approval, giờ hoặc nguồn chưa đọc.
+## 3. Nếu sai và nơi sử dụng
 
-## 3. Sửa, chuyển hoặc bỏ
-
-Sửa cùng vấn đề giữ ID và tăng revision. ASM được xác nhận thì chuyển sang DEC ID, cập nhật consumer rồi xóa ASM. Decision/Constraint không còn dùng thì cập nhật nơi tham chiếu trước khi bỏ. Lịch sử qua Git, không tự commit.
+Tác động lên thiết kế, dữ liệu, quyền, trạng thái và consumer. Phương án xử lý chưa được phê duyệt phải ghi rõ là đề xuất; chấp nhận rủi ro chưa chứng minh giả định đúng.
 
 ## Metadata
 
@@ -36,9 +34,9 @@ Sửa cùng vấn đề giữ ID và tăng revision. ASM được xác nhận th
     "owner": null,
     "evidence": [],
     "trace_links": [],
-    "basis": "Căn cứ hiện có, chưa chứng minh đúng"
+    "basis": "Căn cứ hiện có, chưa chứng minh đúng",
+    "validation_method": "Cách xác minh thực tế trong phạm vi áp dụng",
+    "if_false": "Tác động và phương án cần xác nhận nếu giả định sai"
   }
 }
 ```
-
-Áp dụng [hồ sơ hiện hành](../../references/current-state-and-history.md): cập nhật vị trí canonical theo target/scope, không tạo file theo lần chạy hoặc timeline. Review/check không tự sửa target; evidence stale phải được đánh giá lại.

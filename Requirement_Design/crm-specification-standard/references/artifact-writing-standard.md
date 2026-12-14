@@ -1,6 +1,6 @@
 # Standard viết và trình bày artifact CRM
 
-ID: CRM-ARTIFACT-WRITING · CRM Workflow Kit 2.6.0 · 16/11/2026
+ID: CRM-ARTIFACT-WRITING · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 Standard này áp dụng cho mọi artifact do kit soạn hoặc chỉnh sửa, ở mọi dự án và workstream. Người đọc phải tìm được nội dung chính, hiểu điều kiện/kết quả và biết việc cần làm tiếp. Standard điều chỉnh cách viết; nội dung bắt buộc, quyền và gate vẫn theo catalog/workflow tương ứng.
 
@@ -48,7 +48,7 @@ Khi dùng `owner`, ghi rõ họ phụ trách dữ liệu, hồ sơ, kiểm chứ
 2. **Ý chính:** mục tiêu hoặc kết quả scoped của tài liệu trong một đoạn ngắn.
 3. **Bối cảnh cần biết:** target, scope, revision, nguồn, vai trò và trạng thái áp dụng.
 4. **Nội dung chính:** các mục của catalog/template; mỗi mục giải quyết một câu hỏi.
-5. **Điểm chưa chốt và việc tiếp theo:** ID, phạm vi ảnh hưởng, người cần trả lời và output tiếp theo.
+5. **Điểm chưa chốt và việc tiếp theo:** ID, phạm vi ảnh hưởng, người cần trả lời và output tiếp theo. Riêng DEC, đặt câu hỏi mở ở review/question liên quan, không trộn vào kết luận; draft còn thiếu căn cứ không được gọi là đã xác nhận.
 6. **Metadata:** dữ liệu cho helper ở cuối file.
 
 Không biến thứ tự này thành sáu heading trống trong mọi tài liệu. Artifact nhỏ có thể gộp bối cảnh/handoff; artifact dài giữ mục C/E/S/T và thêm mục con theo nội dung. ID và anchor đã được tham chiếu phải được giữ hoặc có mapping khi thay đổi có kiểm soát.
@@ -98,8 +98,8 @@ DEC/ASM/CST schema 3 không state; review_verdict và lifecycle của Epic/Story
 | Project/source/scope/policy register | Bối cảnh; danh mục tra; phạm vi/authority/evidence; tình trạng và câu hỏi; mapping giữ một nơi định nghĩa |
 | Question register | Một mục mỗi ID; câu hỏi cụ thể; scope bị ảnh hưởng; người/nhóm cần trả lời; record liên quan |
 | Nguồn meeting/chat/email | Đọc tại sources đã cấu hình; giữ locator/evidence, phân loại sang ASM/DEC/CST hoặc câu hỏi mở. Không soạn Meeting record đầu ra hoặc thêm state cho biên bản. |
-| Decision | Câu cần quyết và phạm vi áp dụng; context/options/rationale/consequences; authority/state/evidence; ảnh hưởng và bước tiếp |
-| Assumption | Statement/basis và phạm vi áp dụng; cách kiểm, người phụ trách và hạn; if-false; kết quả/evidence và consumer cần xem lại |
+| Decision | Quyết định hiện hành → lý do có căn cứ → phạm vi → căn cứ/authority; đủ điều kiện và ngoại lệ, metadata schema 3 ở cuối; không timeline, phương án đã bỏ hoặc câu hỏi mở |
+| Assumption | Statement/basis/phạm vi; cách kiểm, người phụ trách nếu có; if-false và consumers; xác minh xong phân bổ kết luận về nơi sở hữu, không giữ như archive |
 | Constraint | Ràng buộc, loại và phạm vi áp dụng; nguồn, thẩm quyền và hiệu lực; applies-to; cách kiểm tuân thủ và gaps |
 | Review/check | Target/scope/revision; cách kiểm/witness; expected/observed; findings; verdict scoped; closure/receiver |
 | revision áp dụng/change assessment | Scope và manifest/version; approvals/evidence; thay đổi/impact; người thực hiện; actual action/merge receipt và việc còn thiếu |
@@ -121,7 +121,7 @@ Helper stdout kỹ thuật, JSON và tài liệu nguồn nhập vào được gi
 
 Áp dụng khi tạo hoặc sửa artifact thuộc scope đã giao. Update package không tự rewrite toàn bộ dự án, source hoặc historical records. Project có template/policy riêng thì giữ requirements được duyệt, chỉ điều chỉnh presentation trong quyền; nêu xung đột cần giải quyết, không tự xóa field bắt buộc.
 
-Khi byte/locator thay đổi: giữ lịch sử có thể truy lại và ghi revision mới, đối chiếu các refs/pins/consumer bị ảnh hưởng và review lại đúng scope. Riêng DEC/ASM/CST áp dụng [current-state policy](knowledge-records-and-evidence.md#record-current-state): file chỉ giữ nội dung/state mới nhất; revision và lý do đổi lưu trong Git, không tạo snapshot/history file để lưu từng lần thay record. Review/check chỉ tạo record, không sửa target đang kiểm. Giữ verdict/approval cũ đúng revision; sửa format không tự cấp lại sign-off.
+Khi byte/locator thay đổi: giữ lịch sử có thể truy lại và ghi revision mới, đối chiếu các refs/pins/consumer bị ảnh hưởng và review lại đúng scope. Riêng DEC/ASM/CST áp dụng [current-state policy](knowledge-records-and-evidence.md#record-current-state): file chỉ giữ nội dung hiện hành; lý do lựa chọn có căn cứ nằm trong hồ sơ, lịch sử revision và lý do thay đổi lưu trong Git, không tạo snapshot/history file để lưu từng lần thay record. Review/check chỉ tạo record, không sửa target đang kiểm. Giữ verdict/approval cũ đúng revision; sửa format không tự cấp lại sign-off.
 
 ## 9. Tự kiểm trước khi giao
 
@@ -142,7 +142,7 @@ Minh họa giữ source text/model có thể chỉnh sửa, tên/anchor và cont
 
 ## 11. DEC/ASM/CST không state
 
-Record mới dùng template schema 3 và [mô hình đơn giản](knowledge-records-and-evidence.md#record-current-state). Giữ nội dung hiện hành, nguồn và nơi sử dụng. Cùng vấn đề thì giữ ID, tăng revision khi sửa. ASM được xác nhận chuyển sang DEC ID, cập nhật mọi consumer rồi xóa ASM. Decision/Constraint hết áp dụng thì cập nhật nơi dùng trước khi bỏ. Không thêm state, bảng lifecycle, timeline hoặc field trạng thái thay thế. Lịch sử qua Git khi được giao; chưa commit thì nói rõ, không tự commit. Các loại artifact khác giữ schema riêng; biên bản là input source, không tạo Meeting record.
+Record mới dùng template schema 3 và [mô hình đơn giản](knowledge-records-and-evidence.md#record-current-state). Giữ nội dung hiện hành, nguồn và nơi sử dụng. Cùng vấn đề thì giữ ID, tăng revision khi sửa. ASM được xác minh thì phân bổ về đúng nơi sở hữu theo knowledge records, không bắt tạo DEC; cập nhật kết luận/evidence/consumer trước khi xóa, giữ phần chưa kiểm nếu chỉ xác minh một phần. Decision/Constraint hết áp dụng thì cập nhật nơi dùng trước khi bỏ. Không thêm state, bảng lifecycle, timeline hoặc field trạng thái thay thế. Lịch sử qua Git khi được giao; chưa commit thì nói rõ, không tự commit. Các loại artifact khác giữ schema riêng; biên bản là input source, không tạo Meeting record.
 
 ## 12. Tham chiếu phải đọc được, không chỉ có mã
 
@@ -193,7 +193,7 @@ Heading của item có ID có thể in đậm cả **mã + tên** bên trong H3/
 | Capability | C01–C08, outcome, allocation, acceptance liên Epic | Mục tiêu bằng đoạn; allocation/matrix bằng bảng; mỗi CAP-AC dài là item rõ điều kiện/kết quả/nguồn |
 | Epic/Story | E01–E16 hoặc S01–S12, flow/rule/AC | FLOW/STP/B/OUT và BR/AC có mã/tên nổi; hành vi gọn, gap tách riêng, trace ở cuối |
 | Task | T01–T08 và output/verification | Danh sách output, ranh giới, điều kiện hoàn tất và evidence; không suy Done từ checklist đầy |
-| DEC/ASM/CST | Thứ tự mục của template và một state hiện hành | Bối cảnh ngắn; statement/rationale/basis/source rõ; blockquote cho phần chưa có authority/validation |
+| DEC/ASM/CST | Thứ tự mục của template và một nội dung hiện hành, không state | DEC giữ quyết định/lý do/phạm vi/căn cứ; gap xác nhận ở review/question liên quan. ASM/CST giữ căn cứ, phạm vi và phần chưa kiểm rõ ràng |
 | Review/check | Scope/revision, cách kiểm, observed/evidence và verdict | Mỗi finding/scenario một item; tách expected/observed/gap; không làm nổi verdict như đã có authority khi chỉ self-check |
 | Report/handoff/register | Kết quả scoped, nguồn, người nhận và việc tiếp theo | Tóm tắt trước; bảng index ngắn, mục chi tiết cho nội dung dài; status khác action/approval |
 

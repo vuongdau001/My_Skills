@@ -1,7 +1,7 @@
 {
   "pack_id": "crm-specification-standard",
-  "version": "3.0.0",
-  "date": "2026-11-19",
+  "version": "3.1.0",
+  "date": "2026-12-12",
   "language": "vi",
   "scope": "Self-contained CRM workflow kit with deterministic local installation adapters; no automatic runtime discovery or external mutations",
   "entries": [
@@ -961,7 +961,8 @@
         "references/review-visualization-standard.md",
         "references/meeting-input-guide.md",
         "references/current-state-and-history.md",
-        "references/commit-message-policy.md"
+        "references/commit-message-policy.md",
+        "references/requirements-review-process-and-verdicts.md"
       ],
       "templates": [
         "assets/templates/capability-specification-template.md",
@@ -998,7 +999,8 @@
         "references/review-visualization-standard.md",
         "references/meeting-input-guide.md",
         "references/current-state-and-history.md",
-        "references/commit-message-policy.md"
+        "references/commit-message-policy.md",
+        "references/requirements-review-process-and-verdicts.md"
       ],
       "templates": [
         "assets/templates/epic-specification-template.md",
@@ -1250,7 +1252,8 @@
         "references/prototype-workflow-and-epic-gate.md",
         "references/epic-use-case-policy.md",
         "references/current-state-and-history.md",
-        "references/commit-message-policy.md"
+        "references/commit-message-policy.md",
+        "references/requirements-review-process-and-verdicts.md"
       ],
       "templates": [
         "assets/templates/artifact-document-template.md"

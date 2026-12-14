@@ -1,6 +1,6 @@
 # Loại requirement, quy ước ID và truy vết
 
-Mã tài liệu: **CRM-IDENTIFIERS** · Gói CRM 1.3.1 · 03/11/2026
+Mã tài liệu: **CRM-IDENTIFIERS** · Gói CRM 3.1.0 · 12/12/2026
 
 **Đọc khi:** ghi nhận nguồn/yêu cầu, tạo model/AC, phân bổ sang backlog hoặc đổi scope. **Đầu vào:** nhu cầu/constraints, glossary, scope và authority. **Đầu ra:** requirement register, ID ổn định và quan hệ truy vết đúng phiên bản.
 
@@ -78,3 +78,7 @@ Liên quan: [Q05](checks/traceability-and-versioning.md), [phân rã](backlog-hi
 ## Allocation Tooling — 1.5
 
 `kit.py next-id` gợi ý ID từ tất cả workstreams và reservation ledger; chỉ --reserve --owner --apply mới giữ số trong checkout hiện tại. Local lock không giải quyết cấp số giữa các clone; cần reconcile/central allocator trước merge. Lint phân biệt definition với reference bằng [artifact metadata](artifact-metadata-and-lint.md), đồng thời audit các heading/property/ID columns rõ ràng của legacy. Q-CRM-NNN có thể dùng cho câu hỏi project binding đã chọn, khác Q01 check IDs. Không đổi ID nguồn hoặc cấp lại số đã bỏ khi tiếp tục bộ hồ sơ hiện hành. Ngoại lệ duy nhất là [reset sạch toàn dự án](clean-project-reset.md) được giao rõ: xóa mọi output cũ và reservations trước khi cấp lại từ 001; không giữ archive/namespace theo đợt. Instructions không chiếm số.
+
+## Truy vết kết luận từ Assumption
+
+Theo [quy trình đóng ASM](knowledge-records-and-evidence.md#đóng-assumption-theo-nơi-sở-hữu-kết-luận), kết luận có thể đi thẳng vào CAP/Epic/BR/model/contract/AC hoặc hồ sơ dùng chung hiện có. Không cần DEC trung gian. Đổi consumer sang ID/path/locator/revision/hash thực của đích và review ý nghĩa dependency, không thay chuỗi mã máy móc. Chỉ xóa ASM khi kết luận/evidence được lưu đầy đủ và mọi dependency đã xử lý; không còn link tới file bị xóa. Giữ ASM cho phạm vi chưa xác minh, không đổi kind nhưng giữ mã ASM.

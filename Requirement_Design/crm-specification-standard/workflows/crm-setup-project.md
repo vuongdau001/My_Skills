@@ -1,6 +1,6 @@
 # Set Up Project
 
-ID: **crm-setup-project** · CRM Workflow Kit 1.11.0 · 05/11/2026
+ID: **crm-setup-project** · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 Function: **`crm-setup-project`** · Agent: **[Delivery Coordinator](../agents/profiles/crm-delivery-coordinator.md)**  
 Supported targets: Project  
@@ -42,7 +42,7 @@ Thực hiện [intake hồ sơ đã có](../references/knowledge-records-and-evi
 
 Ở intake, tìm Prototype/mockup trong Work Context và các vị trí người dùng chỉ định mà bạn có quyền đọc. Nhắc người dùng cung cấp chỉ dẫn, mẫu, link hoặc ví dụ dữ liệu cho Prototype. Ghi candidate/revision và input còn thiếu trong Work Context. Xem [standard Prototype](../references/prototype-workflow-and-epic-gate.md).
 
-Với DEC/ASM/CST, dùng đúng [template/current-state policy](../references/knowledge-records-and-evidence.md#record-current-state). Đọc bản hiện hành trước, không khôi phục lựa chọn cũ chỉ vì xuất hiện trong nguồn cũ. Cùng vấn đề giữ ID và tăng revision; file chỉ giữ nội dung/state/evidence mới nhất. Lý do chuyển state giao cho Git commit message/PR description khi được giao, không tự commit hoặc tạo history file.
+Với DEC/ASM/CST, dùng đúng [template/current-state policy](../references/knowledge-records-and-evidence.md#record-current-state). Đọc bản hiện hành trước, không khôi phục lựa chọn cũ chỉ vì xuất hiện trong nguồn cũ. Cùng vấn đề giữ ID và tăng revision; file chỉ giữ nội dung/evidence hiện hành, không state. Giữ lý do lựa chọn có căn cứ trong hồ sơ; lịch sử thay đổi qua Git commit message/PR description khi được giao, không tự commit hoặc tạo history file.
 
 0. Nếu có notes/chat/email, pin source evidence; phân loại record, chọn template, ghi scope/owner/gaps và liên kết consumer. Không tạo biên bản giả nếu chỉ có chat, không tự gửi notes.
 1. Kiểm nguồn hiện hành, phân biệt quy ước đã duyệt với đề xuất; tìm canonical locations trước khi tạo hồ sơ.

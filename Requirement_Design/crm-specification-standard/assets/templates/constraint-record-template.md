@@ -1,24 +1,22 @@
 # Mẫu Constraint không state
 
-ID: TPL-CONSTRAINT · CRM Workflow Kit 2.7.0
+ID: TPL-CONSTRAINT · CRM Workflow Kit 3.1.0 · 12/12/2026
 
-Đọc [mô hình record](../../references/knowledge-records-and-evidence.md). Mỗi ID một nội dung hiện hành. Không có trường state, không thêm timeline; metadata ở cuối.
+Hướng dẫn tác giả: đọc [chuẩn knowledge records](../../references/knowledge-records-and-evidence.md). Phân biệt nghĩa vụ áp đặt với lựa chọn giải pháp đáp ứng; không đưa lựa chọn vào CST khi không có nguồn áp đặt đúng phạm vi. Không sao chép hướng dẫn quản trị vào hồ sơ.
 
-# CST-CRM-001 — Tên nội dung
+# CST-CRM-001 — Tên ràng buộc
 
-Ràng buộc đang áp dụng.
+## 1. Ràng buộc và phạm vi
 
-## 1. Nội dung
+Giới hạn/nghĩa vụ đang áp dụng, điều kiện và ngoại lệ có căn cứ.
 
-Ghi statement và scope. Thiếu nội dung/xác nhận thì nêu gap, không tự điền để qua lint.
+## 2. Nguồn và thẩm quyền áp đặt
 
-## 2. Căn cứ và nơi sử dụng
+Nguồn và locator/revision/SHA-256, hiệu lực và thẩm quyền thật. Thiếu nguồn phải giữ gap rõ, không coi là nghĩa vụ được chứng thực.
 
-Nguồn/evidence có path, revision và SHA-256; người xác nhận hoặc người kiểm nếu được giao. Dẫn consumer thực sự. Không dựng approval, giờ hoặc nguồn chưa đọc.
+## 3. Cách kiểm và nơi sử dụng
 
-## 3. Sửa, chuyển hoặc bỏ
-
-Sửa cùng vấn đề giữ ID và tăng revision. ASM được xác nhận thì chuyển sang DEC ID, cập nhật consumer rồi xóa ASM. Decision/Constraint không còn dùng thì cập nhật nơi tham chiếu trước khi bỏ. Lịch sử qua Git, không tự commit.
+Phương pháp đối soát tuân thủ và consumer thực sự. Không trộn lịch sử hoặc phương án thiết kế chưa được chọn.
 
 ## Metadata
 
@@ -40,5 +38,3 @@ Sửa cùng vấn đề giữ ID và tăng revision. ASM được xác nhận th
   }
 }
 ```
-
-Áp dụng [hồ sơ hiện hành](../../references/current-state-and-history.md): cập nhật vị trí canonical theo target/scope, không tạo file theo lần chạy hoặc timeline. Review/check không tự sửa target; evidence stale phải được đánh giá lại.

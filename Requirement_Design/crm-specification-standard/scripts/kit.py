@@ -553,8 +553,17 @@ def context(args):
     if epic_policy in function['references']:
         include(epic_policy)
     chosen=list(resources) if args.full else []
-    if function_id in {'crm-setup-project', 'crm-define-capability'}:
+    if function_id in {'crm-setup-project', 'crm-define-capability', 'crm-specify-epic',
+                       'crm-review-specification', 'crm-assess-change'}:
         chosen.append('references/knowledge-records-and-evidence.md')
+    if function_id in {'crm-define-capability', 'crm-specify-epic',
+                       'crm-review-specification', 'crm-assess-change'}:
+        chosen.append('references/requirements-review-process-and-verdicts.md')
+    if function_id == 'crm-define-capability':
+        chosen.extend(['references/capability-specification-catalog.md',
+                       'assets/templates/capability-specification-template.md'])
+    if function_id == 'crm-specify-epic':
+        chosen.append('references/epic-specification-catalog.md')
     if function['id'] == 'crm-specify-epic':
         chosen.extend(['references/models/business-flows-and-use-cases.md',
                        'assets/templates/epic-specification-template.md'])

@@ -1,6 +1,6 @@
 # Workflow Execution Protocol
 
-ID: CRM-WORKFLOW-PROTOCOL · CRM Workflow Kit 3.0.0
+ID: CRM-WORKFLOW-PROTOCOL · CRM Workflow Kit 3.1.0
 
 ## Purpose & Routing
 
@@ -28,9 +28,11 @@ Dùng verdict Đạt/Không đạt/Chưa kiểm/N/A theo target/scope/revision. 
 
 Tự chuyển profile vẫn là self-check, không independent review. Approval, QA verdict, PM closure và Business acceptance phải có evidence thật. Kit lint/validator không thay thẩm quyền hoặc runtime. Readiness kiểm trực tiếp hồ sơ/revision/dependency hiện hành; không có gate chuẩn bị Baseline package hoặc merge bắt buộc mặc định. Policy dự án yêu cầu external action thì kiểm evidence thật.
 
+Khi được giao chỉnh lý nhiều hồ sơ, dùng [review theo chủ đề](requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề): mệnh đề → đích → giữ/tách/gộp/xóa → lý do → consumer/AC → căn cứ còn thiếu; chốt câu chữ đích trước authoring. Duyệt tổ chức/phạm vi khác xác nhận nghiệp vụ đúng authority. Không hỏi lại xác nhận hợp lệ; tiếp tục phần độc lập, không áp quy trình dài cho sửa nhỏ không đổi nghĩa.
+
 ## Artifact Writing
 
-Áp dụng [writing standard](artifact-writing-standard.md), schema/IDs/catalog và [current-state policy](current-state-and-history.md). Mỗi đối tượng giữ một ID/path; mỗi target/scope review có một kết quả hiện hành. Không tạo file theo đợt/r1/r2 hoặc nối timeline. Lịch sử và lý do qua Git khi commit được giao; không tự commit để giả lập persistence.
+Áp dụng [writing standard](artifact-writing-standard.md), schema/IDs/catalog và [current-state policy](current-state-and-history.md). Mỗi đối tượng giữ một ID/path; mỗi target/scope review có một kết quả hiện hành. Không tạo file theo đợt/r1/r2 hoặc nối timeline. Lịch sử thay đổi qua Git khi commit được giao; lý do lựa chọn hiện hành có căn cứ giữ trong hồ sơ; không tự commit để giả lập persistence.
 
 Giữ business content rõ trước metadata; tiếng Việt đầy đủ, links có nhãn có nghĩa và heading Unicode NFC. Không thay source/gate semantics bằng format đẹp. Evidence cũ không áp dụng cho target đổi; review lại, không refresh hash để giữ verdict.
 

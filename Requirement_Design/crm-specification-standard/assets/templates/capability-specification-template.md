@@ -1,6 +1,6 @@
 # Mẫu hồ sơ Capability
 
-Mã tài liệu: **TPL-CAPABILITY** · Gói CRM 1.10.0 · 05/11/2026
+Mã tài liệu: **TPL-CAPABILITY** · Gói CRM 3.1.0 · 12/12/2026
 
 Áp dụng [standard viết artifact](../../references/artifact-writing-standard.md). Đây là mẫu; thay hướng dẫn bằng dữ liệu thực, giữ gap khi thiếu input. Không suy approval từ việc điền đủ mục.
 
@@ -11,6 +11,8 @@ Mở đầu bằng ID/tên Capability và một đoạn về năng lực, ngư�
 Đọc [Capability catalog](../../references/capability-specification-catalog.md); giữ C01–C08. Chỉ soạn đến độ sâu của bước: giao làm rõ, chốt scope Epic, hoàn tất phân tích hoặc acceptance.
 
 Phân bổ mỗi mục tiêu sử dụng vào một Epic–Use Case. Dẫn nguồn và ghi trách nhiệm từng Epic trong hành trình tích hợp ở Capability.
+
+Áp dụng [chuẩn nội dung hiện hành và nơi sở hữu](../../references/capability-specification-catalog.md#nội-dung-hiện-hành-và-nơi-sở-hữu): C01–C04 tách nội dung xác nhận khỏi proposal/gap; C05 giữ đầu mối shared controls; C06 giữ allocation đã chọn và lý do; C07 xét tác động liên Epic; C08 tách quyết định, câu hỏi và bàn giao. Không đưa chi tiết màn hình lên CAP hoặc bắt shared rule thành DEC. ASM đã xác minh có thể cập nhật trực tiếp vào mục CAP sở hữu với evidence/consumer, không cần DEC trung gian.
 
 ## C01 — Nguồn và vấn đề
 
