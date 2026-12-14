@@ -1,6 +1,6 @@
 # Hồ sơ hiện hành và lịch sử qua Git
 
-ID: CRM-CURRENT-STATE · CRM Workflow Kit 3.0.0
+ID: CRM-CURRENT-STATE · CRM Workflow Kit 3.1.0
 
 Kit giữ một bản hiện hành cho mỗi đối tượng và tính kết quả có thể suy ra khi được hỏi. Stateless không xóa dữ liệu nghiệp vụ hoặc evidence cần xác minh; nó bỏ state ẩn và bản sao lịch sử do mỗi lần chạy sinh ra.
 
@@ -35,3 +35,9 @@ Update package chỉ thay managed kit, không xóa/migrate output dự án. Work
 Kiểm inventory các folder đã bỏ, xác định nội dung còn cần trong hồ sơ hiện hành và consumer cần đổi. Không chuyển toàn bộ sang archive khác. File dự án chưa được Git theo dõi cần xử lý preservation rõ ràng trước khi xóa; update không tự commit để thực hiện việc đó.
 
 Package receipt và backup rollback là dữ liệu quản trị cài đặt, không là nghiệp vụ Baseline/Pilot hoặc lịch sử spec. Giữ ngoài runtime skill discovery; không tạo backup theo từng lần author/review.
+
+## Nội dung hiện hành và kết quả xác minh
+
+DEC giữ kết luận hiện hành cùng lý do lựa chọn có căn cứ theo [chuẩn knowledge records](knowledge-records-and-evidence.md#nội-dung-hiện-hành-của-decision); lịch sử thay đổi ở Git không thay lý do hiện hành. Không trộn phương án đã bỏ hoặc câu hỏi mở vào kết luận. CAP/Epic giữ proposal/gap còn thực và nhận diện riêng, không xóa để tạo cảm giác hoàn tất.
+
+ASM đã xác minh được phân bổ về hồ sơ sở hữu, không bắt thành DEC. Giữ phần giả định chưa kiểm khi chỉ xác minh một phần; xử lý evidence và mọi dependency trước khi xóa. Package update không tự author, đóng ASM hoặc migrate hồ sơ dự án.

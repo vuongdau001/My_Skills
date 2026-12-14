@@ -1,6 +1,6 @@
 # DoR, AC, DoD và thẩm quyền bàn giao
 
-Mã tài liệu: **CRM-GATES** · Gói CRM 1.3.1 · 03/11/2026
+Mã tài liệu: **CRM-GATES** · Gói CRM 3.1.0 · 12/12/2026
 
 **Mục đích:** Kiểm điều kiện bắt đầu/hoàn tất của Capability, Epic và Story.
 
@@ -222,3 +222,7 @@ Mọi gate đọc [policy register](project-policy-register.md) được dự á
 ---
 
 **Liên quan:** [Điểm vào gói](../SKILL.md) · [Review và verdict](requirements-review-process-and-verdicts.md) · [Nguồn và cách điều chỉnh](standards-and-crm-tailoring.md).
+
+## Duyệt tổ chức và xác nhận nghiệp vụ
+
+Theo [review chỉnh lý theo chủ đề](requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề), duyệt tách/gộp/đích lưu hoặc phạm vi không tự xác nhận statement, rationale, quyền hay kết quả nghiệp vụ. Ghi đúng vai trò và evidence của người xác nhận. Xác minh ASM có thể dẫn thẳng CAP/Epic/shared model/contract; đủ evidence và xử lý dependency quan trọng hơn việc có DEC trung gian. Không thêm gate mới; các nghĩa vụ hiện có vẫn xét đúng scope/revision.

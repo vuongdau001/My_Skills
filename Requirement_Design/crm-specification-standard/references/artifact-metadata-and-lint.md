@@ -1,6 +1,6 @@
 # Artifact Metadata and Lint
 
-ID: **CRM-ARTIFACT-LINT** · CRM Workflow Kit 1.5.0 · 03/11/2026
+ID: **CRM-ARTIFACT-LINT** · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 Epic schema 1/2 có thể khai `epic_policy: "use-case-v1"` và đúng một `use_case` với level user-goal và locator tường minh trong E03. Trace hành vi dẫn `artifact_id` của Epic, revision và path có anchor E03. Lint kiểm trùng Epic ID và nhận diện binding có MOD ID theo mẫu cũ. Gate readiness chặn Epic thiếu policy thuộc scope. Xem [policy Epic–Use Case](epic-use-case-policy.md).
 
@@ -14,7 +14,7 @@ work_status chỉ dùng cho Epic/Story/Task với đúng status của từng lo�
 
 references chứa repo-relative-from-artifact links, giống Markdown links; kiểm file/anchor, chặn absolute/escaping paths. HTTP/HTTPS/mailto không được truy cập khi lint. Mọi dữ liệu này vẫn phải qua Q01–Q07/authority khi áp dụng.
 
-DEC/ASM/CST schema 3 chỉ yêu cầu nội dung và scope; các trường giải thích khác dùng khi hữu ích. ASM tồn tại trong closure nghĩa là chưa xác nhận; DEC thiếu nội dung/căn cứ hoặc CST thiếu nguồn còn là gap, không có state thay thế. Khi ASM được xác nhận, tạo DEC ID và cập nhật consumer trước khi xóa ASM.
+DEC/ASM/CST schema 3 chỉ yêu cầu nội dung và scope; các trường giải thích khác dùng khi hữu ích. ASM tồn tại trong closure nghĩa là chưa xác nhận; DEC thiếu nội dung/căn cứ hoặc CST thiếu nguồn còn là gap, không có state thay thế. Khi ASM được xác minh, phân bổ kết luận về hồ sơ sở hữu theo [knowledge records](knowledge-records-and-evidence.md#đóng-assumption-theo-nơi-sở-hữu-kết-luận), không bắt tạo DEC. Cập nhật evidence và mọi consumer trước khi xóa; giữ ASM cho phần chưa xác minh.
 
 trace_links kiểm target ID có definition đúng file, relation, revision và optional content hash; evidence schema 2 cần revision/hash. Kind schema 1 Decision không bị ép field mới. --gate readiness/revision áp dụng tăng unresolved record obligations thành ERROR trong closure của --target; không --target là whole-workstream hiện hành. Structural checks vẫn rộng. Lint không tìm được mọi missing trace link, không đánh giá nội dung đúng hoặc chạy full DoR. Layout inference dùng artifact_paths và cả hai tên thư mục chuẩn, xem [layout](artifact-layout-and-migration.md).
 
@@ -38,4 +38,4 @@ Sources/config/kit không tự trở thành writable chỉ vì helper đọc đ�
 
 ## DEC/ASM/CST hiện hành và Git history
 
-[Cấu trúc/current-state policy](knowledge-records-and-evidence.md#record-current-state) giữ schema 2 và vocabulary state hiện có. Cùng ID được cập nhật in-place với revision mới; lint báo stale-revision/hash cho consumer pin cũ cho đến khi author review và cập nhật đúng. Helper kiểm file của checkout, không resolve Git history hoặc chứng thực commit message đã chứa lý do đổi. Supersession legacy vẫn đọc được; không yêu cầu tạo chain Superseded cho mỗi lần sửa record. Template order, nội dung timeline, tính phù hợp của authority và ý nghĩa approval được reviewer kiểm; lint valid không chứng minh các nội dung đó đúng.
+[Cấu trúc/current-state policy](knowledge-records-and-evidence.md#record-current-state) dùng schema 3 không state; schema 2 và vocabulary state chỉ được đọc để tương thích. Cùng ID được cập nhật in-place với revision mới; lint báo stale-revision/hash cho consumer pin cũ cho đến khi author review và cập nhật đúng. Helper kiểm file của checkout, không resolve Git history hoặc chứng thực commit message đã chứa lý do đổi. Supersession legacy vẫn đọc được; không yêu cầu tạo chain Superseded cho mỗi lần sửa record. Template order, nội dung timeline, tính phù hợp của authority và ý nghĩa approval được reviewer kiểm; lint valid không chứng minh các nội dung đó đúng.

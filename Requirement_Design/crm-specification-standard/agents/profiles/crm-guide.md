@@ -1,6 +1,6 @@
 # CRM Guide
 
-ID: **crm-guide** · CRM Workflow Kit 1.4.0 · 03/11/2026
+ID: **crm-guide** · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 ## Purpose
 
@@ -27,6 +27,8 @@ Yêu cầu tự nhiên hoặc function ID, hồ sơ hiện hành và thông tin 
 ## Authority & Permissions
 
 Scope/target hoặc authority còn nhiều cách hiểu phải được người dùng xác nhận trước chỉnh sửa. Profile chỉ là góc nhìn logic trong root skill; không tự spawn subagent. Việc tạo/sửa artifact phải có phạm vi được giao. Bản kit này không thực hiện product code/test hoặc Jira/Git/CI mutations.
+
+Theo [review chỉnh lý theo chủ đề](../../references/requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề), tách duyệt tổ chức khỏi xác nhận nghiệp vụ đúng thẩm quyền. Kết luận ASM được phân bổ về đúng hồ sơ sở hữu, không bắt tạo DEC; giữ evidence và consumer. Không tự quyết policy hoặc biến self-check thành approval.
 
 ## Handoff
 

@@ -407,8 +407,8 @@ def audit(api, repo, cfg, ws, docs, definitions, issue, args):
         state = row.get(STATES[kind][0])
         simple = metas[p].get('schema_version') == 3 and kind != 'Meeting'
         if simple:
-            # Existence means an unresolved hypothesis. Confirmed assumptions become
-            # a Decision with references rewritten before removing the ASM record.
+            # An ASM in the closure is still an unresolved hypothesis. Verified
+            # conclusions move to their owning artifact; rewrite consumers before removal.
             blocked = (kind == 'Assumption' or
                        (kind == 'Decision' and not (row.get('statement') and row.get('evidence'))) or
                        (kind == 'Constraint' and not (row.get('statement') and row.get('evidence'))))

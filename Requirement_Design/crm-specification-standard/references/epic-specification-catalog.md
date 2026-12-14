@@ -1,6 +1,6 @@
 # Danh mục nội dung và tiêu chí đặc tả Epic
 
-Mã tài liệu: **CRM-EPIC** · Gói CRM 1.3.1 · 03/11/2026
+Mã tài liệu: **CRM-EPIC** · Gói CRM 3.1.0 · 12/12/2026
 
 **Mục đích:** Giữ E01–E16 và dẫn tới phương pháp kiểm chi tiết.
 
@@ -60,3 +60,11 @@ Dùng [mapping E01–E16/S01–S12 → model, evidence và reviewer](catalog-che
 ---
 
 **Liên quan:** [Điểm vào gói](../SKILL.md) · [Review và verdict](requirements-review-process-and-verdicts.md) · [Nguồn và cách điều chỉnh](standards-and-crm-tailoring.md).
+
+## Nội dung hiện hành và hấp thụ hồ sơ tri thức
+
+E03–E14 cụ thể hóa chính sách hiện hành thành flow/state/rule/data/permission/UI/API/AC trong selected scope. E13 tách solution được chọn cùng lý do có căn cứ khỏi phương án đang chờ quyết định; không giữ phương án đã bỏ như nội dung cạnh tranh. E16 giữ applicability, refs quyết định, revision áp dụng và gap còn thực, không làm changelog hoặc chép lại mọi DEC.
+
+Phân biệt guard kiểm tại thời điểm thao tác với invariant phải duy trì liên tục. Khi hấp thụ DEC/ASM, bảo toàn quyền, trạng thái, thời điểm commit, side effect, evidence và AC; không coi tất cả là UI. Kết luận cục bộ từ ASM được đưa thẳng vào mục sở hữu theo [knowledge records](knowledge-records-and-evidence.md#đóng-assumption-theo-nơi-sở-hữu-kết-luận), không sinh DEC cầu nối. Shared policy có một đầu mối, mỗi Epic chỉ cụ thể hóa phần của mình.
+
+Mapping chuẩn: E05 BR; E06 dữ liệu/validation; E07 quyền/data scope; E08 UI; E09 API/tích hợp; E10 ngoại lệ; E11 NFR; E12 migration/vận hành; E14 AC. Sau chuyển/gộp, đối chiếu từng mệnh đề còn áp dụng tới đích/trace và AC phù hợp, không chỉ kiểm file đã copy đủ chữ.

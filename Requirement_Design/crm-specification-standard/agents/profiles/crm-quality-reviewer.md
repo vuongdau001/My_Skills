@@ -1,6 +1,6 @@
 # Quality Reviewer
 
-ID: **crm-quality-reviewer** · CRM Workflow Kit 1.4.0 · 03/11/2026
+ID: **crm-quality-reviewer** · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 ## Purpose
 
@@ -26,6 +26,8 @@ Review/check record, witness/counterexample, gaps, verdict đúng phạm vi và 
 ## Authority & Permissions
 
 Không giả QA runtime verdict, Business acceptance hoặc human approval; agent tự review tác phẩm của mình ghi self-check. Profile chỉ là góc nhìn logic trong root skill; không tự spawn subagent. Việc tạo/sửa artifact phải có phạm vi được giao. Bản kit này không thực hiện product code/test hoặc Jira/Git/CI mutations.
+
+Theo [review chỉnh lý theo chủ đề](../../references/requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề), tách duyệt tổ chức khỏi xác nhận nghiệp vụ đúng thẩm quyền. Kết luận ASM được phân bổ về đúng hồ sơ sở hữu, không bắt tạo DEC; giữ evidence và consumer. Không tự quyết policy hoặc biến self-check thành approval.
 
 ## Handoff
 

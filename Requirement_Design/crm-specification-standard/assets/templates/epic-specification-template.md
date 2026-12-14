@@ -1,6 +1,6 @@
 # Mẫu hồ sơ Epic
 
-Mã tài liệu: **TPL-EPIC-SPECIFICATION-TEMPLATE** · Gói CRM 2.0.0 · 05/11/2026
+Mã tài liệu: **TPL-EPIC-SPECIFICATION-TEMPLATE** · Gói CRM 3.1.0 · 12/12/2026
 
 Áp dụng [standard viết artifact](../../references/artifact-writing-standard.md). Đây là mẫu; thay hướng dẫn bằng dữ liệu thực, giữ gap khi thiếu input. Không suy approval từ việc điền đủ mục.
 
@@ -13,6 +13,8 @@ ID/tên Epic và một đoạn về mục tiêu. Bảng context ngắn ghi Capab
 Áp dụng [CRM-VISUAL-REVIEW](../../references/review-visualization-standard.md): chọn diagram, bảng hoặc ví dụ theo câu hỏi review, giữ source và trace. Không phải mỗi mục đều cần diagram. Mọi link hiển thị dùng tên nội dung kèm ID; nhánh/câu hỏi/rule/AC phải nhận biết được mà không cần thuộc mã. Dùng heading links Markdown với ID và tên có nghĩa, chữ tiếng Việt NFC; luồng/bước/nhánh/kết quả dùng FLOW/STP/B/OUT theo D01; không chèn HTML anchor vào hồ sơ mới. Giữ metadata; ưu tiên viewer hỗ trợ Markdown/Mermaid. Không tự tạo hoặc yêu cầu duy trì HTML/PDF song song với Markdown vì giới hạn viewer.
 
 Giữ E01–E16 và điền sâu theo scope đang xét. Mỗi mục có nội dung hoặc ref đúng revision; có thể thêm mục con, không ép một dòng checklist thay toàn bộ model.
+
+Áp dụng [chuẩn hấp thụ DEC/ASM](../../references/epic-specification-catalog.md#nội-dung-hiện-hành-và-hấp-thụ-hồ-sơ-tri-thức). Kết luận ASM cục bộ vào thẳng mục sở hữu, không cần DEC cầu nối; bảo toàn quyền, trạng thái, guard/invariant, commit, side effect, evidence và AC. Mapping đích theo E06 data, E07 permission, E08 UI, E09 integration, E10 exception, E11 NFR, E12 migration, E14 AC. Không chỉ đưa mọi nội dung vào UI; giữ một nơi định nghĩa shared policy và dẫn phần áp dụng.
 
 ## E01 Bối cảnh, mục tiêu và phạm vi
 
@@ -82,7 +84,7 @@ Ghi applicability, mapping/cutover/reconcile/restore và dữ liệu/owner cần
 
 ## E13 Solution, dependency và feasibility
 
-Nêu options/trade-offs/constraints, contract của hai đầu và evidence khả thi. Giữ solution/authority pending nếu chưa xác nhận.
+Nêu solution được chọn, lý do có căn cứ, constraints, contract hai đầu và evidence khả thi. Phương án còn chờ quyết định phải ghi riêng là proposal/gap; không giữ phương án đã bỏ như nội dung hiện hành hoặc tự dựng authority.
 
 ## E14 AC và planned verification
 
@@ -94,7 +96,7 @@ Mỗi candidate dẫn Epic ID và revision, anchor của scenario/bước hoặc
 
 ## E16 Applicability, quyết định và revision áp dụng
 
-Ghi policy use-case-v1, scope/revision/revision áp dụng, phần đã nghiệm thu, questions/decisions, review và manifest. Giữ mục áp dụng/Unknown/N/A có reason; chỉ dẫn approval/merge khi có evidence.
+Ghi policy use-case-v1, scope/revision/revision áp dụng, phần đã nghiệm thu, refs quyết định và gap còn thực, review và manifest. Không làm changelog hoặc chép lại DEC. Giữ mục áp dụng/Unknown/N/A có reason; chỉ dẫn approval/merge khi có evidence.
 
 ## Review, kế hoạch và bàn giao
 

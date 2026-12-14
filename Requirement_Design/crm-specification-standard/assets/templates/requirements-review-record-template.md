@@ -1,6 +1,6 @@
 # Mẫu record review/check
 
-Mã tài liệu: **TPL-REQUIREMENTS-REVIEW-RECORD-TEMPLATE** · Gói CRM 1.10.0 · 05/11/2026
+Mã tài liệu: **TPL-REQUIREMENTS-REVIEW-RECORD-TEMPLATE** · Gói CRM 3.1.0 · 12/12/2026
 
 Áp dụng [standard viết artifact](../../references/artifact-writing-standard.md). Đây là mẫu; thay hướng dẫn bằng dữ liệu thực, giữ gap khi thiếu input. Không suy approval từ việc điền đủ mục.
 
@@ -27,6 +27,10 @@ Index ngắn: item/check → verdict → finding/evidence. Với từng check d�
 Với Epic, pin policy, Epic ID, locator E03 và phạm vi đợt và revision. Dùng E01–E03 để kiểm mục tiêu, boundary và từng đường đi tới outcome. Dùng E14–E16 để kiểm trace, phần còn lại, nghiệm thu đã có và evidence đúng đợt. Dẫn locator của từng finding.
 
 Nếu phát hiện lẫn vai trò hoặc phạm vi, ghi locator, vai trò đang bị gán, vai trò đúng theo evidence và ảnh hưởng tới Use Case, rule quyền hoặc gate bàn giao. [Quy ước vai trò](../../references/artifact-writing-standard.md#business-and-sdlc-roles).
+
+## Chỉnh lý theo chủ đề khi áp dụng
+
+Dùng [quy trình chủ đề](../../references/requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề). Bảng mệnh đề/locator → đích → giữ/tách/gộp/xóa → lý do → consumer/AC → căn cứ còn thiếu. Kèm câu chữ đích dự kiến, scope bị chặn và người cần xác nhận nếu biết. Ghi riêng kết quả duyệt tổ chức và xác nhận nghiệp vụ, không suy approval từ đồng ý gộp. Với ASM, chỉ rõ đích hấp thụ, evidence và dependency còn lại; không ép DEC. Không bắt thêm bảng cho sửa nhỏ không đổi nghĩa.
 
 ## Findings và closure
 

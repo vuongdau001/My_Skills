@@ -44,3 +44,7 @@ Heading phải rõ và tránh trùng khi có thể. Slug trùng được đánh 
 Khi migrate: kiểm inventory anchor/consumer → lưu mapping old fragment sang heading mới → sửa target và consumer trong scope → lint link/E03 boundary/trace → kiểm viewer được chọn khi có. Bản ghi lịch sử vẫn giữ revision và kết luận cũ; thay link điều hướng tới tài liệu hiện hành phải được ghi rõ trong mapping và không chuyển approval sang revision mới. Không tạo HTML/PDF phụ. Các viewer có thuật toán slug khác nhau có thể cần kiểm thêm; lint theo quy ước kit không chứng nhận mọi viewer hỗ trợ giống nhau.
 
 Căn cứ về section links và đánh số heading trùng: [GitHub Docs](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#section-links). NFC và phạm vi lint là tailoring của kit.
+
+## Chỉnh lý nội dung trong cùng Use Case
+
+Theo [catalog Epic](epic-specification-catalog.md#nội-dung-hiện-hành-và-hấp-thụ-hồ-sơ-tri-thức), giữ một mục tiêu user-goal và hành vi hiện hành trong scope. Chuyển chi tiết từ DEC/ASM về Epic không tự đổi mục tiêu hoặc cấp Epic mới. Giữ trace, quyền/guard/invariant, commit/side effect và AC; dùng chung policy qua ref. Đổi nghĩa hoặc ranh giới cần impact review và xác nhận đúng thẩm quyền, không chỉ duyệt bố cục.

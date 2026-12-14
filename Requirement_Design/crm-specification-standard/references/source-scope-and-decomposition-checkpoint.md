@@ -1,6 +1,6 @@
 # Checkpoint nguồn scope và cách phân rã
 
-ID: **CRM-SCOPE-CHECKPOINT** · CRM Workflow Kit 2.0.1 · 06/11/2026
+ID: **CRM-SCOPE-CHECKPOINT** · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 Dùng khi tiếp nhận function list, WBS, bảng estimation, screen list; khi tạo/sửa allocation Capability/Epic/Story; hoặc khi review/báo tiến độ dựa vào các đơn vị đó. Mục tiêu là giữ đủ scope và giải thích được ranh giới bàn giao, trước khi dùng số đếm để đưa ra kết luận.
 
@@ -109,3 +109,9 @@ Ghi trong artifact/allocation hoặc review/report phù hợp với nhiệm vụ
 Phân biệt **đếm đúng nguồn**, **đã đề xuất allocation**, **đã review cách phân rã**, **authority đã chốt**. Chưa có evidence thì ghi Chưa kiểm đúng phần; có overlap/control gap thì ghi finding theo [review protocol](requirements-review-process-and-verdicts.md). Đủ mapping hoặc lint PASS chưa xác nhận semantic coverage hay DoR.
 
 Khi báo status, có thể nói “nguồn công bố N dòng estimation; cách phân rã chưa được review”. Chỉ dùng coverage trên đơn vị đã định nghĩa, có phạm vi và evidence phù hợp; không gọi tỷ lệ số dòng thành tỷ lệ sản phẩm hoàn thành. Route correction về crm-define-capability, crm-specify-epic hoặc crm-prepare-stories theo cấp bị ảnh hưởng, thay vì sửa allocation trong lượt report/check.
+
+## Allocation hiện hành và duyệt chỉnh lý
+
+Giữ allocation được chọn và lý do có căn cứ tại C06/E01/E15; proposal chưa được chọn được nhận diện riêng trong phân tích/review, không trộn phương án đã bỏ vào nội dung hiện hành. Không suy allocation được duyệt thành xác nhận policy nghiệp vụ. Giữ mục tiêu Cấp Capability khác user-goal Epic, không ép số Epic hoặc số file.
+
+Khi chỉnh lý nhiều hồ sơ, dùng [review theo chủ đề](requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề). Thứ tự phụ thuộc mô hình/bất biến → vòng đời → cơ chế tự động → quyền → tích hợp → xử lý hàng loạt → chi tiết; điều chỉnh theo dependency thực, không hardcode nhóm hay ID dự án. Đọc phần phụ thuộc sớm để phát hiện giới hạn, không đợi tới lượt mới khảo sát.

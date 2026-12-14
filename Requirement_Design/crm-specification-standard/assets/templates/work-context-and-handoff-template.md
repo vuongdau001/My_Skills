@@ -1,6 +1,6 @@
 # Mẫu context và handoff
 
-ID: **TPL-WORK-CONTEXT** · CRM Workflow Kit 1.10.0 · 05/11/2026
+ID: **TPL-WORK-CONTEXT** · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 Áp dụng [standard viết artifact](../../references/artifact-writing-standard.md). Đây là mẫu; thay hướng dẫn bằng dữ liệu thực, giữ gap khi thiếu input. Không suy approval từ việc điền đủ mục.
 
@@ -24,11 +24,15 @@ Tách bốn sự kiện: output được chuẩn bị, review đã thực hiện
 
 Nêu artifact tạo/sửa/kiểm, thao tác/witness, findings, verdict scoped và mode self-check/human/independent thực tế. Evidence phải đúng revision/build.
 
+## Gói chỉnh lý theo chủ đề khi áp dụng
+
+Dẫn bảng phân bổ mệnh đề và câu chữ đích dự kiến trong [review hiện hành](../../references/requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề). Ghi riêng phạm vi tổ chức đã duyệt, nghiệp vụ đã xác nhận và phần còn thiếu evidence/authority. ASM hấp thụ trực tiếp phải dẫn đích/revision/evidence và dependency chưa xử lý; không giữ ASM làm archive hoặc bắt DEC cầu nối. Bàn giao authoring đúng scope, không suy review hoàn tất thành quyền sửa target.
+
 ## Người nhận và bước tiếp
 
 Ghi receiver, next function/lý do, input cần đọc lại, correction/action, owner/due và điều kiện bắt đầu. Khi resume so current revision; đổi target thì lập context mới.
 
-Recap ngắn dùng [chế độ hội thoại](../../references/conversational-status-and-next-step.md), không bắt đủ form hoặc tạo file. Checkpoint chỉ lưu khi được yêu cầu/bàn giao hoặc có mốc authoring đáng kể; không chép cả chat, lưu active target toàn cục hay sửa revision áp dụng để ghi recap.
+Recap ngắn dùng [chế độ hội thoại](../../references/conversational-status-and-next-step.md), không bắt đủ form hoặc tạo file. Không tạo checkpoint theo lượt; nếu được giao bàn giao thì dùng hồ sơ hiện hành theo target/scope. Không chép cả chat, lưu active target toàn cục hay sửa revision áp dụng để ghi recap.
 
 Nếu là artifact riêng, thêm một metadata block cuối file đúng loại. Không biến bản handoff thành approval hoặc competing state/backlog.
 
