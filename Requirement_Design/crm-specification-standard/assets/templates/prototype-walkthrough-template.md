@@ -4,7 +4,7 @@
 
 ID **TPL-PROTOTYPE-WALKTHROUGH** · CRM Workflow Kit 1.12.0
 
-Dùng [standard Prototype](../../references/prototype-workflow-and-epic-gate.md) và [standard viết artifact](../../references/artifact-writing-standard.md). Ghi biên bản mới trong reviews của workstream. Chỉ pin evidence đã đối chiếu.
+Dùng [standard Prototype](../../references/prototype-workflow-and-epic-gate.md) và [standard viết artifact](../../references/artifact-writing-standard.md). Chỉ lưu khi được giao rõ, tại đường dẫn được chỉ định trong spec_root; có thể đặt cùng bundle Prototype. Không tạo category reviews. Chỉ pin evidence đã đối chiếu.
 
 ## Kết luận và phạm vi
 

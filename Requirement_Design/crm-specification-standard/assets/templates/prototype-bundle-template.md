@@ -60,7 +60,7 @@ Thêm trường prototype vào block metadata crm-spec-kit đang có. Path manif
     "applicability": "required",
     "scope": "contact-create",
     "manifest": "06-prototypes/contact-create/manifest.json",
-    "review": "05-reviews/contact-create-walkthrough.md"
+    "review": "06-prototypes/contact-create/walkthrough.md"
   }
 }
 ```
