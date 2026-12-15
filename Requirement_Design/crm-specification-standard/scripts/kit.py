@@ -22,7 +22,7 @@ sys.dont_write_bytecode = True
 KIT = Path(__file__).resolve().parents[1]
 CONFIG = '.agents/crm-spec-kit.json'
 RECEIPT = 'crm-spec-kit-installation.json'
-DIRECTORIES = ['00-project', 'capabilities', 'epics', 'stories', 'tasks', 'reviews', 'prototypes']  # Legacy API; scaffold resolves artifact_paths.
+DIRECTORIES = ['00-project', 'capabilities', 'epics', 'stories', 'tasks', 'prototypes']  # Legacy API; scaffold resolves artifact_paths.
 PREFIXES = {'CAP','EPIC','STORY','TASK','REQ','BR','AC','MOD','DEC','BASE','TC','RUN','Q','MTG','ASM','CST'}
 VERDICTS = {'Đạt','Không đạt','Chưa kiểm','N/A'}
 DECISIONS = {'Pending','Proposed','Approved','Superseded','Rejected','Withdrawn'}
@@ -538,7 +538,7 @@ def context(args):
     profile=relative(KIT,agent['path']).read_text(encoding='utf-8')
     include(agent['path'],'\n\n'.join(section(profile,h) for h in ('Purpose','Authority & Permissions')))
     protocol='references/workflow-execution-protocol.md';body=(KIT/protocol).read_text(encoding='utf-8')
-    include(protocol,'\n\n'.join('## '+h+'\n'+section(body,h) for h in ('Work Context & Resume','Verbs & Write Boundaries','Review & Gate Semantics','Artifact Writing','Output & Handoff')))
+    include(protocol,'\n\n'.join('## '+h+'\n'+section(body,h) for h in ('Work Context & Resume','Verbs & Write Boundaries','Lưu kết quả review','Review & Gate Semantics','Artifact Writing','Output & Handoff')))
     include('references/artifact-writing-standard.md')
     include('references/current-state-and-history.md')
     include('references/commit-message-policy.md')

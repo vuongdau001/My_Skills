@@ -21,6 +21,9 @@ def artifact_paths(ws, error=ValueError):
     overrides = ws.get('artifact_paths', {})
     if not isinstance(overrides, dict) or set(overrides) - set(KEYS):
         raise error('artifact_paths must map known artifact categories to relative directories')
+    # Reviews are persisted only through an explicit project path override.
+    if 'reviews' not in overrides:
+        result.pop('reviews')
     if not ws.get('prototype_gate') and 'prototypes' not in overrides:
         result.pop('prototypes')
     result.update(overrides)

@@ -44,7 +44,7 @@ Ví dụ layout numbered cho một hành trình tạo Contact. Nếu bundle minh
     screens/
     assets/
     fixtures/
-05-reviews/
+05-reviews/  # Chỉ khi dự án cấu hình và giao lưu review rõ ràng
 ```
 
 - **README.md** ghi phạm vi, nguồn và disposition, cách chạy, giới hạn mô phỏng và cách tới từng scenario. Một Screen ID có một bản canonical cho phạm vi/revision đang dùng. Dùng cùng bundle qua allocation khi nhiều Epic hoặc Story dùng chung màn hình.

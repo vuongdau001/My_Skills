@@ -150,6 +150,10 @@ Không lấy “AI review đạt” hoặc đủ số section làm gate duy nh�
 
 **Liên quan:** [Điểm vào gói](../SKILL.md) · [Review và verdict](requirements-review-process-and-verdicts.md) · [Nguồn và cách điều chỉnh](standards-and-crm-tailoring.md).
 
+## Lưu kết quả review
+
+Review/check/assessment mặc định trả kết quả trong chat, gồm scope/revision, findings, evidence đã xem và phần chưa kiểm. Yêu cầu review/check không tự cấp quyền tạo hoặc cập nhật file review/assessment, kể cả khi thư mục reviews đã tồn tại. Chỉ lưu khi người dùng yêu cầu rõ hoặc giao thực hiện policy dự án có yêu cầu lưu; dùng vị trí hiện hành được chỉ định và không tự tạo thư mục. Kết quả trong chat không thay evidence lưu bền mà gate/approval thực tế yêu cầu; thiếu evidence thì báo thiếu, không tự tạo file để qua gate. Giữ nguyên file review cũ và các tham chiếu khi update kit.
+
 ## Record mức hoàn thiện tùy yêu cầu
 
 [Scoring guideline](definition-maturity-scoring.md) bổ sung chỉ số mức hoàn thiện phân tích 0–3 có evidence khi user yêu cầu. Đây là record riêng, không thêm review verdict hoặc bù trừ Q01–Q07; full/targeted review và hard gates ở trên giữ nguyên. Mức 3 cần review evidence, không tự nâng AI self-check; tính arithmetic không là semantic approval.

@@ -37,7 +37,7 @@ Khi chỉnh lý nhiều hồ sơ, thực hiện [review theo chủ đề](../ref
 
 Áp dụng [policy Epic–Use Case](../references/epic-use-case-policy.md). Với Epic, kiểm bằng evidence E01–E03 và E14–E16. Reviewer thử ranh giới mục tiêu, boundary, đường đi, nhánh và từng kết quả/guarantee. Chỉ rõ locator, expected/observed và ảnh hưởng. Phát hiện nhánh thiếu expected result ngay cả khi lint đạt. Assessment phải khai phương pháp; record legacy cần reassessment cho readiness hiện hành.
 
-Với Epic có UI delta, walkthrough entrypoint của bundle đúng revision theo các scenario đã phân bổ. Đối chiếu E08/D06, BR/AC, quyền và Command/Query. Ghi observed results, findings, reviewer và SHA pins trong reviews. Với backend không UI delta, review evidence N/A. Chuyển findings cho author xử lý trong bước riêng. Xem [standard Prototype](../references/prototype-workflow-and-epic-gate.md).
+Với Epic có UI delta, walkthrough entrypoint của bundle đúng revision theo các scenario đã phân bổ. Đối chiếu E08/D06, BR/AC, quyền và Command/Query. Ghi observed results, findings, reviewer và SHA pins trong kết quả review; chỉ lưu file khi được giao rõ. Với backend không UI delta, review evidence N/A. Chuyển findings cho author xử lý trong bước riêng. Xem [standard Prototype](../references/prototype-workflow-and-epic-gate.md).
 
 1. Ghi review scope và input revision trước khi đọc chi tiết; focused request giữ đúng check/model được giao.
 2. Full Capability/Epic/Story xét catalog áp dụng và Q01–Q07; Task xét T01–T08/SMART. Dùng mapping để đọc đúng model thay vì nạp tất cả.
@@ -73,6 +73,8 @@ Kiểm [phân cấp Markdown](../references/artifact-writing-standard.md#13-phâ
 
 ## Outputs
 
+Review/check/assessment trả trong chat theo [quy tắc lưu kết quả](../references/workflow-execution-protocol.md#lưu-kết-quả-review); các yêu cầu record/file bên dưới chỉ áp dụng khi được giao lưu rõ ràng. Không tự tạo hoặc cập nhật file trong reviews.
+
 Soạn output theo [standard viết artifact](../references/artifact-writing-standard.md), bao gồm review/check/report/handoff; giữ độ sâu theo mode và write boundary của function.
 
 
@@ -106,6 +108,6 @@ Kết quả mong đợi: Review record, inventory/evidence refs, findings với 
 
 ## Nội dung tối giản ở cấp Capability
 
-Áp dụng [ranh giới C01–C08](../references/capability-specification-catalog.md#ranh-giới-nội-dung-c01c08). Author không chép checklist thực hiện, lịch sử chỉnh sửa hoặc quy trình kit vào CAP. C08 giữ xác nhận, quyết định/điểm mở và điều kiện riêng còn chặn; Work Context chỉ bổ sung thông tin chưa có, có thể bỏ.
+Áp dụng [ranh giới C01–C08](../references/capability-specification-catalog.md#ranh-giới-nội-dung-c01c08). Author không chép checklist thực hiện, lịch sử chỉnh sửa hoặc quy trình kit vào CAP. C08 giữ xác nhận, quyết định/điểm mở và điều kiện riêng còn chặn; CAP kết thúc bằng metadata sau C08; context thực hiện và bước tiếp trả trong chat, không thêm Work Context vào CAP.
 
 Khi review, kiểm: (1) nội dung đúng tầng Capability; (2) không lặp hoặc tạo định nghĩa cạnh tranh; (3) rút gọn không mất nguồn, trách nhiệm, scope chưa xác nhận hoặc câu hỏi mở. Không yêu cầu thêm bảng chỉ để chứng minh đã theo quy trình. Review có giá trị/evidence giữ tại hồ sơ review, không xóa hoặc đổi verdict khi tinh giản CAP. Không tự chốt nghiệp vụ, chạy migration hay viết lại consumer vì template đổi.

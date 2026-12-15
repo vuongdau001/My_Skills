@@ -51,6 +51,10 @@ Khi đã được giao commit, đọc [commit policy](references/commit-message-
 
 Không tự spawn agents, triển khai product code/test runtime, commit/push/merge hoặc thao tác Jira/CI. User authorization rõ được xử lý theo scope riêng; hoàn tất workflow không là quyền làm external action. Phân biệt output prepared, review performed, authority approved và actual action confirmed.
 
+## Lưu kết quả review
+
+Review/check/assessment mặc định trả kết quả trong chat, gồm scope/revision, findings, evidence đã xem và phần chưa kiểm. Yêu cầu review/check không tự cấp quyền tạo hoặc cập nhật file review/assessment, kể cả khi thư mục reviews đã tồn tại. Chỉ lưu khi người dùng yêu cầu rõ hoặc giao thực hiện policy dự án có yêu cầu lưu; dùng vị trí hiện hành được chỉ định và không tự tạo thư mục. Kết quả trong chat không thay evidence lưu bền mà gate/approval thực tế yêu cầu; thiếu evidence thì báo thiếu, không tự tạo file để qua gate. Giữ nguyên file review cũ và các tham chiếu khi update kit.
+
 ## Registry & Verification
 
 [Manifest](reference-manifest.json) liên kết function → profile → workflow → refs/templates. Chạy scripts/validate_reference_pack.py; đó là kiểm chất lượng kit, không là nghiệp vụ pilot dự án hoặc DoR/DoD approval. [Migration](references/artifact-layout-and-migration.md) giữ workstream cũ nguyên khi update; chỉ đổi hồ sơ dự án trong bước migration được giao.
