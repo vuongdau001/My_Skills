@@ -45,6 +45,8 @@ Biên bản là input: đọc file trong thư mục nguồn đã khai ở workst
 
 ## Outputs
 
+Review/check/assessment trả trong chat theo [quy tắc lưu kết quả](../references/workflow-execution-protocol.md#lưu-kết-quả-review); các yêu cầu record/file bên dưới chỉ áp dụng khi được giao lưu rõ ràng. Không tự tạo hoặc cập nhật file trong reviews.
+
 Soạn output theo [standard viết artifact](../references/artifact-writing-standard.md), bao gồm review/check/report/handoff; giữ độ sâu theo mode và write boundary của function.
 
 

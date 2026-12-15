@@ -1,55 +1,43 @@
 # Mẫu hồ sơ Capability
 
-Mã tài liệu: **TPL-CAPABILITY** · Gói CRM 3.1.0 · 12/12/2026
+Mã tài liệu: **TPL-CAPABILITY** · Gói CRM 3.2.1 · 15/12/2026
 
-Áp dụng [standard viết artifact](../../references/artifact-writing-standard.md). Đây là mẫu; thay hướng dẫn bằng dữ liệu thực, giữ gap khi thiếu input. Không suy approval từ việc điền đủ mục.
+Dùng [catalog C01–C08](../../references/capability-specification-catalog.md) và [chuẩn viết](../../references/artifact-writing-standard.md#nội-dung-tối-giản-và-một-nơi-sở-hữu). Thay hướng dẫn bằng nội dung riêng; không chép template như kết quả đã đạt. Giữ C01–C08, viết đến độ sâu của bước đang xét; không bắt số bảng, ACC hoặc câu hỏi.
 
-**Bố cục:** Giữ C01–C08. Allocation/matrix dùng bảng; mỗi tình huống acceptance dài có heading mã + tên in đậm, các trường điều kiện/kết quả là list gọn, gap có nhãn riêng và nguồn ở cuối. Xem [phân cấp Markdown chung](../../references/artifact-writing-standard.md#13-phân-cấp-thị-giác-bằng-markdown-thuần).
-
-Mở đầu bằng ID/tên Capability và một đoạn về năng lực, người nhận lợi ích. Dùng bảng hai cột cho revision, bước đang xét và nguồn. Dẫn Work Context cho người soạn, reviewer và người điều phối bàn giao.
-
-Đọc [Capability catalog](../../references/capability-specification-catalog.md); giữ C01–C08. Chỉ soạn đến độ sâu của bước: giao làm rõ, chốt scope Epic, hoàn tất phân tích hoặc acceptance.
-
-Phân bổ mỗi mục tiêu sử dụng vào một Epic–Use Case. Dẫn nguồn và ghi trách nhiệm từng Epic trong hành trình tích hợp ở Capability.
-
-Áp dụng [chuẩn nội dung hiện hành và nơi sở hữu](../../references/capability-specification-catalog.md#nội-dung-hiện-hành-và-nơi-sở-hữu): C01–C04 tách nội dung xác nhận khỏi proposal/gap; C05 giữ đầu mối shared controls; C06 giữ allocation đã chọn và lý do; C07 xét tác động liên Epic; C08 tách quyết định, câu hỏi và bàn giao. Không đưa chi tiết màn hình lên CAP hoặc bắt shared rule thành DEC. ASM đã xác minh có thể cập nhật trực tiếp vào mục CAP sở hữu với evidence/consumer, không cần DEC trung gian.
+Mở đầu: ID/tên, mô tả năng lực ngắn, revision và context cần thiết. Trạng thái xác nhận ghi một lần ở đầu hoặc C08. Không đưa nhật ký chỉnh sửa vào nội dung hiện hành.
 
 ## C01 — Nguồn và vấn đề
 
-Nêu ai gặp nhu cầu/vấn đề gì, source locator và rationale. Giữ source IDs; phân biệt nội dung nguồn với đề xuất.
+Ai gặp vấn đề gì, nguồn/locator, rationale vì sao cần Capability này và sponsor/authority hoặc gap. Phân biệt nguồn với đề xuất; không viết rule chi tiết.
 
 ## C02 — Outcome và cách đánh giá
 
-Mỗi outcome một mục: loại acceptance/lợi ích sau sử dụng, điều kiện quan sát, cách đánh giá, nhóm quan sát, thời gian đo và người phụ trách đo kết quả. KPI có giá trị ban đầu (baseline), target và đơn vị đo nếu được chọn; thiếu thì ghi quyết định Pending.
+Kết quả mong muốn, nhóm được đánh giá và phương pháp đánh giá tổng quát; dẫn C07 cho hành trình chứng minh. Phân biệt nghiệm thu sản phẩm với lợi ích sau sử dụng. Không tạo KPI để đủ mẫu; nếu lợi ích/hợp đồng chưa rõ thì giữ câu hỏi tại C08. Chỉ số đã chọn cần đơn vị, target, kỳ đo và người phụ trách hoặc gap tương ứng.
 
 ## C03 — Bên liên quan nghiệp vụ
 
-Ghi nhóm sử dụng, hưởng lợi, chịu tác động hoặc có quyền lợi cần bảo vệ, cùng nhu cầu và tác động quan sát được. Khi một nhóm trực tiếp tham gia Use Case, dẫn đến actor ở Epic tương ứng. Dẫn C08 cho thẩm quyền xác nhận nghiệp vụ và Work Context cho vai trò dự án, review và bàn giao. [Quy ước vai trò](../../references/artifact-writing-standard.md#business-and-sdlc-roles).
+Nhóm sử dụng, hưởng lợi, vận hành hoặc chịu tác động và quyền lợi cần bảo vệ. Dẫn actor tại Epic, thẩm quyền tại C08; không chép ma trận permission hoặc RACI dự án.
 
 ## C04 — Phạm vi và ranh giới
 
-Tách nội dung trong phạm vi, Capability phụ thuộc, ngoài phạm vi và điểm chưa quyết. Dẫn ASM ID/revision cùng tác động nếu giả định sai. Phạm vi soạn draft khác cam kết release.
+Trong/ngoài phạm vi, phần chưa cam kết giao, ranh giới với năng lực khác và ASM/CST ảnh hưởng. Dependency thuộc nơi khác vẫn phải được nhận diện; giới hạn authoring khác phạm vi sản phẩm.
 
 ## C05 — Requirement và kiểm soát dùng chung
 
-Dẫn ID/revision của requirements, rule, NFR, data/permission/integration/transition. Dẫn CST ID/revision và evidence hiệu lực. Giữ một nơi định nghĩa và phân bổ controls tới consumer thực sự áp dụng.
+Nghĩa vụ cần thống nhất xuyên Epic, nơi định nghĩa và nơi áp dụng. Dẫn hồ sơ sở hữu theo [chính sách liên kết](../../references/revision-and-change-impact.md#liên-kết-cấu-trúc-dependency-và-bằng-chứng); không chép rule/field/API thành định nghĩa cạnh tranh. CTL là nhãn cục bộ tùy chọn.
 
 ## C06 — Phân bổ Epic và dependency
 
-Dẫn kết quả [xác định vị trí lát cắt trong dự án](../../references/source-scope-and-decomposition-checkpoint.md#project-placement). Ghi nguồn phạm vi và revision, locator, Capability/Epic hiện có và các nhóm liền kề đã đối chiếu. Giải thích vì sao cấp cha được chọn, cùng phạm vi, quy tắc dùng chung hoặc tiêu chí nghiệm thu mà nó sở hữu. Nêu điểm khác giữa kết quả của Capability và mục tiêu người dùng của từng Epic trong đợt. Một Epic trong đợt đầu là đủ khi nguồn chứng minh vai trò riêng của cấp cha.
-
-Bảng tra scope unit → Epic/candidate → source/REQ. Giải thích overlap/split; ghi người cung cấp dependency, cam kết/capacity/mốc sơ bộ khi có. Chưa có thì giữ gap.
+Nhóm phạm vi nguồn → Epic nhận mục tiêu hoặc gap; rationale phân cấp và ranh giới từng mục tiêu. Có thể gộp nguồn vào bảng Epic, nhưng giữ rõ nguồn tách nhiều nơi và phần chưa nhận. Dependency ghi bên cung cấp, đầu ra, capacity/mốc sơ bộ khi có; chưa có thì giữ gap. Quan hệ cấu trúc không pin revision/hash hai chiều.
 
 ## C07 — Tình huống nghiệm thu liên Epic
 
-Mỗi tình huống nêu điều kiện, hành vi và kết quả quan sát. Ghi cách kiểm và dependency; chưa coi các ví dụ là test đã thực thi.
+Mỗi tình huống giữ mã ổn định, bối cảnh → hành trình xuyên Epic → kết quả phối hợp quan sát được; dẫn outcome, nơi phối hợp và điểm mở. Không lặp nhu cầu C02, AC cục bộ hoặc cơ chế triển khai. Chọn bảng hoặc mục ngắn theo độ dễ đọc; không mặc định số tình huống. Tiêu chí đề xuất khác kết quả đã nghiệm thu.
 
 ## C08 — Quyết định, revision áp dụng và bàn giao
 
-Ghi riêng quyết định và người có thẩm quyền xác nhận nghiệp vụ, cùng ID, revision, phạm vi và evidence. Đặt vai trò review, người chốt revision áp dụng và người nhận bàn giao ở phần SDLC hoặc dẫn Work Context. Nếu một người kiêm vai trò, ghi từng trách nhiệm. Giữ các câu hỏi và quyết định còn mở đúng nhóm.
+Trạng thái xác nhận theo scope/revision nếu chưa có ở đầu. Quyết định/điểm mở ghi kết luận hoặc câu hỏi, căn cứ, nơi sở hữu, bên cần xác nhận và tác động. Khi đã có kết luận, lưu ở nơi sở hữu với evidence; không tự đóng thay BA.
 
-## Theo dõi review của từng mục
+Điều kiện riêng còn chặn chỉ ghi khi chưa thể hiện đủ trong bảng điểm mở. Dẫn policy cho gate chung và hồ sơ review cho kết quả đánh giá; không nhúng mặc định bảng tự kiểm C01–C08/Q01–Q07 hoặc lịch sử chỉnh sửa.
 
-Dùng index ngắn Item → output/revision → work signal/verdict. Với mỗi mục cần giải thích dài, ghi riêng applicability/reason, reviewer/authority, evidence và gap/owner/due. Work signal không thay verdict. Kết thúc artifact bằng metadata đúng loại, không copy phần hướng dẫn template như nội dung đã đạt.
-
-Áp dụng [hồ sơ hiện hành](../../references/current-state-and-history.md): cập nhật vị trí canonical theo target/scope, không tạo file theo lần chạy hoặc timeline. Review/check không tự sửa target; evidence stale phải được đánh giá lại.
+Kết thúc bằng [metadata](artifact-metadata-template.md); tuân [hồ sơ hiện hành](../../references/current-state-and-history.md), không tạo báo cáo theo lần chạy.

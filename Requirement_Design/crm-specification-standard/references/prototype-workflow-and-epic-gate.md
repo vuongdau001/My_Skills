@@ -24,7 +24,7 @@ Chốt scope, BR/AC, role, quyền và trạng thái cần minh họa trước k
 | Không có nguồn dùng được | Tạo Prototype chạy được từ Epic, UI contract và Story candidates. Ghi lý do và chỉ dẫn người dùng đã cung cấp hoặc đang chờ. |
 | Scope không tác động UI | Ghi E08 N/A với lý do, contract liên quan và người xác nhận. Dùng cùng gate để kiểm evidence N/A. |
 
-Ghi draft HTML/CSS/JS và fixture giả trong vùng prototypes khi được giao author. Giữ nguồn gốc read-only, dùng asset local và tránh account/dữ liệu thật. Reviewer mở bản được chọn, ghi findings và walkthrough trong reviews. Author cập nhật spec/Prototype trong bước riêng. Đối với nội dung đã được sử dụng, bắt đầu bằng crm-assess-change.
+Ghi draft HTML/CSS/JS và fixture giả trong vùng prototypes khi được giao author. Giữ nguồn gốc read-only, dùng asset local và tránh account/dữ liệu thật. Reviewer mở bản được chọn, trả findings và walkthrough trong chat; chỉ lưu evidence tại đường dẫn được giao rõ trong spec_root khi cần đối chiếu gate. Author cập nhật spec/Prototype trong bước riêng. Đối với nội dung đã được sử dụng, bắt đầu bằng crm-assess-change.
 
 ## 3. Tổ chức bundle theo hành trình
 
@@ -44,13 +44,12 @@ Ví dụ layout numbered cho một hành trình tạo Contact. Nếu bundle minh
     screens/
     assets/
     fixtures/
-05-reviews/
 ```
 
 - **README.md** ghi phạm vi, nguồn và disposition, cách chạy, giới hạn mô phỏng và cách tới từng scenario. Một Screen ID có một bản canonical cho phạm vi/revision đang dùng. Dùng cùng bundle qua allocation khi nhiều Epic hoặc Story dùng chung màn hình.
 - **manifest.json** nối Epic ID/revision/scope → Scenario ID → Screen ID → BR/AC/contract refs. Pin SHA256 của scenarios.md và mọi file trong app, screens, assets, fixtures. Giữ runtime dependencies trong các thư mục này và đóng gói entrypoint chạy được.
 - **scenarios.md** ghi actor, fixture, trigger, bước, expected UI và expected contract. Chọn happy path và các nhánh validation/permission/empty/loading/error ảnh hưởng scope. Ghi hành vi giả lập và giới hạn của nó.
-- **Walkthrough** nằm trong reviews, ghi revision, cách chạy, người tham gia, kết quả từng scenario, chênh lệch và verdict. Epic và walkthrough dẫn manifest/Story allocation đúng revision. Dùng mẫu bundle và walkthrough bên dưới.
+- **Walkthrough** trả trong chat; khi được giao lưu evidence, dùng đường dẫn chỉ định trong spec_root (ví dụ trong bundle Prototype), ghi revision, cách chạy, người tham gia, kết quả từng scenario, chênh lệch và verdict. Epic và walkthrough dẫn manifest/Story allocation đúng revision. Dùng mẫu bundle và walkthrough bên dưới.
 
 ## 4. Gate, DoR và scoring
 

@@ -7,7 +7,7 @@ Kit giữ một bản hiện hành cho mỗi đối tượng và tính kết qu�
 ## Canonical artifacts
 
 - Giữ ID, đường dẫn ổn định và revision hiện hành khi cùng một đối tượng thay đổi. Không tạo thư mục theo đợt hoặc file r1/r2/ngày chạy để giữ bản cũ.
-- Review/check/assessment có một vị trí ổn định theo target và scope đánh giá. Thay thế kết quả hiện hành khi thực sự review lại; không nối timeline vào record.
+- Review/check/assessment mặc định trả trong chat; chỉ lưu file khi được yêu cầu rõ hoặc được giao thực hiện policy dự án yêu cầu lưu. Khi được giao lưu, dùng một vị trí ổn định theo target và scope đánh giá. Thay thế kết quả hiện hành khi thực sự review lại; không nối timeline vào record.
 - Lịch sử, delta và lý do qua Git diff/commit khi được giao. File chưa commit chưa có lịch sử Git được bảo đảm; nói rõ giới hạn, không tạo history/archive để giả lập.
 - Findings chưa xử lý và questions chưa quyết vẫn là nội dung hiện hành. Không xóa chúng để làm hồ sơ trông hoàn tất.
 - Assessment JSON là input đánh giá hiện hành của reviewer; kết quả score được tính lại từ assessment và evidence, chỉ xuất stdout.

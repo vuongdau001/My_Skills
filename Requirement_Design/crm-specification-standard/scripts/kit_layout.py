@@ -6,9 +6,9 @@ import os
 import re
 from urllib.parse import unquote, urlsplit
 
-KEYS = ('project','capabilities','epics','stories','tasks','reviews','prototypes')
-LEGACY = dict(zip(KEYS, ('00-project','capabilities','epics','stories','tasks','reviews','prototypes')))
-NUMBERED = dict(zip(KEYS, ('00-project','01-capabilities','02-epics','03-stories','04-tasks','05-reviews','06-prototypes')))
+KEYS = ('project','capabilities','epics','stories','tasks','prototypes')
+LEGACY = dict(zip(KEYS, ('00-project','capabilities','epics','stories','tasks','prototypes')))
+NUMBERED = dict(zip(KEYS, ('00-project','01-capabilities','02-epics','03-stories','04-tasks','06-prototypes')))
 
 
 def artifact_paths(ws, error=ValueError):
@@ -19,6 +19,8 @@ def artifact_paths(ws, error=ValueError):
     if layout == 'numbered' and ws.get('layout_version', 2) < 3:
         result['prototypes'] = '09-prototypes'
     overrides = ws.get('artifact_paths', {})
+    if isinstance(overrides, dict) and 'reviews' in overrides:
+        raise error('Reviews category is retired; remove artifact_paths.reviews from config. Existing review files are not deleted.')
     if not isinstance(overrides, dict) or set(overrides) - set(KEYS):
         raise error('artifact_paths must map known artifact categories to relative directories')
     if not ws.get('prototype_gate') and 'prototypes' not in overrides:

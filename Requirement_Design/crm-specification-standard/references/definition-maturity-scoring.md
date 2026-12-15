@@ -101,7 +101,7 @@ Unresolved record chưa map ảnh hưởng (items=null) làm effective levels Un
 Báo cáo Markdown gồm bảng tổng hợp từng artifact/scope, điểm đề xuất và điểm sau dependency check, bảng từng item, rationale, evidence pins, automatic adjustments, unresolved records, blockers và next actions. Điểm đề xuất không là điểm được công nhận. Báo cáo focused không thành full artifact score. Phần explain không tự tạo Business decision hoặc reviewer authority.
 
 ```sh
-python3 .agents/skills/crm-spec-kit/scripts/kit.py score --repo . --workstream p3 --assessment phase-3/spec/05-reviews/definition-assessment.json --format markdown
+python3 .agents/skills/crm-spec-kit/scripts/kit.py score --repo . --workstream p3 --assessment <repo-relative-assessment.json> --format markdown
 ```
 
 Kết quả chỉ xuất stdout, không ghi spec/assessment hoặc tạo report file. Khi target/evidence đổi, author cập nhật assessment hiện hành sau reassessment. Đây không là task/sprint event.

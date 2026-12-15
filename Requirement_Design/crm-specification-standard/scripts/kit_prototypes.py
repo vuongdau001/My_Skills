@@ -128,8 +128,6 @@ def validate(api, root, dirs, path, epic, scope=None):
     if not text(selection.get('review')):
         fail('Epic requires a Prototype walkthrough review path for the selected scope')
     review_path = object_file(root, selection['review'], '.md')
-    if not review_path.is_relative_to(root/dirs['reviews']):
-        fail('Prototype review record must be under the workstream reviews directory')
     review = obj(api['metadata'](review_path.read_text(encoding='utf-8')))
     evidence = obj(review.get('prototype_walkthrough'))
     if review.get('kind') != 'Review' or evidence.get('scope') != selection['scope'] or evidence.get('epic_sha256') != api['digest'](path):

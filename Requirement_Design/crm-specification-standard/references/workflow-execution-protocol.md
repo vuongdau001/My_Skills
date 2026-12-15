@@ -22,6 +22,10 @@ Nguồn function list/WBS/estimation và allocation áp dụng [scope checkpoint
 
 Read-only/status trả chat. Sửa target bằng workflow tác giả riêng khi được giao. Không tự commit/merge/push, post comment, tạo ticket hoặc thao tác CI. Prototype author được ghi HTML/CSS/JS fixture trong category được giao; product code và QA runtime thuộc tuyến khác.
 
+## Lưu kết quả review
+
+Review/check/assessment mặc định trả kết quả trong chat, gồm scope/revision, findings, evidence đã xem và phần chưa kiểm. Yêu cầu review/check không tự cấp quyền tạo hoặc cập nhật file review/assessment, kể cả khi thư mục reviews đã tồn tại. Chỉ lưu khi người dùng yêu cầu rõ hoặc giao thực hiện policy dự án có yêu cầu lưu; dùng vị trí hiện hành được chỉ định và không tự tạo thư mục. Kết quả trong chat không thay evidence lưu bền mà gate/approval thực tế yêu cầu; thiếu evidence thì báo thiếu, không tự tạo file để qua gate. Giữ nguyên file review cũ và các tham chiếu khi update kit.
+
 ## Review & Gate Semantics
 
 Dùng verdict Đạt/Không đạt/Chưa kiểm/N/A theo target/scope/revision. Full review xét catalog và Q01–Q07; Task dùng T01–T08/SMART. Thiếu input/authority ghi Chưa kiểm; có counterexample/gap ghi Không đạt; N/A có lý do. Không lấy điểm trung bình để bù blocker.

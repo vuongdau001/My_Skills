@@ -43,7 +43,7 @@ Biên bản là input: đọc file trong thư mục nguồn đã khai ở workst
 
 ## Execution Steps
 
-Các bước dưới đây áp dụng khi phép kiểm trên chọn đầu ra soạn Capability. Ghi evidence chọn cấp cha tại C06. Dùng lại [phân loại vai trò](../references/artifact-writing-standard.md#business-and-sdlc-roles) từ Setup Project. C03 giữ bên liên quan nghiệp vụ, C08 ghi quyết định và người xác nhận theo phạm vi, Work Context giữ trách nhiệm SDLC.
+Các bước dưới đây áp dụng khi phép kiểm trên chọn đầu ra soạn Capability. Ghi evidence chọn cấp cha tại C06. Dùng lại [phân loại vai trò](../references/artifact-writing-standard.md#business-and-sdlc-roles) từ Setup Project. C03 giữ bên liên quan nghiệp vụ, C08 ghi quyết định và người xác nhận theo phạm vi, trách nhiệm SDLC trả trong chat hoặc hồ sơ bàn giao riêng khi được giao.
 
 Thực hiện [intake hồ sơ đã có](../references/knowledge-records-and-evidence.md#tái-dùng-hồ-sơ-từ-đầu-vào) kể cả khi vào thẳng workflow này. Đối chiếu `knowledge_intake` và nguồn người dùng trước khi dựng scope. Dùng cùng ID/revision đã ghi ở Setup Project. Dẫn Assumption/Constraint/Decision vào C04–C06/C08 theo nơi chúng thực sự ảnh hưởng, đồng thời khai trace links cho dependency áp dụng.
 
@@ -63,12 +63,14 @@ Thực hiện [intake hồ sơ đã có](../references/knowledge-records-and-evi
 
 ## Outputs
 
+Review/check/assessment trả trong chat theo [quy tắc lưu kết quả](../references/workflow-execution-protocol.md#lưu-kết-quả-review); các yêu cầu record/file bên dưới chỉ áp dụng khi được giao lưu rõ ràng. Không tự tạo hoặc cập nhật file trong reviews.
+
 Soạn output theo [standard viết artifact](../references/artifact-writing-standard.md), bao gồm review/check/report/handoff; giữ độ sâu theo mode và write boundary của function.
 
 
 Kết quả xác định vị trí, gồm nguồn/revision, nhóm liền kề và lý do chọn cấp. Tùy căn cứ, bàn giao Capability C01–C08, Epic ứng viên dưới cấp cha phù hợp hoặc phân tích có điều kiện và câu hỏi cần làm rõ.
 
-Dùng [Work Context and Handoff Template](../assets/templates/work-context-and-handoff-template.md) để giữ function/target/revision, evidence, gaps, authority và receiver. Có thể ghi section trong hồ sơ hiện hành, không bắt file mới. **Write boundary:** chỉ artifacts trong phạm vi được giao; không product code/test hoặc external mutations.
+CAP kết thúc bằng metadata sau C08, không thêm Work Context hoặc mục bước tiếp theo. Function/target/revision, context thực hiện, receiver và bước tiếp trả trong chat; evidence nghiệp vụ và gaps giữ tại mục C tương ứng. Chỉ dùng [Work Context and Handoff Template](../assets/templates/work-context-and-handoff-template.md) cho hồ sơ bàn giao riêng khi được giao. **Write boundary:** chỉ artifacts trong phạm vi được giao; không product code/test hoặc external mutations.
 
 **Output templates:**
 
@@ -93,3 +95,9 @@ Outcome/authority chưa rõ thì ghi missing decision; không ép KPI số hoặ
 Kết quả mong đợi là phân loại có căn cứ trước khi soạn. Nếu nguồn chỉ ra một mục tiêu sử dụng trong năng lực rộng hơn, trả Epic ứng viên, cấp cha và phần còn cần xác nhận.
 
 Áp dụng [hồ sơ hiện hành](../references/current-state-and-history.md): cập nhật vị trí canonical theo target/scope, không tạo file theo lần chạy hoặc timeline. Review/check không tự sửa target; evidence stale phải được đánh giá lại.
+
+## Nội dung tối giản ở cấp Capability
+
+Áp dụng [ranh giới C01–C08](../references/capability-specification-catalog.md#ranh-giới-nội-dung-c01c08). Author không chép checklist thực hiện, lịch sử chỉnh sửa hoặc quy trình kit vào CAP. C08 giữ xác nhận, quyết định/điểm mở và điều kiện riêng còn chặn; CAP kết thúc bằng metadata sau C08, không thêm Work Context hoặc mục bước tiếp theo; thông tin điều phối trả trong chat hoặc hồ sơ bàn giao riêng khi được giao.
+
+Khi review, kiểm: (1) nội dung đúng tầng Capability; (2) không lặp hoặc tạo định nghĩa cạnh tranh; (3) rút gọn không mất nguồn, trách nhiệm, scope chưa xác nhận hoặc câu hỏi mở. Không yêu cầu thêm bảng chỉ để chứng minh đã theo quy trình. Review có giá trị/evidence giữ tại hồ sơ review, không xóa hoặc đổi verdict khi tinh giản CAP. Không tự chốt nghiệp vụ, chạy migration hay viết lại consumer vì template đổi.

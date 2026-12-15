@@ -5,7 +5,7 @@ description: "Soạn và review đặc tả CRM Capability/Epic/Story, solution,
 
 # CRM Workflow Kit
 
-Phiên bản **3.1.0**. Một public skill, 10 function nội bộ; không giả lập slash commands.
+Phiên bản **3.2.1**. Một public skill, 10 function nội bộ; không giả lập slash commands.
 
 ## Installation and Admin Requests
 
@@ -51,6 +51,10 @@ Khi đã được giao commit, đọc [commit policy](references/commit-message-
 
 Không tự spawn agents, triển khai product code/test runtime, commit/push/merge hoặc thao tác Jira/CI. User authorization rõ được xử lý theo scope riêng; hoàn tất workflow không là quyền làm external action. Phân biệt output prepared, review performed, authority approved và actual action confirmed.
 
+## Lưu kết quả review
+
+Review/check/assessment mặc định trả kết quả trong chat, gồm scope/revision, findings, evidence đã xem và phần chưa kiểm. Yêu cầu review/check không tự cấp quyền tạo hoặc cập nhật file review/assessment, kể cả khi thư mục reviews đã tồn tại. Chỉ lưu khi người dùng yêu cầu rõ hoặc giao thực hiện policy dự án có yêu cầu lưu; dùng vị trí hiện hành được chỉ định và không tự tạo thư mục. Kết quả trong chat không thay evidence lưu bền mà gate/approval thực tế yêu cầu; thiếu evidence thì báo thiếu, không tự tạo file để qua gate. Giữ nguyên file review cũ và các tham chiếu khi update kit.
+
 ## Registry & Verification
 
 [Manifest](reference-manifest.json) liên kết function → profile → workflow → refs/templates. Chạy scripts/validate_reference_pack.py; đó là kiểm chất lượng kit, không là nghiệp vụ pilot dự án hoặc DoR/DoD approval. [Migration](references/artifact-layout-and-migration.md) giữ workstream cũ nguyên khi update; chỉ đổi hồ sơ dự án trong bước migration được giao.
@@ -60,3 +64,11 @@ Không tự spawn agents, triển khai product code/test runtime, commit/push/me
 DEC giữ quyết định hiện hành, lý do có căn cứ, phạm vi và căn cứ; metadata cuối, không timeline/options đã bỏ. Theo [knowledge records](references/knowledge-records-and-evidence.md), ASM xác minh xong có thể đi thẳng vào CAP/Epic/shared model/contract hoặc hồ sơ hiện có; không bắt DEC mới. Cập nhật evidence và mọi consumer trước khi xóa, giữ phần chưa xác minh.
 
 CAP/Epic giữ một nơi định nghĩa cho nội dung sở hữu và ref chính sách dùng chung; không đưa chi tiết màn hình lên CAP hoặc ép mọi shared rule thành DEC. Chỉnh lý nhiều hồ sơ dùng [review theo chủ đề](references/requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề), tách duyệt tổ chức khỏi xác nhận nghiệp vụ. Không tự áp dụng vào spec khi chỉ update package; schema, 10 functions và C01–C08/E01–E16 giữ nguyên.
+
+## Liên kết tài liệu — 3.2.0
+
+Áp dụng [binding cấu trúc/live/snapshot](references/revision-and-change-impact.md#liên-kết-cấu-trúc-dependency-và-bằng-chứng). Quan hệ cha–con khai một chiều, không pin revision/hash. Dependency khai tại consumer; evidence/verifies giữ pin chính xác. Update kit không tự migration hồ sơ hoặc xác nhận lại approval.
+
+## Capability tối giản — 3.2.1
+
+Áp dụng [ranh giới C01–C08](references/capability-specification-catalog.md#ranh-giới-nội-dung-c01c08): mỗi thông tin một nơi sở hữu, không nhúng tự thuật AI, lịch sử chỉnh sửa hoặc quy trình chung vào CAP. Giữ căn cứ, trách nhiệm và câu hỏi mở; review evidence thuộc hồ sơ review. CAP kết thúc bằng metadata sau C08, không thêm Work Context hoặc mục bước tiếp theo; context thực hiện và bước tiếp trả trong chat hoặc hồ sơ bàn giao riêng khi được giao. Template đổi không tự cho phép viết lại spec hiện hữu hoặc chốt nghiệp vụ.

@@ -6,7 +6,7 @@ ID: CRM-REVISION-IMPACT · CRM Workflow Kit 3.0.0
 
 ## Revision áp dụng
 
-Consumer tham chiếu target ID, scope, path/locator và revision cụ thể. Working tree là nội dung chưa commit; không tự gọi đó là nội dung đã merge hoặc đã được duyệt.
+Consumer khai liên kết theo mục đích: cấu trúc, phụ thuộc nội dung hiện hành hoặc bằng chứng đánh giá. Không pin revision/hash chỉ để khai cha–con. Working tree là nội dung chưa commit; không tự gọi đó là nội dung đã merge hoặc đã được duyệt.
 
 <a id="workflow-4-1"></a>
 
@@ -57,3 +57,25 @@ Làm rõ Capability/Epic → solution và Story allocation → review → kiểm
 crm-assess-change so delta với nội dung hiện hành, truy consumer và chỉ rõ evidence mất hiệu lực. Khi được giao author, cập nhật bản canonical rồi review lại phần ảnh hưởng. Giữ ID cùng mục tiêu, tăng revision; lịch sử và rationale qua Git. Không tự giữ old approval cho new behavior.
 
 Các anchor workflow-* được giữ để truy nguồn bản standard gốc; policy hiện hành ở nội dung 3.0.0 này. Xem [hồ sơ hiện hành](current-state-and-history.md).
+
+## Liên kết cấu trúc, dependency và bằng chứng
+
+Một quan hệ cấu trúc chỉ khai một chiều tại nơi nhận: Epic ghi `parent` tới CAP; Story ghi `parent` tới Epic. Công cụ suy chiều ngược. C06 vẫn giải thích allocation và dẫn Epic để đọc hiểu, không lưu danh sách pin con phải đồng bộ. `applies-to` cũ tiếp tục được đọc như cấu trúc phân bổ; nếu đang dùng nó để diễn đạt policy bắt buộc, chuyển thành `depends-on` tại consumer khi được giao migration. Không tự sửa hồ sơ dự án khi update kit.
+
+`trace_links[].binding` có ba giá trị:
+
+| Binding | Dùng cho | Dữ liệu và phép kiểm |
+|---|---|---|
+| `structural` | `parent`, `applies-to` | ID, path, relation. Kiểm tồn tại, ID và locator; không so revision/hash. Pin cũ vẫn đọc nhưng không buộc đồng bộ. |
+| `live` | Dependency nội dung như `depends-on`, `derived-from` | ID, path/locator và relation; revision/hash tùy chọn là căn cứ đã đối chiếu. Nếu có pin và nội dung đổi, cảnh báo `dependency-review`, không tự kết luận sai nghiệp vụ hoặc bắt sửa consumer. |
+| `snapshot` | `verifies`, evidence hoặc input cần đối chiếu chính xác | Revision và SHA-256 bắt buộc. Sai khác là lỗi evidence, không tự refresh để giữ verdict. |
+
+Mặc định: `parent`/`applies-to` là structural, `verifies` và evidence là snapshot, các relation còn lại là live. Không cho evidence/verifies hạ thành live hoặc structural. Các quan hệ vẫn tham gia dependency closure theo chiều ngữ nghĩa hiện có; binding chỉ điều chỉnh cách kiểm phiên bản, không xóa nghĩa vụ authority/record/gate.
+
+Khai dependency tại nơi sử dụng, tới phạm vi thực sự tiêu thụ bằng ID/anchor ổn định. Không khai lại chiều ngược chỉ để tra cứu. Metadata có thể bỏ pin live để tránh nhiễu; khi đó lint chỉ kiểm cấu trúc và không chứng minh dependency đã được đánh giá. Khi nguồn đổi, crm-assess-change phải so delta và tìm consumer theo graph; không dựa việc không có cảnh báo để tuyên bố không ảnh hưởng.
+
+Cha sửa câu chữ hoặc con bổ sung chi tiết trong phạm vi không mặc định yêu cầu sửa phía kia. Đổi phạm vi/control chung phải đánh giá các consumer liên quan. Con phát hiện cần đổi outcome/ranh giới phải chuyển câu hỏi về nơi sở hữu, không tự mở rộng nghiệp vụ.
+
+Review/test/approval giữ input phiên bản chính xác một lần trong hồ sơ đánh giá. Hash toàn file không phải semantic hash và không giúp khôi phục nội dung. Khi cần tái hiện bản đã commit, dẫn commit thật; working tree cần snapshot bất biến có thể truy xuất. Validator hiện chỉ so file trong checkout, chưa resolve lịch sử Git: evidence cũ khác checkout được báo stale, không có nghĩa lần đánh giá lịch sử chưa từng hợp lệ. Không tạo thêm baseline package bắt buộc và không sao chép pin này vào mọi CAP/Epic.
+
+Migration là công việc riêng: phân loại từng liên kết, bỏ pin cấu trúc trùng lặp, giữ pin evidence, chỉ chuyển policy `applies-to` thành dependency khi đã xác định consumer; không sửa hash hàng loạt để làm sạch lint.

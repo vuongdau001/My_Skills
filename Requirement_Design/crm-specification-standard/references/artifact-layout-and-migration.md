@@ -15,11 +15,12 @@ Lấy path từ context artifact_paths, không hard-code số thư mục trong w
 02-epics/
 03-stories/
 04-tasks/
-05-reviews/
 06-prototypes/
 ```
 
-Workstream mới có layout_version: 3, record_schema_version: 3 và prototype_gate: true. Nếu tắt prototype_gate mà không override prototypes thì helper không scaffold category này. Legacy layout dùng các tên không đánh số: capabilities, epics, stories, tasks, reviews, prototypes và 00-project.
+Workstream mới có layout_version: 3, record_schema_version: 3 và prototype_gate: true. Nếu tắt prototype_gate mà không override prototypes thì helper không scaffold category này. Legacy layout dùng các tên không đánh số: capabilities, epics, stories, tasks, prototypes và 00-project.
+
+Category reviews đã bỏ ở cả hai layout; không còn key `artifact_paths.reviews`. Config cũ có key này cần bỏ trước khi chạy helper; không thay bằng category mới. Không đổi số `06-prototypes`. File/thư mục review hiện có vẫn được giữ và lint đọc; update không xóa hay di chuyển chúng.
 
 ## Workstream hiện hữu
 

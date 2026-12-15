@@ -202,3 +202,13 @@ Không ép các loại thành cùng một form. Template chuyên biệt quyết 
 ### Self-check và giới hạn công cụ
 
 Người soạn kiểm: ranh giới các item có nhìn thấy được, phần hành vi/expected result khác phần chưa chốt, list có gọn và bảng có cần tách không. So trước/sau để bảo toàn statement, state, ID, link destinations và heading fragments; tăng revision và xử lý consumer pin theo policy khi byte thay đổi. Reviewer ghi witness/locator cụ thể nếu khó đọc hoặc mất nghĩa, không chấm điểm dựa số bullet/separator/diagram. Lint kiểm cấu trúc/link/schema, không chứng nhận bố cục đẹp trên mọi viewer hoặc semantic approval.
+
+## Nội dung tối giản và một nơi sở hữu
+
+Mỗi thông tin có một nơi sở hữu; nơi khác dẫn chiếu khi cần. Giữ nhu cầu, căn cứ, trách nhiệm, kết quả cần đạt và câu hỏi chưa xác nhận. Bỏ lời tự thuật của AI, nhật ký chỉnh sửa, checklist quy trình đã thực hiện và disclaimer lặp. Không mặc định Git đã lưu thay đổi khi chưa commit.
+
+Trạng thái xác nhận chung ghi một lần; chỉ nêu ngoại lệ tại mục bị ảnh hưởng. Không xóa giới hạn evidence, nguồn, câu hỏi mở hoặc điều kiện riêng còn chặn để rút ngắn. Review đã thực hiện và bằng chứng có giá trị được lưu ở hồ sơ review đúng phạm vi/revision, không chép bảng tự kiểm vào CAP và không xóa evidence lịch sử để tài liệu trông gọn.
+
+Template hướng dẫn nội dung, không bắt số bảng, dòng, bullet, ACC hoặc câu hỏi. Chọn bảng cho mapping ngắn; giữ mục có mã và đoạn ngắn khi bảng sẽ chứa nhiều câu dài. Mục tùy chọn không có thông tin riêng thì bỏ. Độ gọn, đúng tầng và ý nghĩa cần review nội dung; không thêm lint theo độ dài hay hình thức.
+
+C08 sở hữu xác nhận, quyết định/điểm mở và điều kiện riêng còn chặn. Capability kết thúc bằng metadata sau C08, không thêm Work Context hoặc mục bước tiếp theo. Context thực hiện, trách nhiệm SDLC và đề xuất bước tiếp trả trong chat; chỉ dùng hồ sơ bàn giao riêng khi được giao. Quy trình gate chung dẫn kit/policy, không chép thành nội dung Capability.
