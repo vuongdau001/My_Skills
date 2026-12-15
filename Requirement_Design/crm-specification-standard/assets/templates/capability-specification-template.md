@@ -40,4 +40,4 @@ Trạng thái xác nhận theo scope/revision nếu chưa có ở đầu. Quyế
 
 Điều kiện riêng còn chặn chỉ ghi khi chưa thể hiện đủ trong bảng điểm mở. Dẫn policy cho gate chung và hồ sơ review cho kết quả đánh giá; không nhúng mặc định bảng tự kiểm C01–C08/Q01–Q07 hoặc lịch sử chỉnh sửa.
 
-Work Context là tùy chọn: chỉ giữ bước tiếp hoặc thông tin bàn giao riêng chưa có ở C08, không bắt số bullet. Kết thúc bằng [metadata](artifact-metadata-template.md); tuân [hồ sơ hiện hành](../../references/current-state-and-history.md), không tạo báo cáo theo lần chạy.
+Kết thúc bằng [metadata](artifact-metadata-template.md); tuân [hồ sơ hiện hành](../../references/current-state-and-history.md), không tạo báo cáo theo lần chạy.

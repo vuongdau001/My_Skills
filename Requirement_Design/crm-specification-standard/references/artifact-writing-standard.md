@@ -211,4 +211,4 @@ Trạng thái xác nhận chung ghi một lần; chỉ nêu ngoại lệ tại m
 
 Template hướng dẫn nội dung, không bắt số bảng, dòng, bullet, ACC hoặc câu hỏi. Chọn bảng cho mapping ngắn; giữ mục có mã và đoạn ngắn khi bảng sẽ chứa nhiều câu dài. Mục tùy chọn không có thông tin riêng thì bỏ. Độ gọn, đúng tầng và ý nghĩa cần review nội dung; không thêm lint theo độ dài hay hình thức.
 
-C08 sở hữu xác nhận, quyết định/điểm mở và điều kiện riêng còn chặn. Work Context chỉ giữ việc tiếp theo hoặc thông tin bàn giao riêng chưa có ở C08; có thể bỏ khi không có gì bổ sung. Quy trình gate chung dẫn kit/policy, không chép thành nội dung Capability.
+C08 sở hữu xác nhận, quyết định/điểm mở và điều kiện riêng còn chặn. Capability kết thúc bằng metadata sau C08, không thêm Work Context hoặc mục bước tiếp theo. Context thực hiện, trách nhiệm SDLC và đề xuất bước tiếp trả trong chat; chỉ dùng hồ sơ bàn giao riêng khi được giao. Quy trình gate chung dẫn kit/policy, không chép thành nội dung Capability.

@@ -10,7 +10,7 @@ Một đoạn nêu việc được giao hoặc output đang bàn giao. Dùng [pr
 
 ## Chọn mức sử dụng
 
-Các mục dưới đây dùng theo nhu cầu bàn giao, không phải checklist bắt buộc nhúng vào mọi artifact. Với CAP, C08 đã giữ trạng thái xác nhận, quyết định/điểm mở và điều kiện riêng còn chặn; Work Context chỉ bổ sung bước tiếp hoặc context thực hiện chưa có ở đó. Bỏ mục nếu không có thông tin riêng, không giới hạn số bullet và không lặp evidence review hay quy trình chung. Phân biệt sự kiện chuẩn bị/review/duyệt/thực hiện khi có sự kiện thật; không dựng bốn bảng trống.
+Các mục dưới đây dùng theo nhu cầu bàn giao, không phải checklist bắt buộc nhúng vào mọi artifact. Không nhúng mẫu này hoặc mục bước tiếp theo vào CAP. CAP kết thúc bằng metadata sau C08; context thực hiện và bước tiếp trả trong chat, chỉ tạo/cập nhật hồ sơ bàn giao riêng khi được giao. Với các artifact khác, bỏ mục nếu không có thông tin riêng, không giới hạn số bullet và không lặp evidence review hay quy trình chung. Phân biệt sự kiện chuẩn bị/review/duyệt/thực hiện khi có sự kiện thật; không dựng bốn bảng trống.
 
 ## Bối cảnh cần biết
 

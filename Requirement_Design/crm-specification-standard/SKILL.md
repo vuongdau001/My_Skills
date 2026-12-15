@@ -67,4 +67,4 @@ CAP/Epic giữ một nơi định nghĩa cho nội dung sở hữu và ref chín
 
 ## Capability tối giản — 3.2.1
 
-Áp dụng [ranh giới C01–C08](references/capability-specification-catalog.md#ranh-giới-nội-dung-c01c08): mỗi thông tin một nơi sở hữu, không nhúng tự thuật AI, lịch sử chỉnh sửa hoặc quy trình chung vào CAP. Giữ căn cứ, trách nhiệm và câu hỏi mở; review evidence thuộc hồ sơ review. Template đổi không tự cho phép viết lại spec hiện hữu hoặc chốt nghiệp vụ.
+Áp dụng [ranh giới C01–C08](references/capability-specification-catalog.md#ranh-giới-nội-dung-c01c08): mỗi thông tin một nơi sở hữu, không nhúng tự thuật AI, lịch sử chỉnh sửa hoặc quy trình chung vào CAP. Giữ căn cứ, trách nhiệm và câu hỏi mở; review evidence thuộc hồ sơ review. CAP kết thúc bằng metadata sau C08, không thêm Work Context hoặc mục bước tiếp theo; context thực hiện và bước tiếp trả trong chat hoặc hồ sơ bàn giao riêng khi được giao. Template đổi không tự cho phép viết lại spec hiện hữu hoặc chốt nghiệp vụ.
