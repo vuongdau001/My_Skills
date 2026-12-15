@@ -93,3 +93,9 @@ Outcome/authority chưa rõ thì ghi missing decision; không ép KPI số hoặ
 Kết quả mong đợi là phân loại có căn cứ trước khi soạn. Nếu nguồn chỉ ra một mục tiêu sử dụng trong năng lực rộng hơn, trả Epic ứng viên, cấp cha và phần còn cần xác nhận.
 
 Áp dụng [hồ sơ hiện hành](../references/current-state-and-history.md): cập nhật vị trí canonical theo target/scope, không tạo file theo lần chạy hoặc timeline. Review/check không tự sửa target; evidence stale phải được đánh giá lại.
+
+## Nội dung tối giản ở cấp Capability
+
+Áp dụng [ranh giới C01–C08](../references/capability-specification-catalog.md#ranh-giới-nội-dung-c01c08). Author không chép checklist thực hiện, lịch sử chỉnh sửa hoặc quy trình kit vào CAP. C08 giữ xác nhận, quyết định/điểm mở và điều kiện riêng còn chặn; Work Context chỉ bổ sung thông tin chưa có, có thể bỏ.
+
+Khi review, kiểm: (1) nội dung đúng tầng Capability; (2) không lặp hoặc tạo định nghĩa cạnh tranh; (3) rút gọn không mất nguồn, trách nhiệm, scope chưa xác nhận hoặc câu hỏi mở. Không yêu cầu thêm bảng chỉ để chứng minh đã theo quy trình. Review có giá trị/evidence giữ tại hồ sơ review, không xóa hoặc đổi verdict khi tinh giản CAP. Không tự chốt nghiệp vụ, chạy migration hay viết lại consumer vì template đổi.

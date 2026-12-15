@@ -8,6 +8,10 @@ ID: **TPL-WORK-CONTEXT** · CRM Workflow Kit 3.1.0 · 12/12/2026
 
 Một đoạn nêu việc được giao hoặc output đang bàn giao. Dùng [protocol](../../references/workflow-execution-protocol.md); có thể là section trong hồ sơ hiện hành.
 
+## Chọn mức sử dụng
+
+Các mục dưới đây dùng theo nhu cầu bàn giao, không phải checklist bắt buộc nhúng vào mọi artifact. Với CAP, C08 đã giữ trạng thái xác nhận, quyết định/điểm mở và điều kiện riêng còn chặn; Work Context chỉ bổ sung bước tiếp hoặc context thực hiện chưa có ở đó. Bỏ mục nếu không có thông tin riêng, không giới hạn số bullet và không lặp evidence review hay quy trình chung. Phân biệt sự kiện chuẩn bị/review/duyệt/thực hiện khi có sự kiện thật; không dựng bốn bảng trống.
+
 ## Bối cảnh cần biết
 
 | Thông tin | Giá trị thực |

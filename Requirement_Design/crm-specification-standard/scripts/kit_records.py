@@ -174,12 +174,24 @@ def audit(api, repo, cfg, ws, docs, definitions, issue, args):
             emit('ERROR','record-reference',p,'Reference requires path')
             return
         revision, sha = ref.get('revision'), ref.get('sha256')
-        if not isinstance(revision,str) or not revision.strip():
+        relation = ref.get('relation')
+        binding = ref.get('binding', 'snapshot' if evidence or relation == 'verifies' else
+                          'structural' if relation in {'parent', 'applies-to'} else 'live')
+        if binding not in {'structural', 'live', 'snapshot'}:
+            emit('ERROR','reference-binding',p,'Unknown reference binding: '+str(binding))
+            return
+        if (evidence or relation == 'verifies') and binding != 'snapshot':
+            emit('ERROR','reference-binding',p,'Evidence/verifies requires snapshot binding')
+            return
+        if binding == 'structural' and relation not in {'parent', 'applies-to'}:
+            emit('ERROR','reference-binding',p,'Structural binding only supports parent/applies-to')
+            return
+        if binding == 'snapshot' and (not isinstance(revision,str) or not revision.strip()):
             emit('ERROR','reference-revision',p,'Reference requires revision: '+href)
         if sha is not None and (not isinstance(sha,str) or not re.fullmatch(r'[a-f0-9]{64}',sha)):
             emit('ERROR','reference-hash',p,'Invalid SHA-256: '+href)
-        if evidence and not sha:
-            emit('ERROR','evidence-pin',p,'Evidence requires SHA-256: '+href)
+        if binding == 'snapshot' and not sha:
+            emit('ERROR','evidence-pin',p,'Snapshot requires SHA-256: '+href)
         url = urlsplit(href)
         if url.scheme in {'http','https'}:
             if not evidence:
@@ -196,8 +208,10 @@ def audit(api, repo, cfg, ws, docs, definitions, issue, args):
         if not target.is_relative_to(repo) or not target.is_file():
             emit('ERROR','reference-path',p,'Missing or escaping reference: '+href)
             return
-        if sha and api['digest'](target) != sha:
-            emit('ERROR','stale-reference',p,'Content hash mismatch: '+href)
+        if binding != 'structural' and sha and api['digest'](target) != sha:
+            emit('ERROR' if binding == 'snapshot' else 'WARN',
+                 'stale-reference' if binding == 'snapshot' else 'dependency-review',p,
+                 'Content changed; assess affected scope, do not refresh pins automatically: '+href)
         if url.fragment:
             if target.suffix != '.md' or api['load_validator']().normalize_fragment(url.fragment) not in api['load_validator']().anchors(target.read_text(encoding='utf-8'))[0]:
                 emit('ERROR','reference-anchor',p,'Missing Markdown anchor: '+href)
@@ -226,9 +240,11 @@ def audit(api, repo, cfg, ws, docs, definitions, issue, args):
             if '#' + api['load_validator']().normalize_fragment(url.fragment) not in anchors_by_path[target]:
                 emit('ERROR','trace-use-case-locator',p,'Use Case trace must point to an E03 heading or legacy explicit anchor: '+href)
         target_revision = revisions.get(identity)
-        if target_revision is not None and target_revision != revision:
-            emit('ERROR','stale-revision',p,'Target revision mismatch: '+identity)
-        elif target_revision is None and not sha:
+        if binding != 'structural' and revision is not None and target_revision is not None and target_revision != revision:
+            emit('ERROR' if binding == 'snapshot' else 'WARN',
+                 'stale-revision' if binding == 'snapshot' else 'dependency-review',p,
+                 'Target revision changed; assess affected scope: '+identity)
+        elif binding == 'snapshot' and target_revision is None and not sha:
             emit('WARN','revision-unverified',p,'Target has no structured revision; pin SHA-256: '+identity)
             if source:
                 unverified.add(source)

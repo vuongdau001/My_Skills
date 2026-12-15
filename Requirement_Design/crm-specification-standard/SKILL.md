@@ -5,7 +5,7 @@ description: "Soạn và review đặc tả CRM Capability/Epic/Story, solution,
 
 # CRM Workflow Kit
 
-Phiên bản **3.1.0**. Một public skill, 10 function nội bộ; không giả lập slash commands.
+Phiên bản **3.2.1**. Một public skill, 10 function nội bộ; không giả lập slash commands.
 
 ## Installation and Admin Requests
 
@@ -60,3 +60,11 @@ Không tự spawn agents, triển khai product code/test runtime, commit/push/me
 DEC giữ quyết định hiện hành, lý do có căn cứ, phạm vi và căn cứ; metadata cuối, không timeline/options đã bỏ. Theo [knowledge records](references/knowledge-records-and-evidence.md), ASM xác minh xong có thể đi thẳng vào CAP/Epic/shared model/contract hoặc hồ sơ hiện có; không bắt DEC mới. Cập nhật evidence và mọi consumer trước khi xóa, giữ phần chưa xác minh.
 
 CAP/Epic giữ một nơi định nghĩa cho nội dung sở hữu và ref chính sách dùng chung; không đưa chi tiết màn hình lên CAP hoặc ép mọi shared rule thành DEC. Chỉnh lý nhiều hồ sơ dùng [review theo chủ đề](references/requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề), tách duyệt tổ chức khỏi xác nhận nghiệp vụ. Không tự áp dụng vào spec khi chỉ update package; schema, 10 functions và C01–C08/E01–E16 giữ nguyên.
+
+## Liên kết tài liệu — 3.2.0
+
+Áp dụng [binding cấu trúc/live/snapshot](references/revision-and-change-impact.md#liên-kết-cấu-trúc-dependency-và-bằng-chứng). Quan hệ cha–con khai một chiều, không pin revision/hash. Dependency khai tại consumer; evidence/verifies giữ pin chính xác. Update kit không tự migration hồ sơ hoặc xác nhận lại approval.
+
+## Capability tối giản — 3.2.1
+
+Áp dụng [ranh giới C01–C08](references/capability-specification-catalog.md#ranh-giới-nội-dung-c01c08): mỗi thông tin một nơi sở hữu, không nhúng tự thuật AI, lịch sử chỉnh sửa hoặc quy trình chung vào CAP. Giữ căn cứ, trách nhiệm và câu hỏi mở; review evidence thuộc hồ sơ review. Template đổi không tự cho phép viết lại spec hiện hữu hoặc chốt nghiệp vụ.

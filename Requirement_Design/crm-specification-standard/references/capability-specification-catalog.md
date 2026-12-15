@@ -1,6 +1,6 @@
 # Danh mục nội dung và tiêu chí Capability
 
-Mã tài liệu: **CRM-CAPABILITY** · Gói CRM 3.1.0 · 12/12/2026
+Mã tài liệu: **CRM-CAPABILITY** · Gói CRM 3.2.1 · 15/12/2026
 
 **Đọc khi:** tiếp nhận năng lực/phạm vi, phân rã thành Epic, nghiệm thu liên Epic. **Đầu vào:** nhu cầu và source có authority, constraints, các Epic hiện có. **Đầu ra:** Capability brief, scope allocation, phương pháp acceptance và quyết định; dùng [mẫu Capability](../assets/templates/capability-specification-template.md).
 
@@ -47,3 +47,20 @@ C01–C04 giữ nhu cầu, outcome và ranh giới hiện hành; proposal/gap c�
 C06 giữ allocation được chọn và lý do có căn cứ; không nối lịch sử các lần phân rã. C07 kiểm kết quả và tác động dây chuyền liên Epic, không lặp toàn bộ AC cục bộ. C08 tách quyết định đã xác nhận, câu hỏi mở và trách nhiệm bàn giao. Duyệt tổ chức khác xác nhận nghiệp vụ.
 
 Kết luận ASM thuộc trách nhiệm Capability có thể cập nhật trực tiếp vào mục sở hữu cùng evidence, revision và consumers theo [knowledge records](knowledge-records-and-evidence.md#đóng-assumption-theo-nơi-sở-hữu-kết-luận), không cần DEC trung gian. Không xoá gap hoặc làm mất phạm vi chưa kiểm để tạo cảm giác final.
+
+## Ranh giới nội dung C01–C08
+
+Áp dụng [nguyên tắc tối giản](artifact-writing-standard.md#nội-dung-tối-giản-và-một-nơi-sở-hữu). Giữ nghĩa vụ catalog và độ sâu phù hợp bước đang xét; không chép quy trình kit hoặc dựng thêm quyết định để đủ template.
+
+| Mục | Nội dung sở hữu | Dẫn sang nơi khác |
+|---|---|---|
+| C01 | Ai gặp vấn đề gì, nguồn và rationale cần Capability riêng; sponsor/authority hoặc gap | Rule chi tiết về C05/Epic; trạng thái xác nhận về C08. Không bỏ rationale vì cho là hiển nhiên. |
+| C02 | Outcome, nhóm được đánh giá và phương pháp đánh giá tổng quát | C07 giữ hành trình chứng minh. Không tự tạo KPI; chỉ số chưa chọn có thể bỏ, nhưng nghĩa vụ lợi ích/hợp đồng còn mở phải giữ ở C08. Chỉ số được chọn vẫn cần kế hoạch đo. |
+| C03 | Bên liên quan và quyền lợi cần bảo vệ | Actor/quyền cụ thể tại Epic; câu hỏi stakeholder ở C08. |
+| C04 | Trong/ngoài phạm vi, giai đoạn, ranh giới, giả định và ràng buộc ảnh hưởng | C06 giữ nơi nhận. Thuộc Capability khác không có nghĩa Customer không cần dependency đó. |
+| C05 | Nghĩa vụ chung, nơi định nghĩa và consumer | Rule/validation/state/API chi tiết tại hồ sơ sở hữu. CTL là mã cục bộ tùy chọn. |
+| C06 | Phạm vi nguồn → Epic hoặc gap, rationale phân bổ và dependency | Có thể gộp mapping nguồn vào bảng Epic; phải thấy nguồn tách nhiều nơi và fragment chưa nhận. Chỉ giữ kế hoạch dependency riêng, không chép quy trình điều phối chung. |
+| C07 | Bối cảnh, hành trình xuyên Epic, kết quả phối hợp và liên hệ outcome | Không lặp nhu cầu/outcome C02, AC cục bộ hoặc chi tiết implementation/testcase. Không cố định số ACC hoặc ép thành bảng. |
+| C08 | Xác nhận hiện hành theo scope/revision, quyết định/điểm mở, căn cứ, bên xác nhận và điều kiện riêng còn chặn | Chi tiết quyết định dẫn hồ sơ sở hữu; review evidence dẫn hồ sơ review. Không mặc định nhúng bảng tự kiểm C/Q, lịch sử sửa hoặc quy trình chuyển bước chung. |
+
+Rút gọn không đóng câu hỏi thay BA. Khi câu hỏi có kết luận, cập nhật nơi sở hữu cùng căn cứ và consumer; không chỉ xóa câu hỏi để tạo cảm giác đã hoàn tất. Khi nội dung đã xác nhận có authority/evidence hợp lệ đúng phạm vi thì tái dùng, không yêu cầu chốt lại máy móc.
