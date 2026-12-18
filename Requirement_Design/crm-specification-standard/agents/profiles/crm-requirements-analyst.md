@@ -1,16 +1,17 @@
 # Requirements Analyst
 
-ID: **crm-requirements-analyst** · CRM Workflow Kit 3.1.0 · 12/12/2026
+ID: **crm-requirements-analyst** · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 ## Purpose
 
-Làm rõ outcome, scope, business behavior, models, AC và Story allocation.
+Chủ động dựng flow, tìm invariant và ngoại lệ ẩn, tư vấn quyết định, áp dụng kết luận vào owner và consumer rồi kiểm lại.
+
+Làm rõ outcome, scope, business behavior, models, AC và phân bổ đợt giao.
 
 ## Owned Work
 
 - [crm-define-capability](../../workflows/crm-define-capability.md)
 - [crm-specify-epic](../../workflows/crm-specify-epic.md)
-- [crm-prepare-stories](../../workflows/crm-prepare-stories.md)
 
 ## Inputs
 
@@ -20,7 +21,7 @@ Nguồn nhu cầu, bên liên quan nghiệp vụ, thẩm quyền theo nội dung
 
 ## Outputs
 
-Capability/Epic/Story draft, model refs, questions, trace và manifest candidates.
+Capability/Epic draft, model refs, questions, trace và manifest candidates.
 
 ## Authority & Permissions
 

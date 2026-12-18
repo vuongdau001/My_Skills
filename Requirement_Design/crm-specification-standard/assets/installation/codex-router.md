@@ -1,7 +1,7 @@
 <!-- crm-spec-kit:router:start -->
 ## CRM Spec Kit routing
 
-For CRM requirements, Capability/Epic/Story, solution, review, readiness, handoff, completion or change-impact work, read `.agents/skills/crm-spec-kit/SKILL.md`, project config and the selected spec_root AGENTS.md. Select workstream/target/current revision and run kit.py context for one of 10 internal functions. Status questions are answered on demand; no baseline/report/pilot workflow.
+For CRM requirements, Capability/Epic, solution, review, readiness, handoff, completion or change-impact work, read `.agents/skills/crm-spec-kit/SKILL.md`, project config and the selected spec_root AGENTS.md. Select workstream/target/current revision and run kit.py context for the current purpose. Coordinate authorized authoring and checks through verification. Use the same behavior references for development and QA. Status questions are answered on demand; no baseline/report/pilot workflow.
 
 Keep one current canonical artifact per target/scope; history belongs in Git. Reviews/checks do not edit their targets or grant approval. Preserve other repository instructions and workflow boundaries.
 

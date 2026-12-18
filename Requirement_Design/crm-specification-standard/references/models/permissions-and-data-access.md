@@ -22,13 +22,13 @@ Nếu thiếu input ghi **Chưa kiểm**; có gap/mâu thuẫn ghi **Không đ�
 
 ### D05. Permission matrix và phạm vi dữ liệu
 
-**Khi dùng:** mọi Story phải biết actor và quyền áp dụng; backend-only vẫn cần đánh giá.
+**Khi dùng:** mọi Epic phải biết actor và quyền áp dụng; backend-only vẫn cần đánh giá.
 
 **Trường tối thiểu:** role/principal, action, resource/object, ownership/tenant/data scope, state/condition, field restriction, allow/deny outcome và source authority.
 
 **Review đủ:** có positive/negative cases; xét role đúng nhưng resource/state sai; server enforcement không chỉ ẩn nút UI; delegation/self-approval nếu có; data exposure và error message không làm lộ ngoài phạm vi; role/ownership đổi trong lúc thao tác có kết quả xác định nếu áp dụng.
 
-Quyền dùng chung tham chiếu version chung. Story không được giảm kiểm quyền để tách thành phần nhỏ hơn.
+Quyền dùng chung tham chiếu version chung. Epic không được giảm kiểm quyền để tách thành phần nhỏ hơn.
 
 
 ---

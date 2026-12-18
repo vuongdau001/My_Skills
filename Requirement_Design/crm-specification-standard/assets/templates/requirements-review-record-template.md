@@ -12,7 +12,7 @@ Mở bằng target/scope/revision và mục tiêu review. Nêu full/focused, che
 
 ## Input và phạm vi kiểm
 
-Nguồn, actor nghiệp vụ liên quan, người có thẩm quyền với từng nội dung, revision và hash target, cùng policy áp dụng. Thiếu input/authority nêu rõ. Dùng C01–C08, E01–E16, S01–S12 hoặc T01–T08 đúng loại; full specification review xét Q01–Q07.
+Nguồn, actor nghiệp vụ liên quan, người có thẩm quyền với từng nội dung, revision và hash target, cùng policy áp dụng. Thiếu input/authority nêu rõ. Dùng C01–C08, E01–E16 đúng loại; full specification review xét Q01–Q07.
 
 ## Kết quả từng phép kiểm
 

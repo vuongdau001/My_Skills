@@ -22,7 +22,7 @@ Thực hiện các bước bên dưới và lưu [review record](../../assets/te
 
 1. Dev/TL đối chiếu yêu cầu với code/data/interfaces/constraints hiện tại; ghi solution delta và cơ sở nhận định. Không coi việc tên API có trong tài liệu là API đã tồn tại/được phép dùng.
 2. Kiểm dependency owner/counterpart, quyền, giới hạn hệ ngoài, dữ liệu/môi trường và khả năng quan sát kết quả. Ghi commitment hoặc blocker.
-3. Với điều chưa biết có thể làm thay đổi feasibility/expected behavior, thực hiện khảo sát/PoC/benchmark phù hợp rủi ro, hoặc giữ scope ở trạng thái chưa đạt. Không tạo Task phân tích mặc định; nghiên cứu có thể nằm trên Epic, Task kỹ thuật độc lập chỉ khi cần output/timebox được lập kế hoạch riêng.
+3. Khi chưa biết hệ thống có đáp ứng được điều kiện hay không, nêu phép thử, dữ liệu và người xác nhận. Giữ kết luận ở mức chưa kiểm cho đến khi có bằng chứng.
 4. QA xác nhận phương pháp kiểm khả thi; PM/leads kiểm estimate, capacity và mốc bàn giao. Requirement phải mô tả what/constraint đúng cấp; giải pháp how để trong solution, trừ constraint đã được chấp thuận.
 5. Ghi feasibility verdict và assumptions còn lại. Assumption ảnh hưởng nội dung bắt buộc phải được giải quyết hoặc theo cơ chế được cấp có thẩm quyền duyệt; không dùng một nhãn risk accepted để tuyên bố điều chưa biết là đã chứng minh được.
 

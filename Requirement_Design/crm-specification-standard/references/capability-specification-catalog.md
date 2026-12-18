@@ -1,6 +1,8 @@
 # Danh mục nội dung và tiêu chí Capability
 
-Mã tài liệu: **CRM-CAPABILITY** · Gói CRM 3.2.1 · 15/12/2026
+Ưu tiên C05 cho định nghĩa chung, lifecycle, chính sách quyền và dữ liệu cùng nghĩa. Dùng [quy trình chuyển owner](engineer-guide.md#thực-thi-thay-đổi-đã-giao) để xử lý consumer. C07 xác minh invariant xuyên Epic, C08 tập trung quyết định chung.
+
+Mã tài liệu: **CRM-CAPABILITY** · Gói CRM 4.5.0 · 18/12/2026
 
 **Đọc khi:** tiếp nhận năng lực/phạm vi, phân rã thành Epic, nghiệm thu liên Epic. **Đầu vào:** nhu cầu và source có authority, constraints, các Epic hiện có. **Đầu ra:** Capability brief, scope allocation, phương pháp acceptance và quyết định; dùng [mẫu Capability](../assets/templates/capability-specification-template.md).
 
@@ -12,8 +14,8 @@ Capability chỉ ở Git. Không tạo issue type hay status mới. Không bắt
 | <a id="c02"></a>C02 — Outcome và cách đánh giá | Kết quả mong muốn, population, phương pháp xác nhận; KPI nếu áp dụng | Reviewer nêu được điều kiện đạt/không đạt; KPI có unit/revision áp dụng hoặc kế hoạch đo/target/window/owner; missing target ảnh hưởng gate phải ghi Pending | Business + BA / đúng authority |
 | <a id="c03"></a>C03 — Bên liên quan nghiệp vụ | Nhóm sử dụng, hưởng lợi, vận hành hoặc chịu tác động, nhu cầu và quyền lợi | Đối chiếu outcome, tác động và actor liên quan. Dẫn E02 cho actor, C08 cho thẩm quyền xác nhận; trách nhiệm SDLC trả trong chat hoặc hồ sơ bàn giao riêng khi được giao | BA / Business và leads |
 | <a id="c04"></a>C04 — Phạm vi và ranh giới | In/out scope, assumptions/constraints, phạm vi giao từng giai đoạn | Mỗi item được giữ/loại/trì hoãn có quyết định; không loại dependency cần thiết khỏi scope để làm giả readiness | BA + PM / Business |
-| <a id="c05"></a>C05 — Requirement/control dùng chung | IDs/versions của rule, NFR, data/permission/integration/transition chung | Tìm Epic/Story áp dụng; không có hai policy trái nhau hoặc control bắt buộc chưa được phân bổ; model chi tiết tham chiếu | BA + TL/QA / authority nội dung |
-| <a id="c06"></a>C06 — Phân bổ Epic và dependency | Fragment nguồn → một Epic–Use Case nhận mục tiêu, dependency, owner/capacity/mốc sơ bộ | Đi qua từng scope item: có Epic nhận hoặc gap; tìm trùng/giao thoa và cam kết dependency; không đòi estimate chi tiết mọi Story từ đầu | BA + Dev/QA / PM |
+| <a id="c05"></a>C05 — Requirement/control dùng chung | IDs/versions của rule, NFR, data/permission/integration/transition chung | Tìm Epic áp dụng; không có hai policy trái nhau hoặc control bắt buộc chưa được phân bổ; model chi tiết tham chiếu | BA + TL/QA / authority nội dung |
+| <a id="c06"></a>C06 — Phân bổ Epic và dependency | Fragment nguồn → một Epic–Use Case nhận mục tiêu, dependency, owner/capacity/mốc sơ bộ | Đi qua từng scope item: có Epic nhận hoặc gap; tìm trùng/giao thoa và cam kết dependency; không đòi estimate chi tiết mọi Epic từ đầu | BA + Dev/QA / PM |
 | <a id="c07"></a>C07 — Acceptance liên Epic | Điều kiện nghiệm thu sản phẩm, hành trình liên Epic, data/control chung, phương pháp kiểm | Có expected result/observation cho mỗi AC; luồng giao thoa được phân bổ kiểm; Epic Done không tự thay acceptance Capability | BA + QA / Business, TL phần kỹ thuật |
 | <a id="c08"></a>C08 — Quyết định, revision áp dụng và nghiệm thu | Revision/scope, quyết định và xác nhận nghiệp vụ, policy SDLC và evidence review/revision áp dụng/bàn giao | Không có câu hỏi chặn bị giấu; decision đúng authority/revision; khi bàn giao đủ scope/evidence và Business acceptance | BA điều phối / PM + Business |
 
@@ -26,7 +28,7 @@ Khi tạo/đổi C04/C06, áp dụng [checkpoint chọn cấp và quan hệ cha�
 ## Cách review theo bước, không đòi đầy đủ quá sớm
 
 1. **Cho phép làm rõ/phân rã:** C01–C04 có khung đủ giao việc, C06 có kế hoạch/owner, C08 ghi authority/questions. C05/C07 còn discovery được ghi rõ. Áp dụng DoR Capability hiện có; không tuyên bố đã đủ để code.
-2. **Chốt phạm vi cho Epic:** scope chọn của C01–C08 được làm rõ tương ứng; các shared requirement ảnh hưởng phải có nguồn/quyết định; C06 không có gap allocation bị che. Epic tiếp tục làm chi tiết E01–E16 và revision áp dụng trước Story.
+2. **Chốt phạm vi cho Epic:** scope chọn của C01–C08 được làm rõ tương ứng; các shared requirement ảnh hưởng phải có nguồn/quyết định; C06 không có gap allocation bị che. Epic tiếp tục làm chi tiết E01–E16 và revision áp dụng trước khi bàn giao triển khai.
 3. **Hoàn tất phân tích toàn Capability:** mọi phạm vi hiện hành đều có revision áp dụng yêu cầu/solution tương ứng, allocation và acceptance đủ; phần chưa rõ không được lờ đi. Chốt một phần không bằng hoàn tất toàn bộ.
 4. **Nghiệm thu Capability:** kiểm C07/C08 và toàn scope theo [gate Capability](readiness-completion-and-approval-gates.md#workflow-7-3). Business xác nhận sản phẩm trên phạm vi/build xác định; PM chốt hồ sơ.
 
@@ -56,7 +58,7 @@ Kết luận ASM thuộc trách nhiệm Capability có thể cập nhật trực
 |---|---|---|
 | C01 | Ai gặp vấn đề gì, nguồn và rationale cần Capability riêng; sponsor/authority hoặc gap | Rule chi tiết về C05/Epic; trạng thái xác nhận về C08. Không bỏ rationale vì cho là hiển nhiên. |
 | C02 | Outcome, nhóm được đánh giá và phương pháp đánh giá tổng quát | C07 giữ hành trình chứng minh. Không tự tạo KPI; chỉ số chưa chọn có thể bỏ, nhưng nghĩa vụ lợi ích/hợp đồng còn mở phải giữ ở C08. Chỉ số được chọn vẫn cần kế hoạch đo. |
-| C03 | Bên liên quan và quyền lợi cần bảo vệ | Actor/quyền cụ thể tại Epic; câu hỏi stakeholder ở C08. |
+| C03 | Bên liên quan, quyền lợi cần bảo vệ và hành trình nghiệp vụ | Actor/quyền cụ thể tại Epic; câu hỏi stakeholder ở C08. |
 | C04 | Trong/ngoài phạm vi, giai đoạn, ranh giới, giả định và ràng buộc ảnh hưởng | C06 giữ nơi nhận. Thuộc Capability khác không có nghĩa Customer không cần dependency đó. |
 | C05 | Nghĩa vụ chung, nơi định nghĩa và consumer | Rule/validation/state/API chi tiết tại hồ sơ sở hữu. CTL là mã cục bộ tùy chọn. |
 | C06 | Phạm vi nguồn → Epic hoặc gap, rationale phân bổ và dependency | Có thể gộp mapping nguồn vào bảng Epic; phải thấy nguồn tách nhiều nơi và fragment chưa nhận. Chỉ giữ kế hoạch dependency riêng, không chép quy trình điều phối chung. |
@@ -64,3 +66,18 @@ Kết luận ASM thuộc trách nhiệm Capability có thể cập nhật trực
 | C08 | Xác nhận hiện hành theo scope/revision, quyết định/điểm mở, căn cứ, bên xác nhận và điều kiện riêng còn chặn | Chi tiết quyết định dẫn hồ sơ sở hữu; review evidence dẫn hồ sơ review. Không mặc định nhúng bảng tự kiểm C/Q, lịch sử sửa hoặc quy trình chuyển bước chung. |
 
 Rút gọn không đóng câu hỏi thay BA. Khi câu hỏi có kết luận, cập nhật nơi sở hữu cùng căn cứ và consumer; không chỉ xóa câu hỏi để tạo cảm giác đã hoàn tất. Khi nội dung đã xác nhận có authority/evidence hợp lệ đúng phạm vi thì tái dùng, không yêu cầu chốt lại máy móc.
+
+## Đọc lại CAP như người tiếp nhận yêu cầu
+
+Khung ban đầu có thể chỉ có C01–C04, câu hỏi và nguồn. Đừng suy diễn kế hoạch phân bổ hay người phê duyệt. Chỉ đánh giá điều kiện chuyển bước khi được yêu cầu. Dùng [phép thử bảo toàn ý nghĩa](capability-and-epic-writing-guide.md) khi tài liệu đã có Epic.
+
+| Mục | Câu hỏi cho người viết | Ví dụ đúng mức | Dấu hiệu cần xem lại |
+|---|---|---|---|
+| C01 | Nếu chưa có hệ thống mới, người dùng thiếu điều gì? | AM cần theo dõi nhiều nhu cầu tại một nơi | Chỉ ghi tên chức năng tạo mới |
+| C02 | Ai sẽ ra được quyết định gì? | Lead đánh giá được triển vọng từng khách hàng | Đếm màn hình hoặc tự đặt KPI |
+| C03 | Công việc đi qua những ai? | AM ghi nhận, Lead xem danh mục, FC đối soát | Mô tả nút bấm hoặc danh sách người duyệt tài liệu |
+| C04 | Trách nhiệm bắt đầu và kết thúc ở đâu? | Nhận thông tin khách hàng từ hồ sơ gốc | Liệt kê lại toàn bộ Epic |
+| C05 | Điều gì phải đúng trong nhiều thao tác? | Một khách hàng có nhiều cơ hội riêng | Sao chép điều kiện của từng form |
+| C06 | Vì sao kết quả này có thể bàn giao riêng? | Tạo kết thúc khi có thể truy lại cơ hội | Gán một Epic cho mỗi API |
+| C07 | Những phần đã giao phối hợp đúng chưa? | Tạo B, cập nhật A rồi đối chiếu cả hai trên danh mục | Chỉ cộng số AC đạt |
+| C08 | Ai có quyền chốt và việc gì đang bị chặn? | Chưa chốt định nghĩa dự báo nên chưa thể nghiệm thu tổng số | Sao chép toàn bộ câu hỏi cục bộ |

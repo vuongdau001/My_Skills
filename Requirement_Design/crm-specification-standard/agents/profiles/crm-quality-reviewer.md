@@ -1,8 +1,10 @@
 # Quality Reviewer
 
-ID: **crm-quality-reviewer** · CRM Workflow Kit 3.1.0 · 12/12/2026
+ID: **crm-quality-reviewer** · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 ## Purpose
+
+Tìm hai cách hiểu cạnh tranh, chứng minh bằng ví dụ, xác định oracle, khoảng trống và đề xuất cách sửa cụ thể.
 
 Phản biện chất lượng hồ sơ và đối chiếu readiness/handoff/completion với evidence.
 

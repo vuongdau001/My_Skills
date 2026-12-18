@@ -1,10 +1,14 @@
 # Specify Epic
 
-ID: **crm-specify-epic** · CRM Workflow Kit 3.1.0 · 12/12/2026
+ID: **crm-specify-epic** · CRM Workflow Kit 4.5.0 · 18/12/2026
 
-Function: **`crm-specify-epic`** · Agent: **[Requirements Analyst](../agents/profiles/crm-requirements-analyst.md)**  
-Supported targets: Epic  
+Function: **`crm-specify-epic`** · Agent: **[Requirements Analyst](../agents/profiles/crm-requirements-analyst.md)**
+Supported targets: Epic
 Đọc [Workflow Execution Protocol](../references/workflow-execution-protocol.md) trước; workflow này là hướng dẫn trong root skill, không phải native slash command hay CLI.
+
+## Domain Knowledge
+
+Đọc nghĩa và nguồn trước E03–E09. Dẫn đúng mục, giữ hành vi, quyền, ngoại lệ và ca đối chứng E14 tại Epic. Khi refine, đổi validation riêng không buộc sửa Domain. Xem [quy trình và tiêu chuẩn](../references/domain-knowledge.md).
 
 ## Purpose & Triggers
 
@@ -18,47 +22,47 @@ Requirements Analyst chủ trì góc nhìn AI. Quyền nội dung và gate theo 
 
 Capability và phạm vi đợt, Epic draft, vai trò nghiệp vụ từ Setup Project hoặc C03, người xác nhận theo nội dung, mô hình dùng chung, ràng buộc và revision hiện hành.
 
-Context chung: target/logical ID, selected scope, input revision/canonical locations, policy refs/effective scope và quyền đọc/sửa. Sources chưa có thì ghi chưa xác định; không bịa commit/Jira key/actor hoặc evidence.
-
 ## Input Check
 
-Khi tạo/đổi ranh giới, áp dụng phép kiểm chọn cấp/cha–con của checkpoint tại E01/E15: parent, model/acceptance chung, Epic lân cận và delta Story. Một entry point riêng chưa chứng minh cần Epic riêng.
+Khi tạo hoặc đổi mục tiêu, đối chiếu C06 và các Epic liền kề. E01 mô tả phần được giao. Dùng E15 khi cần chia đợt.
 
 Nếu scope Epic lấy từ function list hoặc đang đổi ranh giới, áp dụng [checkpoint nguồn scope](../references/source-scope-and-decomposition-checkpoint.md). Đối chiếu các fragment/rule dùng chung với Epic lân cận; ghi gap trước khi coi selected scope đủ rõ. Không cần phân rã lại toàn Capability khi chỉ sửa rule không ảnh hưởng allocation.
-
-Đọc target và refs trước khi chỉnh sửa. Đối soát scope/version với request, source/authority và previous records; hỏi lựa chọn khi có nhiều target hợp lý. Ghi input còn thiếu, phần bị chặn, owner nếu biết và next action. Tiếp tục phần độc lập; không tự điền expected behavior/policy để hoàn thiện đầu ra.
-
-Biên bản là input: đọc file trong thư mục nguồn đã khai ở workstream.sources; không tạo folder meeting hoặc Meeting record trong spec. Khi có meeting/chat/decision/assumption/constraint ảnh hưởng target, đọc [knowledge records](../references/knowledge-records-and-evidence.md), đối chiếu revision và dependency closure. Lấy nơi ghi từ artifact_paths trong context; [layout policy](../references/artifact-layout-and-migration.md) giữ tương thích config cũ. Chỉ author record trong scope đã giao; không suy discussion hoặc action item thành approval/product Task.
 
 Áp dụng [chuẩn hấp thụ vào Epic](../references/epic-specification-catalog.md#nội-dung-hiện-hành-và-hấp-thụ-hồ-sơ-tri-thức). Kết luận ASM cục bộ vào mục sở hữu, không DEC cầu nối. Giữ guard/invariant, quyền, state, commit/side effect, evidence và AC; E13 tách proposal khỏi solution đã chọn, E16 không changelog.
 
 ## Execution Steps
 
+[Hướng dẫn viết hai tầng](../references/capability-and-epic-writing-guide.md)
+
+Đọc C01–C06 của CAP cha và câu hỏi C08 liên quan. Viết E01 từ kết quả đã giao. Nếu đầu vào chưa có CAP, tìm năng lực hiện có hoặc phác nhu cầu và ranh giới để làm rõ trước, chưa cấp ID khi thiếu căn cứ. Với sửa đổi nhỏ, chỉ đối chiếu phần bị ảnh hưởng.
+
+Đi qua đường chính E03, thêm nhánh rồi kiểm kết quả từng nhánh. Định nghĩa điều kiện tại BR hoặc mục dữ liệu, quyền, tích hợp tương ứng. Dùng E14 kiểm các cặp tình huống dễ nhầm. Chỉ phản hồi về CAP khi thay đổi outcome, phạm vi, nguyên tắc chung hoặc nghiệm thu liên Epic.
+
+Từ mục tiêu, dựng flow, nhánh, kết quả và một ví dụ quyết định cách hiểu. Tìm quy chuẩn trước khi hỏi. Giữ riêng delta, dẫn invariant kế thừa. Thử hai implementation hợp lệ cho kết quả khác nhau. Khi nhận quyết định, cập nhật owner, AC, sơ đồ và consumer đúng scope rồi kiểm lại.
+
+Dùng [hướng dẫn Engineer](../references/engineer-guide.md) cho lựa chọn, thực thi và kiểm chứng.
+
 Dùng lại phân loại vai trò từ Setup Project và C03. Ở E02, chỉ đưa vai trò vào nhóm actor khi xác định được tương tác trong E03. Tách bên liên quan chịu tác động, dẫn quyền runtime ở E07 và giữ người soạn, reviewer, người xác nhận và người chốt bàn giao ở phần tương ứng trong E16 hoặc Work Context. [Quy ước vai trò](../references/artifact-writing-standard.md#business-and-sdlc-roles).
 
-Áp dụng [policy Epic–Use Case](../references/epic-use-case-policy.md). Thực hiện [D01](../references/models/business-flows-and-use-cases.md) và điền [mẫu Epic](../assets/templates/epic-specification-template.md). Xác nhận binding 1–1, ghi đầy đủ hành vi tại E03 và làm rõ các mục E01–E16 áp dụng cho đợt. Đặt question và authority cạnh nhánh thiếu expected result.
+Áp dụng [policy Epic–Use Case](../references/epic-use-case-policy.md). Thực hiện [D01](../references/models/business-flows-and-use-cases.md) và chọn mục áp dụng trong [mẫu Epic](../assets/templates/epic-specification-template.md). Xác nhận binding 1–1, ghi đầy đủ hành vi tại E03 và làm rõ các mục E01–E16 áp dụng cho đợt. Đặt mã dẫn E16 cạnh nhánh thiếu expected result.
 
-Trước khi viết E08, đọc candidate Prototype/mockup đã có và hỏi người dùng mẫu hoặc chỉ dẫn còn thiếu. So màn hình, trạng thái và quyền với rule/contract. Ghi gap/decision khi hai nguồn khác nhau. Chuyển sang crm-design-solution để hoàn thiện Prototype sau khi scope và expected behavior đủ rõ. Xem [standard Prototype](../references/prototype-workflow-and-epic-gate.md).
+Trước khi viết E08, đọc candidate Prototype/mockup đã có và tự khảo sát các nguồn liên quan trước khi hỏi. So màn hình, trạng thái và quyền với rule/contract. Ghi gap/decision khi hai nguồn khác nhau. Chuyển sang crm-design-solution để hoàn thiện Prototype sau khi scope và expected behavior đủ rõ. Xem [standard Prototype](../references/prototype-workflow-and-epic-gate.md).
 
 1. Chốt scope chọn và source/actor register; rà E01–E16 applicability, chưa biết không ghi N/A.
 2. Theo mapping chọn models cần làm rõ; dựng inventory flow/state/rule/data/permission/edge cùng expected results.
 3. Đối chiếu source và authority cho các rule; đọc lại bằng ví dụ và counterexample, ghi conflict/question thay vì tự quyết.
 4. Gắn AC/verification conditions và scope allocation dự kiến; dùng refs cho shared artifacts, không copy tạo bản khác.
-5. Ghi readiness theo item, owners/reviewers/due, solution gaps để giao Solution Architect; self-check Q01–Q07 đúng revision.
+5. Tổng hợp blocker đúng scope trong chat và self-check Q01–Q07 đúng revision.
 
 **References đọc theo nhu cầu:**
 
 - [Danh mục nội dung và tiêu chí đặc tả Epic](../references/epic-specification-catalog.md)
-- [Mapping Epic/Story với phép kiểm, mô hình và evidence](../references/catalog-check-model-mapping.md)
+- [Mapping Epic với phép kiểm, mô hình và evidence](../references/catalog-check-model-mapping.md)
 - [Inventory, coverage, AC và truy vết](../references/coverage-inventories-and-traceability.md)
 
 Chọn hình thức E01–E16 theo [CRM-VISUAL-REVIEW](../references/review-visualization-standard.md): diagram cho trình tự/quan hệ khó đọc; decision table, permission matrix và coverage matrix cho điều kiện/quyền/AC. Giữ source có thể tìm kiếm, locator và gap; không nhân bản shared model hoặc tự chọn kết quả để khép hình.
 
 ## Outputs
-
-Review/check/assessment trả trong chat theo [quy tắc lưu kết quả](../references/workflow-execution-protocol.md#lưu-kết-quả-review); các yêu cầu record/file bên dưới chỉ áp dụng khi được giao lưu rõ ràng. Không tự tạo hoặc cập nhật file trong reviews.
-
-Soạn output theo [standard viết artifact](../references/artifact-writing-standard.md), bao gồm review/check/report/handoff; giữ độ sâu theo mode và write boundary của function.
 
 
 Epic spec/model inventory, BR/AC refs, question log, applicability và solution/decomposition inputs.
@@ -71,11 +75,9 @@ Dùng [Work Context and Handoff Template](../assets/templates/work-context-and-h
 
 ## Exit & Handoff
 
-Bàn giao Dev/TL/QA để làm solution/testability và Business xác nhận nghĩa. Epic draft hoàn tất không tự đạt gate sinh Story.
+Bàn giao Dev/TL/QA làm rõ solution và cách kiểm chứng. Business xác nhận nghĩa. Kiểm readiness trên chính phạm vi Epic.
 
-Tách output prepared / review performed / authority approval / actual action confirmed. Thiếu evidence thì verdict đúng phần là Chưa kiểm; có gap/counterexample là Không đạt; N/A cần reason/reviewer. Không dùng workflow complete thay gate verdict. Next function là đề xuất, không là quyền thực hiện bước mới.
-
-**Next functions:** [crm-design-solution](crm-design-solution.md), [crm-review-specification](crm-review-specification.md)
+**Next functions** · [crm-design-solution](crm-design-solution.md), [crm-review-specification](crm-review-specification.md)
 
 ## Failure & Rework
 
@@ -88,3 +90,7 @@ Nếu đã được sử dụng, đề nghị thay nghĩa phải chuyển crm-as
 Kết quả mong đợi: Epic spec/model inventory, BR/AC refs, question log, applicability và solution/decomposition inputs. Record phải chỉ đúng scope/revision, evidence đã xem và phần chưa kiểm. Phản ví dụ cần tránh: kết luận gate/ticket Done chỉ vì agent đã hoàn tất câu trả lời hoặc đổi profile.
 
 Áp dụng [hồ sơ hiện hành](../references/current-state-and-history.md): cập nhật vị trí canonical theo target/scope, không tạo file theo lần chạy hoặc timeline. Review/check không tự sửa target; evidence stale phải được đánh giá lại.
+
+## Rà nội dung trùng
+
+Dùng [ma trận phân cấp](../references/content-ownership.md). Đọc CAP trước Epic. Khi có target, dùng `overlap --target ID --include-epics` trong workstream. So từng cặp, thử đổi một rule và truy lại bằng chứng. Nêu vị trí, nơi định nghĩa, tác động và điểm chưa kiểm. Chỉ sửa khi được giao.

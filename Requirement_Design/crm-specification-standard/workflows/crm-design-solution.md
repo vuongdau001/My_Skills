@@ -1,10 +1,14 @@
 # Design Solution
 
-ID: **crm-design-solution** · CRM Workflow Kit 1.4.0 · 03/11/2026
+ID: **crm-design-solution** · CRM Workflow Kit 4.5.0 · 18/12/2026
 
-Function: **`crm-design-solution`** · Agent: **[Solution Architect](../agents/profiles/crm-solution-architect.md)**  
-Supported targets: Epic, Story  
+Function: **`crm-design-solution`** · Agent: **[Solution Architect](../agents/profiles/crm-solution-architect.md)**
+Supported targets: Epic
 Đọc [Workflow Execution Protocol](../references/workflow-execution-protocol.md) trước; workflow này là hướng dẫn trong root skill, không phải native slash command hay CLI.
+
+## Domain Knowledge
+
+Đọc Domain để hiểu nghĩa, nguồn và hiệu lực. Dùng CAP và Epic để xác định hành vi. Giữ API, lưu trữ, giao dịch và phương thức đồng bộ ở Solution. Xem [quy trình và tiêu chuẩn](../references/domain-knowledge.md).
 
 ## Purpose & Triggers
 
@@ -18,19 +22,15 @@ Solution Architect chủ trì góc nhìn AI. Quyền nội dung và gate theo [a
 
 Requirement/models đúng revision, code/schema/API hiện trạng được phép đọc, constraints/policies và dependency owners.
 
-Context chung: target/logical ID, selected scope, input revision/canonical locations, policy refs/effective scope và quyền đọc/sửa. Sources chưa có thì ghi chưa xác định; không bịa commit/Jira key/actor hoặc evidence.
-
-## Input Check
-
-Đọc target và refs trước khi chỉnh sửa. Đối soát scope/version với request, source/authority và previous records; hỏi lựa chọn khi có nhiều target hợp lý. Ghi input còn thiếu, phần bị chặn, owner nếu biết và next action. Tiếp tục phần độc lập; không tự điền expected behavior/policy để hoàn thiện đầu ra.
-
-Biên bản là input: đọc file trong thư mục nguồn đã khai ở workstream.sources; không tạo folder meeting hoặc Meeting record trong spec. Khi có meeting/chat/decision/assumption/constraint ảnh hưởng target, đọc [knowledge records](../references/knowledge-records-and-evidence.md), đối chiếu revision và dependency closure. Lấy nơi ghi từ artifact_paths trong context; [layout policy](../references/artifact-layout-and-migration.md) giữ tương thích config cũ. Chỉ author record trong scope đã giao; không suy discussion hoặc action item thành approval/product Task.
-
 ## Execution Steps
+
+Khảo sát code, test và schema truy cập được. So giải pháp theo cùng tiêu chí về tính đúng, khả năng đảo ngược, rủi ro và công sức. Chọn kỹ thuật tương đương trong quyền. Ghi bền contract, lựa chọn khó đảo ngược và lý do. Khi dùng purpose implement, chỉ chuẩn bị context cho Coding Agent, không tự sửa spec, prototype hoặc code.
+
+Dùng [hướng dẫn Engineer](../references/engineer-guide.md) cho lựa chọn, thực thi và kiểm chứng.
 
 Áp dụng [policy Epic–Use Case](../references/epic-use-case-policy.md). Dẫn từng quyết định solution, boundary ghi, failure/recovery và interface về Epic ID, anchor bước/nhánh E03 và revision, cùng rule, data, state, quyền và NFR đã xác nhận. Giữ unknown và proposal tách khỏi hành vi đã chốt.
 
-Sau khi Epic đủ rõ cho scope UI đã chọn, tạo bundle chạy được theo hành trình trong category prototypes của Work Context. Bàn giao từ chính bundle này. Ưu tiên tái dùng file nguồn phù hợp và ghi phần đã giữ hoặc thay đổi. Khi nguồn không dùng được, tạo từ BR/AC, UI contract và Story candidates. Xác nhận với người dùng phần chỉ dẫn/mẫu còn thiếu trước khi hoàn thiện nhánh bị ảnh hưởng. Chỉ ghi HTML/CSS/JS và fixture giả trong category prototypes khi được giao author. Xem [standard Prototype](../references/prototype-workflow-and-epic-gate.md).
+Sau khi Epic đủ rõ cho scope UI đã chọn, tạo bundle chạy được theo hành trình trong category prototypes của Work Context. Bàn giao từ chính bundle này. Ưu tiên tái dùng file nguồn phù hợp và ghi phần đã giữ hoặc thay đổi. Khi nguồn không dùng được, tạo từ BR/AC, UI contract và tình huốngs. Xác nhận với người dùng phần chỉ dẫn/mẫu còn thiếu trước khi hoàn thiện nhánh bị ảnh hưởng. Chỉ ghi HTML/CSS/JS và fixture giả trong category prototypes khi được giao author. Xem [standard Prototype](../references/prototype-workflow-and-epic-gate.md).
 
 1. Đọc yêu cầu và hiện trạng, phân biệt observed behavior với intended behavior; ghi code/contract revisions đã xem.
 2. Xác định current→delta, components, interfaces, data/permission/state effects và lựa chọn/rationale.
@@ -41,18 +41,14 @@ Sau khi Epic đủ rõ cho scope UI đã chọn, tạo bundle chạy được th
 
 **References đọc theo nhu cầu:**
 
-- [D10 — Solution, phân rã Story và testability](../references/models/solution-and-story-decomposition.md)
+- [D10 — Solution, thiết kế và kiểm chứng](../references/models/solution-design.md)
 - [D07 — Contract API và tích hợp](../references/models/api-and-integration-contracts.md)
-- [Mapping Epic/Story với phép kiểm, mô hình và evidence](../references/catalog-check-model-mapping.md)
+- [Mapping Epic với phép kiểm, mô hình và evidence](../references/catalog-check-model-mapping.md)
 - [Q07 — Khả thi và sẵn sàng bàn giao](../references/checks/feasibility-and-handoff-readiness.md)
 
 Dùng [CRM-VISUAL-REVIEW](../references/review-visualization-standard.md) để minh họa boundary, dependency, UI states và sequence theo câu hỏi cần review. Sketch khái niệm phải ghi proposal/unknown cùng question; source/model chuẩn và text trace cùng revision. Preview trong viewer hỗ trợ; chỉ export bản đọc khác khi được giao, không tự tạo nghĩa vụ duy trì hai bản. Không biến diagram thành evidence provider/commit/retry mechanism đã được chọn.
 
 ## Outputs
-
-Review/check/assessment trả trong chat theo [quy tắc lưu kết quả](../references/workflow-execution-protocol.md#lưu-kết-quả-review); các yêu cầu record/file bên dưới chỉ áp dụng khi được giao lưu rõ ràng. Không tự tạo hoặc cập nhật file trong reviews.
-
-Soạn output theo [standard viết artifact](../references/artifact-writing-standard.md), bao gồm review/check/report/handoff; giữ độ sâu theo mode và write boundary của function.
 
 
 Solution/contract draft, rationale, dependency/feasibility record, verification approach và open technical decisions.
@@ -61,11 +57,9 @@ Dùng [Work Context and Handoff Template](../assets/templates/work-context-and-h
 
 ## Exit & Handoff
 
-TL/technical authority review; Business xác nhận nếu ảnh hưởng nghĩa; QA xác nhận testability. Bàn giao Story preparation khi scope tương ứng đủ rõ.
+TL/technical authority review; Business xác nhận nếu ảnh hưởng nghĩa; QA xác nhận testability. Bàn giao Epic preparation khi scope tương ứng đủ rõ.
 
-Tách output prepared / review performed / authority approval / actual action confirmed. Thiếu evidence thì verdict đúng phần là Chưa kiểm; có gap/counterexample là Không đạt; N/A cần reason/reviewer. Không dùng workflow complete thay gate verdict. Next function là đề xuất, không là quyền thực hiện bước mới.
-
-**Next functions:** [crm-prepare-stories](crm-prepare-stories.md), [crm-review-specification](crm-review-specification.md)
+**Next functions** · [crm-review-specification](crm-review-specification.md), [crm-check-readiness](crm-check-readiness.md)
 
 ## Failure & Rework
 

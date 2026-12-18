@@ -1,10 +1,14 @@
 # Set Up Project
 
-ID: **crm-setup-project** · CRM Workflow Kit 3.1.0 · 12/12/2026
+ID: **crm-setup-project** · CRM Workflow Kit 4.5.0 · 18/12/2026
 
-Function: **`crm-setup-project`** · Agent: **[Delivery Coordinator](../agents/profiles/crm-delivery-coordinator.md)**  
-Supported targets: Project  
+Function: **`crm-setup-project`** · Agent: **[Delivery Coordinator](../agents/profiles/crm-delivery-coordinator.md)**
+Supported targets: Project
 Đọc [Workflow Execution Protocol](../references/workflow-execution-protocol.md) trước; workflow này là hướng dẫn trong root skill, không phải native slash command hay CLI.
+
+## Domain Knowledge
+
+Khi được giao tạo Domain, xác định ranh giới, từ vựng và nguồn trước. Chọn trong năm mẫu theo mục đích. Giữ giả thuyết riêng và chỉ tạo file khi có nội dung. Xem [quy trình và tiêu chuẩn](../references/domain-knowledge.md).
 
 ## Purpose & Triggers
 
@@ -18,21 +22,19 @@ Delivery Coordinator chủ trì góc nhìn AI. Quyền nội dung và gate theo 
 
 Nguồn dự án, ràng buộc tổ chức/hợp đồng, vai trò nghiệp vụ, trách nhiệm SDLC, thẩm quyền theo nội dung, vị trí hồ sơ và policy hiện có.
 
-Context chung: target/logical ID, selected scope, input revision/canonical locations, policy refs/effective scope và quyền đọc/sửa. Sources chưa có thì ghi chưa xác định; không bịa commit/Jira key/actor hoặc evidence.
-
 ## Trước khi Setup lại từ đầu
 
 Nếu user yêu cầu bỏ hồ sơ cũ, thực hiện [reset sạch toàn dự án](../references/clean-project-reset.md) và kiểm allocator từ 001 trước bước intake. Giữ sources/config/kit/instructions; không tạo archive hoặc phục hồi approval/maturity cũ. Nếu chỉ tiếp tục/cập nhật Setup thì không reset. Đọc đủ output roots và giải quyết nguồn nằm trong output cũ trước apply; không chỉ xóa spec_root rồi giữ reservation/historical IDs.
 
 ## Input Check
 
-Khi tiếp nhận function list/WBS/estimation/screen list, dùng [checkpoint nguồn scope](../references/source-scope-and-decomposition-checkpoint.md): xác định đơn vị/mục đích nguồn, giữ counts có provenance và gaps. Chưa mặc định inventory nguồn là phân cấp Capability/Epic/Story đã được review.
-
-Đọc target và refs trước khi chỉnh sửa. Đối soát scope/version với request, source/authority và previous records; hỏi lựa chọn khi có nhiều target hợp lý. Ghi input còn thiếu, phần bị chặn, owner nếu biết và next action. Tiếp tục phần độc lập; không tự điền expected behavior/policy để hoàn thiện đầu ra.
-
-Biên bản là input: đọc file trong thư mục nguồn đã khai ở workstream.sources; không tạo folder meeting hoặc Meeting record trong spec. Khi có meeting/chat/decision/assumption/constraint ảnh hưởng target, đọc [knowledge records](../references/knowledge-records-and-evidence.md), đối chiếu revision và dependency closure. Lấy nơi ghi từ artifact_paths trong context; [layout policy](../references/artifact-layout-and-migration.md) giữ tương thích config cũ. Chỉ author record trong scope đã giao; không suy discussion hoặc action item thành approval/product Task.
+Khi tiếp nhận function list/WBS/estimation/screen list, dùng [checkpoint nguồn scope](../references/source-scope-and-decomposition-checkpoint.md): xác định đơn vị/mục đích nguồn, giữ counts có provenance và gaps. Chưa mặc định inventory nguồn là phân cấp Capability/Epic đã được review.
 
 ## Execution Steps
+
+Khảo sát trước khi tạo hồ sơ. Xác định domain, ngôn ngữ, kiến trúc, policy, contract và code/test truy cập được. Trả sơ đồ nguồn và một bước tiếp theo. Tái dùng chuẩn đã có, chỉ tạo record thật sự cần quản lý.
+
+Dùng [hướng dẫn Engineer](../references/engineer-guide.md) cho lựa chọn, thực thi và kiểm chứng.
 
 Trong intake, phân loại [vai trò nghiệp vụ và trách nhiệm SDLC](../references/artifact-writing-standard.md#business-and-sdlc-roles). Ghi người soạn, reviewer, người chốt bàn giao và thẩm quyền theo từng nội dung trong Work Context. Giữ actor và bên liên quan nghiệp vụ cùng nguồn để bàn giao bước phân tích.
 
@@ -59,10 +61,6 @@ Với DEC/ASM/CST, dùng đúng [template/current-state policy](../references/kn
 
 ## Outputs
 
-Review/check/assessment trả trong chat theo [quy tắc lưu kết quả](../references/workflow-execution-protocol.md#lưu-kết-quả-review); các yêu cầu record/file bên dưới chỉ áp dụng khi được giao lưu rõ ràng. Không tự tạo hoặc cập nhật file trong reviews.
-
-Soạn output theo [standard viết artifact](../references/artifact-writing-standard.md), bao gồm review/check/report/handoff; giữ độ sâu theo mode và write boundary của function.
-
 
 Draft policy register/context, artifact-location map và missing-decision queue; approval để riêng.
 
@@ -76,9 +74,7 @@ Dùng [Work Context and Handoff Template](../assets/templates/work-context-and-h
 
 Hoàn tất chuẩn bị khi nguồn/quy ước/gaps có refs và owner nếu biết. Áp dụng policy vào gate chỉ sau approval đúng authority.
 
-Tách output prepared / review performed / authority approval / actual action confirmed. Thiếu evidence thì verdict đúng phần là Chưa kiểm; có gap/counterexample là Không đạt; N/A cần reason/reviewer. Không dùng workflow complete thay gate verdict. Next function là đề xuất, không là quyền thực hiện bước mới.
-
-**Next functions:** [crm-define-capability](crm-define-capability.md)
+**Next functions** · [crm-define-capability](crm-define-capability.md)
 
 ## Failure & Rework
 

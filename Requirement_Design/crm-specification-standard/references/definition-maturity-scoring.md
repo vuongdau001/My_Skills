@@ -1,12 +1,14 @@
 # Đánh giá mức hoàn thiện phân tích và lệnh score
 
-ID: CRM-SCORING · CRM Workflow Kit 1.9.0 · 05/11/2026
+E15 có điều kiện. Khi giao toàn bộ một lần, được ghi N/A với lý do và xác nhận theo rubric. Phân biệt mức độ đầy đủ của khung CAP ban đầu với độ sẵn sàng giao Epic.
 
-Đọc khi hỏi “Story này được bao nhiêu điểm?”, “E07 rõ tới đâu?”, “Epic nào còn thiếu?” hoặc cần tổng hợp mức hoàn thiện requirements đã nhận diện. Dùng crm-review-specification để chuẩn bị assessment; hướng dẫn status theo yêu cầu để tổng hợp. Đây là helper CLI, không thêm workflow hay slash command. [Template](../assets/templates/definition-assessment-template.md).
+ID: CRM-SCORING · CRM Workflow Kit 4.5.0 · 18/12/2026
+
+Đọc khi hỏi “Epic này được bao nhiêu điểm?”, “E07 rõ tới đâu?”, “Epic nào còn thiếu?” hoặc cần tổng hợp mức hoàn thiện requirements đã nhận diện. Dùng crm-review-specification để chuẩn bị assessment; hướng dẫn status theo yêu cầu để tổng hợp. Đây là helper CLI, không thêm workflow hay slash command. [Template](../assets/templates/definition-assessment-template.md).
 
 ## Mô hình và ý nghĩa
 
-Assessment mới khai `epic_policy: "use-case-v1"` bên cạnh scoring policy `crm-definition-v2`. Assessment thiếu marker hoặc khai `legacy` được hiển thị theo phương pháp cũ, giữ công thức và có cờ reassessment_required. Dùng review mới đúng revision trước khi lấy assessment legacy làm readiness evidence.
+Assessment mới khai `epic_policy: "use-case-v1"` bên cạnh scoring policy `crm-definition-v3`. Assessment thiếu marker hoặc khai `legacy` được hiển thị theo phương pháp cũ, giữ công thức và có cờ reassessment_required. Dùng review mới đúng revision trước khi lấy assessment legacy làm readiness evidence.
 
 Ba lớp: catalog coverage (có nội dung), definition maturity (đặc tả/xác nhận tới đâu), gate (được chuyển bước chưa). Không dùng điểm để thay review verdict, approval, revision áp dụng, DoR hoặc runtime acceptance. Q01–Q07 giữ verdict riêng; không lấy trung bình để bù sai nghiệp vụ bằng đủ links.
 
@@ -17,27 +19,27 @@ Ba lớp: catalog coverage (có nội dung), definition maturity (đặc tả/x�
 | 2 | Đặc tả đủ cho selected scope và bước đang xét, đã tự kiểm; chưa đủ review xác nhận | Evidence có locator; không còn content blocker đã khai báo; self-check không tự lên 3 |
 | 3 | Reviewer chuyên môn/độc lập đã xác nhận các checks áp dụng đúng revision | Review mode, reviewer, pinned evidence; Q01–Q07 disposition Đạt hoặc N/A có rationale |
 
-Unknown dùng level=null, không đổi thành 0. Applicability là applies/na/unknown. N/A chỉ cho hạng mục Epic có điều kiện E04/E08/E09/E11/E12, với rationale, reviewer và evidence xác nhận. Không đánh N/A toàn mục bắt buộc, toàn mục Capability/Story hay canonical requirement; nội dung kế thừa vẫn là applies và dẫn ref/delta. Đây là lựa chọn bảo thủ được giữ từ policy v1 sang v2. Applicability Unknown chưa được chốt thì chỉ số tổng thể null, không lặng lẽ bỏ khỏi mẫu số.
+Unknown dùng level=null, không đổi thành 0. Applicability là applies/na/unknown. N/A chỉ cho hạng mục Epic có điều kiện E04/E08/E09/E11/E12 và E15, với rationale, reviewer và evidence xác nhận. Không đánh N/A toàn mục bắt buộc, toàn mục Capability hay canonical requirement; nội dung kế thừa vẫn là applies và dẫn ref/delta. Đây là lựa chọn bảo thủ được giữ từ policy các phiên bản trước. Applicability Unknown chưa được chốt thì chỉ số tổng thể null, không lặng lẽ bỏ khỏi mẫu số.
 
 Mức 2/3 không cho phép blocker category=content. Approval hoặc delivery blocker có thể tồn tại dù nội dung đã rõ; vẫn báo gate=blocked. Không có blocker chỉ cho gate=not_assessed, tuyệt đối không tự Ready. Reviewer/authority là khai báo cần kiểm chứng qua workflow; helper chỉ kiểm byte/hash, không xác thực người ký hoặc tính đúng của lời khai.
 
 ## Prototype và E08
 
-Khi workstream bật `prototype_gate`, helper đối chiếu scope E08 với [bundle và walkthrough](prototype-workflow-and-epic-gate.md). Thiếu hoặc stale evidence tạo delivery blocker và giới hạn điểm hiệu lực E08 ở mức 1. E08 N/A thiếu evidence có applicability hiệu lực Unknown. Điểm đề xuất được giữ để đối chiếu. Mức 3 vẫn cần các điều kiện reviewer và Q01–Q07 ở trên. Story dùng S07 để review refs theo scope Story.
+Khi workstream bật `prototype_gate`, helper đối chiếu scope E08 với [bundle và walkthrough](prototype-workflow-and-epic-gate.md). Thiếu hoặc stale evidence tạo delivery blocker và giới hạn điểm hiệu lực E08 ở mức 1. E08 N/A thiếu evidence có applicability hiệu lực Unknown. Điểm đề xuất được giữ để đối chiếu. Mức 3 vẫn cần các điều kiện reviewer và Q01–Q07 ở trên.
 
 ## Cách tính và các đơn vị
 
 Với use-case-v1, mức 2/3 ở E01–E03 và E14–E16 cần evidence theo [rubric Epic](catalog-check-model-mapping.md). Mức 2 cần đủ nội dung theo scope và tự kiểm. Mức 3 pin kết quả review chuyên môn/độc lập đã lần qua ranh giới mục tiêu, các đường đi và kết quả, trace và scope/revision áp dụng.
 
-Policy cố định crm-definition-v2, equal weights: D=100×sum(level)/(3×N), N là số đơn vị applies. Với level Unknown: cận dưới đóng góp 0, cận trên đóng góp 3. Đây là khoảng điểm trên inventory đã biết, không phải khoảng tin cậy thống kê hay % requirement đúng/effort/value. N=0 cho null, không 100%. Báo thêm assessed/N, confirmed/N, presence, N/A, Unknown, blockers và scope revision.
+Policy cố định crm-definition-v3, equal weights: D=100×sum(level)/(3×N), N là số đơn vị applies. Với level Unknown: cận dưới đóng góp 0, cận trên đóng góp 3. Đây là khoảng điểm trên inventory đã biết, không phải khoảng tin cậy thống kê hay % requirement đúng/effort/value. N=0 cho null, không 100%. Báo thêm assessed/N, confirmed/N, presence, N/A, Unknown, blockers và scope revision.
 
-Epic dùng đủ E01–E16, Story đủ S01–S12, Capability đủ C01–C08. Không được xóa dòng chưa rõ; dùng Unknown. --item chỉ lọc kết quả sau validation toàn assessment. Mỗi hạng mục có mức dựa vào rubric và các Q áp dụng, không bắt tạo 16×7 file riêng.
+Đánh giá toàn bộ Epic dùng đủ E01–E16, Capability đủ C01–C08. Không được xóa dòng chưa rõ; dùng Unknown. Khi đọc assessment toàn bộ, --item chỉ lọc kết quả sau validation toàn assessment. Mỗi hạng mục có mức dựa vào rubric và các Q áp dụng, không bắt tạo 16×7 file riêng.
 
-Khi review canonical requirement, chọn parent Capability/Epic/Story làm workflow target và ID requirement làm focused scope; không thêm supported target hoặc function mới. Helper score riêng nhận kind Requirement.
+Khi review canonical requirement, chọn parent Capability/Epic làm workflow target và ID requirement làm focused scope; không thêm supported target hoặc function mới. Helper score riêng nhận kind Requirement.
 
 Canonical Requirement dùng một item definition cho REQ/BR/MOD ID đã khai báo ở metadata artifact_id hoặc defined_ids. Không lấy trung bình bảy Q; một content gap làm cả definition chưa đạt mức 2. Một file chứa nhiều requirement phải khai báo từng ID; evidence locator chỉ đúng nội dung đang chấm.
 
-Rollup catalog_obligations cộng các nghĩa vụ catalog theo target/scope, không là số requirements hoặc % dự án hoàn thành. Rollup canonical_requirements chỉ dùng inventory REQ/BR/MOD riêng, mỗi ID một lần dù nhiều Story sử dụng. Hai ledger không cộng vào nhau. Không lấy trung bình điểm Epic khác kích thước; số tổng catalog là chỉ số các obligations trong inventory, không là effort/value. Cross-Epic/shared-control gaps phải có assessment/blocker riêng, không suy từ điểm từng file.
+Rollup catalog_obligations cộng các nghĩa vụ catalog theo target/scope, không là số requirements hoặc % dự án hoàn thành. Rollup canonical_requirements chỉ dùng inventory REQ/BR/MOD riêng, mỗi ID một lần dù nhiều Epic sử dụng. Hai ledger không cộng vào nhau. Không lấy trung bình điểm Epic khác kích thước; số tổng catalog là chỉ số các obligations trong inventory, không là effort/value. Cross-Epic/shared-control gaps phải có assessment/blocker riêng, không suy từ điểm từng file.
 
 Inventory revision/scope/complete là khai báo phạm vi đã chọn, không chứng minh đã discovery toàn dự án. Không tự tìm mọi requirement trong prose. Nếu inventory chưa đủ, ghi complete=false và trình bày rõ phần chưa nhận diện/phân bổ; complete=true cũng không được helper chứng nhận. So hai kỳ phải giữ policy, unit/granularity và giải thích scope added/removed/split/merged; không so hai điểm khi mẫu số khác mà thiếu scope delta. V1 chưa tự tính trend/delta.
 
@@ -53,17 +55,15 @@ Blockers: [{id,reason,category}], category content/approval/delivery. Cùng bloc
 
 Gọi từ repo root và thay giá trị trong dấu `<>` trước khi chạy. Lấy path của artifact từ `artifact_paths` trong Work Context. Từ source kit dùng `scripts/kit.py` và trỏ `--repo` tới repo đích. Helper chỉ xuất stdout; không có --output hoặc category reports.
 
-Tạo inventory Unknown đủ 12 mục cho một Story (thay ID/path/revision/scope thật):
+Tạo inventory Unknown đủ 16 mục cho một Epic (thay ID/path/revision/scope thật).
 
 ```sh
-python3 .agents/skills/crm-spec-kit/scripts/kit.py score --repo . --workstream "<workstream-id>" --init --artifact "<story-path>" --target "<story-id>" --kind Story --revision "<revision>" --scope "<scope-id>" > "<new-assessment-path>"
+python3 .agents/skills/crm-spec-kit/scripts/kit.py score --repo . --workstream "<workstream-id>" --init --artifact "<epic-path>" --target "<epic-id>" --kind Epic --revision "<revision>" --scope "<scope-id>" > "<new-assessment-path>"
 ```
 
 Shell redirection là thao tác ghi riêng trong vùng được giao; chọn tên file mới, không ghi đè record cũ. Skeleton chỉ pin target và để Unknown, không chấm bằng số heading. Agent/BA đọc source/catalog/model/Q, ghi rationale/evidence/levels có căn cứ. Gom nhiều skeleton bằng cách ghép targets vào một root inventory thống nhất; mỗi ID/scope/revision theo schema trên. Để chấm từng Epic, tạo tương tự --kind Epic và đúng ID/path.
 
 ```sh
-# Một Story
-python3 .agents/skills/crm-spec-kit/scripts/kit.py score --repo . --workstream "<workstream-id>" --assessment "<assessment-path>" --target "<story-id>" --format markdown
 # Một Epic
 python3 .agents/skills/crm-spec-kit/scripts/kit.py score --repo . --workstream "<workstream-id>" --assessment "<assessment-path>" --target "<epic-id>"
 # Một mục trong scope của Epic
@@ -84,13 +84,13 @@ Trước dùng để đặt ngưỡng, BA/Dev/QA đối chiếu rubric trên cù
 
 ## Nguồn và tailoring
 
-[INCOSE GtWR v4](https://www.incose.org/docs/default-source/working-groups/requirements-wg/guidetowritingrequirements/incose_rwg_gtwr_v4_summary_sheet.pdf) và [IIBA quality criteria](https://www.iiba.org/contentassets/1dc6a35dff8c46ff85c6cb6b916b7ea3/9-quality-criteria-for-requirements.pdf) làm nền chất lượng; [CII PDRI](https://www.construction-institute.org/pdri-overview) gợi ý cách lượng hóa scope definition; [QUS](https://link.springer.com/article/10.1007/s00766-016-0250-x) tham khảo chất lượng Story. Thang 0–3, công thức, policy, schema và hành vi CLI là tailoring CRM, không phải chuẩn chấm điểm do các tổ chức trên chứng nhận. Trọng số/ngưỡng PDRI xây dựng không được bê sang CRM.
+[INCOSE GtWR v4](https://www.incose.org/docs/default-source/working-groups/requirements-wg/guidetowritingrequirements/incose_rwg_gtwr_v4_summary_sheet.pdf) và [IIBA quality criteria](https://www.iiba.org/contentassets/1dc6a35dff8c46ff85c6cb6b916b7ea3/9-quality-criteria-for-requirements.pdf) làm nền chất lượng; [CII PDRI](https://www.construction-institute.org/pdri-overview) gợi ý cách lượng hóa scope definition; [QUS](https://link.springer.com/article/10.1007/s00766-016-0250-x) tham khảo chất lượng Epic. Thang 0–3, công thức, policy, schema và hành vi CLI là tailoring CRM, không phải chuẩn chấm điểm do các tổ chức trên chứng nhận. Trọng số/ngưỡng PDRI xây dựng không được bê sang CRM.
 
 ## Dependency integration và báo cáo Markdown — 1.9
 
-Policy hiện hành crm-definition-v2 (schema JSON vẫn 1) tái dùng lint readiness record graph cho từng target; mọi ASM/DEC/CST trong closure được pin ở record_dependencies bằng id/kind/revision/path/sha256/unresolved (state chỉ có ở dữ liệu legacy). --init lấy snapshot thực rồi thêm items=null. Meeting không bị biến thành nghĩa vụ approval. Policy v1 bị từ chối khi tính: tạo skeleton v2, đối chiếu scope/pins và reassess, không chỉ đổi tên policy hoặc copy điểm cũ.
+Policy hiện hành crm-definition-v3 (schema JSON vẫn 1) tái dùng lint readiness record graph cho từng target; mọi ASM/DEC/CST trong closure được pin ở record_dependencies bằng id/kind/revision/path/sha256/unresolved (state chỉ có ở dữ liệu legacy). --init lấy snapshot thực rồi thêm items=null. Meeting không bị biến thành nghĩa vụ approval. Khi chuyển từ v1 hoặc v2, tạo skeleton v3, đối chiếu scope/pins và reassess, không chỉ đổi tên policy hoặc copy điểm cũ.
 
-Mỗi record dependency có thể khai items là danh sách E/S/F IDs hoặc definition, kèm allocation={rationale,reviewer,evidence}. Mapping này cần người đánh giá xem nội dung, helper không suy từ scope bằng chữ. Evidence allocation cũng cần path/revision/hash/locator. N/A không được dùng cho mục đang chịu unresolved dependency. Record đã resolve không bắt mapping để cap, nhưng vẫn phải pin để thay đổi state/statement/source không lặng lẽ giữ điểm.
+Mỗi record dependency có thể khai items là danh sách C/E IDs hoặc definition, kèm allocation={rationale,reviewer,evidence}. Mapping này cần người đánh giá xem nội dung, helper không suy từ scope bằng chữ. Evidence allocation cũng cần path/revision/hash/locator. N/A không được dùng cho mục đang chịu unresolved dependency. Record đã resolve không bắt mapping để cap, nhưng vẫn phải pin để thay đổi state/statement/source không lặng lẽ giữ điểm.
 
 Schema 3: ASM còn dùng trong closure, DEC thiếu nội dung/căn cứ xác nhận hoặc CST thiếu nội dung/nguồn tạo blocker content tự động; không dùng state. Schema 2 được đọc tương thích. Điểm đề xuất 2/3 của mục đã map bị cap xuống effective=1; điểm 0/1 không được tăng, Unknown giữ Unknown. Tool giữ declared_level và score_adjustments để giải thích, không sửa assessment nguồn. Focus vào mục khác vẫn có thể có điểm cao nhưng target dependency gate vẫn blocked. Không trừ điểm cố định theo số assumptions.
 
@@ -104,4 +104,4 @@ Báo cáo Markdown gồm bảng tổng hợp từng artifact/scope, điểm đ�
 python3 .agents/skills/crm-spec-kit/scripts/kit.py score --repo . --workstream p3 --assessment <repo-relative-assessment.json> --format markdown
 ```
 
-Kết quả chỉ xuất stdout, không ghi spec/assessment hoặc tạo report file. Khi target/evidence đổi, author cập nhật assessment hiện hành sau reassessment. Đây không là task/sprint event.
+Kết quả chỉ xuất stdout, không ghi spec/assessment hoặc tạo report file. Khi target/evidence đổi, author cập nhật assessment hiện hành sau reassessment.

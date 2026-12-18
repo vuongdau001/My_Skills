@@ -67,7 +67,7 @@ def plan(api, repo, cfg):
                         value = json.loads(content)
                         generated = (name == 'historical-ids.json' or isinstance(value, dict)
                                      and (str(value.get('policy', '')).startswith('crm-definition-')
-                                          or value.get('kind') in ('Epic','Capability','Story','Task','Review','Report')))
+                                          or value.get('kind') in ('Epic','Capability','Review','Report')))
                     except ValueError:
                         pass
                 if generated:

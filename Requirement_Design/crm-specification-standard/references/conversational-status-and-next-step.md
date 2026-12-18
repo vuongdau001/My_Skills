@@ -1,6 +1,8 @@
 # Status và next step theo yêu cầu
 
-ID: CRM-CONVERSATIONAL-STATUS · CRM Workflow Kit 3.0.0
+Chọn một việc có thể giải quyết ngay, nêu lý do theo rủi ro hoặc dependency. Khi đang thực thi mục tiêu được giao, tiếp tục sau cập nhật. Chỉ hỏi khi lựa chọn thực sự cần thẩm quyền.
+
+ID: CRM-CONVERSATIONAL-STATUS · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 Đây là hướng dẫn dùng chung, không là function riêng. Không route sang workflow Report Status.
 

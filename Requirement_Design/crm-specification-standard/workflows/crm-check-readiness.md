@@ -1,10 +1,14 @@
 # Check Readiness
 
-ID: **crm-check-readiness** · CRM Workflow Kit 1.4.0 · 03/11/2026
+ID: **crm-check-readiness** · CRM Workflow Kit 4.5.0 · 18/12/2026
 
-Function: **`crm-check-readiness`** · Agent: **[Quality Reviewer](../agents/profiles/crm-quality-reviewer.md)**  
-Supported targets: Story, Task  
+Function: **`crm-check-readiness`** · Agent: **[Quality Reviewer](../agents/profiles/crm-quality-reviewer.md)**
+Supported targets: Epic
 Đọc [Workflow Execution Protocol](../references/workflow-execution-protocol.md) trước; workflow này là hướng dẫn trong root skill, không phải native slash command hay CLI.
+
+## Domain Knowledge
+
+Đối chiếu nghĩa và điểm mở với hành vi cần nghiệm thu. Nêu rủi ro khi thiếu căn cứ. Không tự tạo gate hay coi liên kết Domain là bằng chứng phê duyệt. Xem [quy trình và tiêu chuẩn](../references/domain-knowledge.md).
 
 ## Purpose & Triggers
 
@@ -16,43 +20,33 @@ Quality Reviewer chủ trì góc nhìn AI. Quyền nội dung và gate theo [aut
 
 ## Required Inputs
 
-Target Story/Task, selected scope/revision, revision áp dụng refs khi áp dụng, policy/approval evidence, plan/checklist, owners/dependencies/capacity và data/env/access.
-
-Context chung: target/logical ID, selected scope, input revision/canonical locations, policy refs/effective scope và quyền đọc/sửa. Sources chưa có thì ghi chưa xác định; không bịa commit/Jira key/actor hoặc evidence.
-
-## Input Check
-
-Đọc target và refs trước khi chỉnh sửa. Đối soát scope/version với request, source/authority và previous records; hỏi lựa chọn khi có nhiều target hợp lý. Ghi input còn thiếu, phần bị chặn, owner nếu biết và next action. Tiếp tục phần độc lập; không tự điền expected behavior/policy để hoàn thiện đầu ra.
-
-Biên bản là input: đọc file trong thư mục nguồn đã khai ở workstream.sources; không tạo folder meeting hoặc Meeting record trong spec. Khi có meeting/chat/decision/assumption/constraint ảnh hưởng target, đọc [knowledge records](../references/knowledge-records-and-evidence.md), đối chiếu revision và dependency closure. Lấy nơi ghi từ artifact_paths trong context; [layout policy](../references/artifact-layout-and-migration.md) giữ tương thích config cũ. Chỉ ghi findings/check record; không đổi record nguồn để qua gate. Lint --gate kiểm record obligations, không thay toàn bộ review/DoR hoặc authority.
+Target Epic, selected scope/revision, revision áp dụng refs khi áp dụng, policy/approval evidence, plan/checklist, owners/dependencies/capacity và data/env/access.
 
 ## Execution Steps
 
-Áp dụng [policy Epic–Use Case](../references/epic-use-case-policy.md). Kiểm revision áp dụng hiện hành và quan hệ Story → Epic → Use Case, scope, revision, nhánh, controls và evidence đúng delta. Chạy lint readiness theo target. Assessment legacy chỉ chứng minh phép đánh giá theo phương pháp cũ, cần reassessment theo use-case-v1 để dùng cho readiness mới.
+Đánh giá riêng phần có thể khảo sát, code, tích hợp và nghiệm thu. Ghi scope, Epic, revision và bằng chứng cho từng kết luận.
 
-Với Story UI, kiểm đúng Prototype và walkthrough trong revision áp dụng đã xác nhận, đối chiếu Screen/Scenario IDs và BR/AC với scope Story. Nếu thiếu hoặc stale, ghi DoR bị chặn và chuyển lại author/revision áp dụng theo impact. Khi scope không có UI, dùng disposition và contract từ revision áp dụng. Xem [standard Prototype](../references/prototype-workflow-and-epic-gate.md).
+Dùng [hướng dẫn Engineer](../references/engineer-guide.md) cho lựa chọn, thực thi và kiểm chứng.
+
+Kiểm [Use Case](../references/epic-use-case-policy.md), E03 và kết quả từng nhánh, kể cả từ chối và lỗi.
+
+Với Epic UI, kiểm đúng Prototype và walkthrough trong revision áp dụng đã xác nhận, đối chiếu Screen/Scenario IDs và BR/AC với scope đang xét. Nếu thiếu hoặc stale, ghi DoR bị chặn và chuyển lại author/revision áp dụng theo impact. Khi scope không có UI, dùng disposition và contract từ revision áp dụng. Xem [standard Prototype](../references/prototype-workflow-and-epic-gate.md).
 
 Chạy helper lint --gate readiness --target <target-id> với đúng repo/workstream khi có config; ghi record_obligations, record_impacts và stale refs vào check record. Nếu không chạy được thì ghi phần chưa kiểm. Helper chỉ kiểm cấu trúc/declared record dependencies; các điều kiện DoR và authority bên dưới vẫn phải được xét riêng. Không sửa target/record nguồn để đóng findings trong workflow này.
 
-1. Mở canonical refs và xác nhận input revision đúng revision áp dụng scope; Task spike dùng brief/output/timebox phù hợp, không ép có solution biết trước.
-2. Chọn DoR Story hoặc Task; đối chiếu từng điều kiện với actual evidence, không dựa chỉ Jira todo hoặc label ready.
-3. Với Story kiểm S01–S12 và relevant model/check findings còn hiệu lực; với Task dùng T01–T08 và input/output dependency.
+1. Mở các nguồn và kiểm revision áp dụng.
+2. Đối chiếu từng điều kiện DoR với bằng chứng thực tế.
+3. Kiểm E01–E16 theo applicability và các phát hiện review còn hiệu lực.
 4. Kiểm kế hoạch thực hiện hiện có, owners/reviewers/capacity và dependency tại bước bắt đầu; policy bắt buộc Pending thì giữ phần gate chưa đạt.
-5. Ghi từng điều kiện Đạt/Không đạt/Chưa kiểm/N/A reason, missing items và owner nếu biết; đề xuất checklist/Task khi cần nhưng không tự tạo/sửa plan.
-6. Chỉ rõ receiver và correction workflow; chấp nhận Story không có Task nếu checklist/phần nghĩa vụ liên quan đã đủ.
+5. Ghi Đạt/Không đạt/Chưa kiểm/N/A, lý do, phần còn thiếu và owner nếu biết.
+6. Chỉ rõ người nhận và workflow xử lý tiếp. Không tự sửa hồ sơ trong bước kiểm.
 
 **References đọc theo nhu cầu:**
 
 - [DoR, AC, DoD và thẩm quyền bàn giao](../references/readiness-completion-and-approval-gates.md)
-- [Danh mục nội dung và tiêu chí đặc tả Story](../references/story-specification-catalog.md)
-- [Lập kế hoạch, giao và hoàn tất Task](../references/task-planning-and-completion.md)
 - [Policy dự án: khai báo, phê duyệt và áp dụng vào gate](../references/project-policy-register.md)
 
 ## Outputs
-
-Review/check/assessment trả trong chat theo [quy tắc lưu kết quả](../references/workflow-execution-protocol.md#lưu-kết-quả-review); các yêu cầu record/file bên dưới chỉ áp dụng khi được giao lưu rõ ràng. Không tự tạo hoặc cập nhật file trong reviews.
-
-Soạn output theo [standard viết artifact](../references/artifact-writing-standard.md), bao gồm review/check/report/handoff; giữ độ sâu theo mode và write boundary của function.
 
 
 DoR check record, evidence/gap list, gate impact và next actions; không thay target hoặc Jira state.
@@ -67,17 +61,15 @@ Dùng [Work Context and Handoff Template](../assets/templates/work-context-and-h
 
 Dev/QA xác nhận sẵn sàng, PM chốt planning theo gate; agent record không tự cho phép chuyển todo→inprogress.
 
-Tách output prepared / review performed / authority approval / actual action confirmed. Thiếu evidence thì verdict đúng phần là Chưa kiểm; có gap/counterexample là Không đạt; N/A cần reason/reviewer. Không dùng workflow complete thay gate verdict. Next function là đề xuất, không là quyền thực hiện bước mới.
-
-**Next functions:** [crm-prepare-stories](crm-prepare-stories.md), [crm-design-solution](crm-design-solution.md), crm-check-readiness
+**Next functions** · [Specify Epic](crm-specify-epic.md), [Design Solution](crm-design-solution.md)
 
 ## Failure & Rework
 
-Thiếu revision áp dụng/policy/access thì ghi điều kiện thiếu; không tạo Task hay tự điền rule để làm target Ready. Sau correction, đọc lại affected revision và kiểm lại scope liên quan. Kết quả cũ không áp dụng cho revision mới; đánh giá lại trong record hiện hành, lịch sử qua Git. Khi thiếu quyền/tool/access, ghi giới hạn thay vì báo đã làm.
+Thiếu revision, policy hay quyền truy cập thì nêu ảnh hưởng và phần có thể tiếp tục.
 
 ## Usage Examples
 
-> Dùng crm-check-readiness kiểm Story này theo revision áp dụng, ghi evidence từng điều kiện; Story nhỏ hiện chỉ có checklist và không có Task.
+> Kiểm readiness của Epic theo revision áp dụng và nêu căn cứ cho từng điều kiện.
 
 Kết quả mong đợi: DoR check record, evidence/gap list, gate impact và next actions; không thay target hoặc Jira state. Record phải chỉ đúng scope/revision, evidence đã xem và phần chưa kiểm. Phản ví dụ cần tránh: kết luận gate/ticket Done chỉ vì agent đã hoàn tất câu trả lời hoặc đổi profile.
 

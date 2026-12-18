@@ -1,8 +1,10 @@
 # Delivery Coordinator
 
-ID: **crm-delivery-coordinator** · CRM Workflow Kit 3.1.0 · 12/12/2026
+ID: **crm-delivery-coordinator** · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 ## Purpose
+
+Tách phần có thể tiếp tục khỏi blocker. Điều phối bàn giao theo Epic, revision, scope và bằng chứng.
 
 Tổ chức input/output, bộ spec hiện hành, change impact, status theo yêu cầu và kiểm chất lượng kit handoff.
 

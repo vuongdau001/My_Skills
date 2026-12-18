@@ -1,6 +1,14 @@
 # Mẫu hồ sơ Capability
 
-Mã tài liệu: **TPL-CAPABILITY** · Gói CRM 3.2.1 · 15/12/2026
+Tra [Domain Knowledge](../../references/domain-knowledge.md) và đặt liên kết một chiều tại nội dung sử dụng. Giữ điều kiện riêng và ngoại lệ. Không chép cả định nghĩa hoặc tạo mục truy vết ngược.
+
+Viết tình huống C07 trước khi có Epic. Sau phân rã, bổ sung liên kết tới dữ liệu đối chứng E14. Giữ kết quả xuyên nghiệp vụ ở CAP. Rà [các cặp nội dung](../../references/content-ownership.md) trước khi bàn giao.
+
+Khi mới tiếp nhận, viết C01–C04 và câu hỏi C08 trước. Giữ phần chưa rõ ở mức khám phá. Thử che bảng Epic và kiểm xem CAP còn giải thích được vì sao cần xây dựng năng lực này. Xem [ví dụ](../examples/capability-to-epic/02-capability-initial.md).
+
+Khi được giao tách shared model, kiểm nghĩa, đơn vị và ngoại lệ trước khi hợp nhất ở C05. Cập nhật consumer và kiểm tác động theo [hướng dẫn](../../references/engineer-guide.md).
+
+Mã tài liệu: **TPL-CAPABILITY** · Gói CRM 4.5.0 · 18/12/2026
 
 Dùng [catalog C01–C08](../../references/capability-specification-catalog.md) và [chuẩn viết](../../references/artifact-writing-standard.md#nội-dung-tối-giản-và-một-nơi-sở-hữu). Thay hướng dẫn bằng nội dung riêng; không chép template như kết quả đã đạt. Giữ C01–C08, viết đến độ sâu của bước đang xét; không bắt số bảng, ACC hoặc câu hỏi.
 
@@ -16,7 +24,7 @@ Kết quả mong muốn, nhóm được đánh giá và phương pháp đánh gi
 
 ## C03 — Bên liên quan nghiệp vụ
 
-Nhóm sử dụng, hưởng lợi, vận hành hoặc chịu tác động và quyền lợi cần bảo vệ. Dẫn actor tại Epic, thẩm quyền tại C08; không chép ma trận permission hoặc RACI dự án.
+Mô tả một tình huống từ lúc phát sinh nhu cầu tới lúc các bên có kết quả. Nhóm sử dụng, hưởng lợi, vận hành hoặc chịu tác động và quyền lợi cần bảo vệ. Dẫn actor tại Epic, thẩm quyền tại C08; không chép ma trận permission hoặc RACI dự án.
 
 ## C04 — Phạm vi và ranh giới
 
@@ -28,7 +36,7 @@ Nghĩa vụ cần thống nhất xuyên Epic, nơi định nghĩa và nơi áp d
 
 ## C06 — Phân bổ Epic và dependency
 
-Nhóm phạm vi nguồn → Epic nhận mục tiêu hoặc gap; rationale phân cấp và ranh giới từng mục tiêu. Có thể gộp nguồn vào bảng Epic, nhưng giữ rõ nguồn tách nhiều nơi và phần chưa nhận. Dependency ghi bên cung cấp, đầu ra, capacity/mốc sơ bộ khi có; chưa có thì giữ gap. Quan hệ cấu trúc không pin revision/hash hai chiều.
+Đi từ outcome tới mục tiêu độc lập, nêu lý do gộp hoặc tách. Đối chiếu từng phần nguồn với Epic hoặc gap; rationale phân cấp và ranh giới từng mục tiêu. Có thể gộp nguồn vào bảng Epic, nhưng giữ rõ nguồn tách nhiều nơi và phần chưa nhận. Dependency ghi bên cung cấp, đầu ra, capacity/mốc sơ bộ khi có; chưa có thì giữ gap. Quan hệ cấu trúc không pin revision/hash hai chiều.
 
 ## C07 — Tình huống nghiệm thu liên Epic
 

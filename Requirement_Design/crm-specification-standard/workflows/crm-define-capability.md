@@ -1,11 +1,15 @@
 # Define Capability
 
-ID: **crm-define-capability** · CRM Workflow Kit 3.1.0 · 12/12/2026
+ID: **crm-define-capability** · CRM Workflow Kit 4.5.0 · 18/12/2026
 
-Function: **`crm-define-capability`** · Agent: **[Requirements Analyst](../agents/profiles/crm-requirements-analyst.md)**  
+Function: **`crm-define-capability`** · Agent: **[Requirements Analyst](../agents/profiles/crm-requirements-analyst.md)**
 Supported targets: Capability
 
 Đọc [Workflow Execution Protocol](../references/workflow-execution-protocol.md) trước; workflow này là hướng dẫn trong root skill, không phải native slash command hay CLI.
+
+## Domain Knowledge
+
+Trước C04–C05, dẫn đến định nghĩa và kiểm chủ quyết định. C05 giữ chính sách chung, C07 kiểm giao điểm. Khi refine, tách thay đổi nghĩa khỏi thay đổi chính sách. Xem [quy trình và tiêu chuẩn](../references/domain-knowledge.md).
 
 ## Purpose & Triggers
 
@@ -18,8 +22,6 @@ Requirements Analyst chủ trì góc nhìn AI. Quyền nội dung và gate theo 
 ## Required Inputs
 
 Nhu cầu hoặc Capability draft, nguồn phạm vi cấp dự án, cây Capability/Epic hiện có, bên liên quan nghiệp vụ, thẩm quyền theo nội dung, ràng buộc và policy áp dụng.
-
-Context chung: target/logical ID, selected scope, input revision/canonical locations, policy refs/effective scope và quyền đọc/sửa. Sources chưa có thì ghi chưa xác định; không bịa commit/Jira key/actor hoặc evidence.
 
 ## Input Check
 
@@ -35,13 +37,21 @@ Chọn một đầu ra **trước khi đề xuất Capability mới, gọi `next
 
 Với hai đầu ra ứng viên, trả kết quả phân loại trong phản hồi và dừng trước các bước authoring Capability. Một màn hình, một nhóm màn hình hoặc một guard quyền có thể là evidence về hành vi và control. Ranh giới của Capability cần căn cứ riêng từ phạm vi dự án.
 
-Đọc target và refs trước khi chỉnh sửa. Đối soát scope/version với request, source/authority và previous records; hỏi lựa chọn khi có nhiều target hợp lý. Ghi input còn thiếu, phần bị chặn, owner nếu biết và next action. Tiếp tục phần độc lập; không tự điền expected behavior/policy để hoàn thiện đầu ra.
-
-Biên bản là input: đọc file trong thư mục nguồn đã khai ở workstream.sources; không tạo folder meeting hoặc Meeting record trong spec. Khi có meeting/chat/decision/assumption/constraint ảnh hưởng target, đọc [knowledge records](../references/knowledge-records-and-evidence.md), đối chiếu revision và dependency closure. Lấy nơi ghi từ artifact_paths trong context; [layout policy](../references/artifact-layout-and-migration.md) giữ tương thích config cũ. Chỉ author record trong scope đã giao; không suy discussion hoặc action item thành approval/product Task.
-
 Áp dụng [chuẩn nội dung CAP](../references/capability-specification-catalog.md#nội-dung-hiện-hành-và-nơi-sở-hữu). ASM được xác minh có thể đi thẳng vào mục CAP sở hữu, không bắt DEC. C05/C06/C07/C08 giữ shared ownership, allocation hiện hành, tác động liên Epic và thẩm quyền riêng.
 
 ## Execution Steps
+
+[Hướng dẫn viết hai tầng](../references/capability-and-epic-writing-guide.md)
+
+Khi mở đầu, ghi nhu cầu, kết quả và ranh giới đã có căn cứ trước khi lập danh sách Epic. Khi refine, đọc lại nguồn và kiểm C01–C05 độc lập rồi mới dùng Epic để đối chiếu. Nếu mới tìm hiểu, để C06 ở mức dự kiến và C07 ở mức hành trình cần kiểm. Không ép chốt quyết định để điền đủ khung.
+
+1. Thử một tình huống cụ thể từ lúc phát sinh nhu cầu đến kết quả có ích cho từng vai trò.
+2. Tách nguyên tắc chung khỏi chi tiết xử lý. Dùng điểm dừng có kết quả độc lập để đề xuất Epic.
+3. Đối chiếu C02 → C06 → C07 với nguồn. Nêu phần chưa giao và lý do gộp hoặc tách. Bàn giao mục tiêu đủ rõ trước khi các phần khác hoàn tất.
+
+Tìm invariant, lifecycle, định nghĩa dữ liệu, quyền và ngoại lệ có cùng nghĩa giữa các Epic. Theo quy trình thực thi shared model trong hướng dẫn Engineer, sửa C05 và consumer được giao, giữ C07 cho ví dụ liên Epic và C08 cho quyết định chung. Kiểm trước/sau từng rule và link.
+
+Dùng [hướng dẫn Engineer](../references/engineer-guide.md) cho lựa chọn, thực thi và kiểm chứng.
 
 Các bước dưới đây áp dụng khi phép kiểm trên chọn đầu ra soạn Capability. Ghi evidence chọn cấp cha tại C06. Dùng lại [phân loại vai trò](../references/artifact-writing-standard.md#business-and-sdlc-roles) từ Setup Project. C03 giữ bên liên quan nghiệp vụ, C08 ghi quyết định và người xác nhận theo phạm vi, trách nhiệm SDLC trả trong chat hoặc hồ sơ bàn giao riêng khi được giao.
 
@@ -63,10 +73,6 @@ Thực hiện [intake hồ sơ đã có](../references/knowledge-records-and-evi
 
 ## Outputs
 
-Review/check/assessment trả trong chat theo [quy tắc lưu kết quả](../references/workflow-execution-protocol.md#lưu-kết-quả-review); các yêu cầu record/file bên dưới chỉ áp dụng khi được giao lưu rõ ràng. Không tự tạo hoặc cập nhật file trong reviews.
-
-Soạn output theo [standard viết artifact](../references/artifact-writing-standard.md), bao gồm review/check/report/handoff; giữ độ sâu theo mode và write boundary của function.
-
 
 Kết quả xác định vị trí, gồm nguồn/revision, nhóm liền kề và lý do chọn cấp. Tùy căn cứ, bàn giao Capability C01–C08, Epic ứng viên dưới cấp cha phù hợp hoặc phân tích có điều kiện và câu hỏi cần làm rõ.
 
@@ -80,9 +86,7 @@ CAP kết thúc bằng metadata sau C08, không thêm Work Context hoặc mục 
 
 Bàn giao BA/Business/PM theo gate Capability của bước được xét; có thể tạo scope Epic để làm rõ, chưa suy ra đủ điều kiện code.
 
-Tách output prepared / review performed / authority approval / actual action confirmed. Thiếu evidence thì verdict đúng phần là Chưa kiểm; có gap/counterexample là Không đạt; N/A cần reason/reviewer. Không dùng workflow complete thay gate verdict. Next function là đề xuất, không là quyền thực hiện bước mới.
-
-**Next functions:** [crm-specify-epic](crm-specify-epic.md), [crm-review-specification](crm-review-specification.md)
+**Next functions** · [crm-specify-epic](crm-specify-epic.md), [crm-review-specification](crm-review-specification.md)
 
 ## Failure & Rework
 
@@ -101,3 +105,7 @@ Kết quả mong đợi là phân loại có căn cứ trước khi soạn. Nế
 Áp dụng [ranh giới C01–C08](../references/capability-specification-catalog.md#ranh-giới-nội-dung-c01c08). Author không chép checklist thực hiện, lịch sử chỉnh sửa hoặc quy trình kit vào CAP. C08 giữ xác nhận, quyết định/điểm mở và điều kiện riêng còn chặn; CAP kết thúc bằng metadata sau C08, không thêm Work Context hoặc mục bước tiếp theo; thông tin điều phối trả trong chat hoặc hồ sơ bàn giao riêng khi được giao.
 
 Khi review, kiểm: (1) nội dung đúng tầng Capability; (2) không lặp hoặc tạo định nghĩa cạnh tranh; (3) rút gọn không mất nguồn, trách nhiệm, scope chưa xác nhận hoặc câu hỏi mở. Không yêu cầu thêm bảng chỉ để chứng minh đã theo quy trình. Review có giá trị/evidence giữ tại hồ sơ review, không xóa hoặc đổi verdict khi tinh giản CAP. Không tự chốt nghiệp vụ, chạy migration hay viết lại consumer vì template đổi.
+
+## Rà nội dung trùng
+
+Dùng [ma trận phân cấp](../references/content-ownership.md). Đọc CAP trước Epic. Khi có target, dùng `overlap --target ID --include-epics` trong workstream. So từng cặp, thử đổi một rule và truy lại bằng chứng. Nêu vị trí, nơi định nghĩa, tác động và điểm chưa kiểm. Chỉ sửa khi được giao.

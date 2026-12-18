@@ -18,6 +18,15 @@ STATES = {
 RELATIONS = {'supports','derived-from','applies-to','supersedes','superseded-by','depends-on','resolves','parent','verifies'}
 
 
+def dependency(source, target, relation):
+    """Return consumer, provider in the same direction for navigation and lint."""
+    if relation in ('depends-on','derived-from','parent','resolves','verifies'):
+        return source, target
+    if relation in ('supports','applies-to'):
+        return target, source
+    return None
+
+
 def entries(meta):
     """One record in its own artifact, or records with local ownership in a register."""
     if isinstance(meta.get('record'), dict):
@@ -228,13 +237,7 @@ def audit(api, repo, cfg, ws, docs, definitions, issue, args):
             emit('ERROR','trace-unresolved',p,'Undefined target ID: '+identity)
         elif target.relative_to(repo).as_posix() not in definitions[identity]:
             emit('ERROR','trace-owner',p,'Target ID is not defined by referenced file: '+identity)
-        target_meta = metas.get(target, {})
-        story_behavior = (
-            relation == 'derived-from' and metas.get(p, {}).get('kind') == 'Story'
-            and target_meta.get('kind') == 'Epic' and target_meta.get('epic_policy') == epic_policy.POLICY
-            and target_meta.get('artifact_id') == identity and target not in legacy_case_locations
-        )
-        if story_behavior or legacy_case_locations.get(target) == identity:
+        if legacy_case_locations.get(target) == identity:
             if target not in anchors_by_path:
                 anchors_by_path[target] = epic_policy.case_anchors(api, all_docs[target])
             if '#' + api['load_validator']().normalize_fragment(url.fragment) not in anchors_by_path[target]:
@@ -306,7 +309,7 @@ def audit(api, repo, cfg, ws, docs, definitions, issue, args):
                     else:
                         for action in row['actions']:
                             if not isinstance(action,dict) or not isinstance(action.get('description'),str) or not action['description'].strip() or 'owner' not in action or 'due' not in action:
-                                emit('ERROR','meeting-action',p,'Action requires description, owner and due (null if unknown); no automatic product Task')
+                                emit('ERROR','meeting-action',p,'Action requires description, owner and due (null if unknown)')
                     if state == 'Amended':
                         text_field(row,'amendment_reason',p)
                 elif kind == 'Decision' and not simple:
@@ -368,10 +371,9 @@ def audit(api, repo, cfg, ws, docs, definitions, issue, args):
 
     # Build dependency closure in the semantic direction, regardless of which file stores the link.
     for source,target,relation,p in links:
-        if relation in {'depends-on','derived-from','parent','resolves','verifies'}:
-            dependencies.setdefault(source,set()).add(target)
-        elif relation in {'supports','applies-to'}:
-            dependencies.setdefault(target,set()).add(source)
+        edge = dependency(source, target, relation)
+        if edge:
+            dependencies.setdefault(edge[0],set()).add(edge[1])
         if relation in {'supersedes','superseded-by'}:
             newer,older = (source,target) if relation=='supersedes' else (target,source)
             supersedes.setdefault(newer,set()).add(older)

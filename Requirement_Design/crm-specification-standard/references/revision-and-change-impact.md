@@ -1,6 +1,8 @@
 # Revision và tác động thay đổi
 
-ID: CRM-REVISION-IMPACT · CRM Workflow Kit 3.0.0
+Sau đánh giá dùng purpose impact, xử lý consumer theo [quy trình áp dụng quyết định](engineer-guide.md#thực-thi-thay-đổi-đã-giao) nếu được giao. Link tìm thấy là gợi ý. Kiểm cả phần không có metadata và báo consumer ngoài quyền.
+
+ID: CRM-REVISION-IMPACT · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 <a id="workflow-4"></a>
 
@@ -12,7 +14,7 @@ Consumer khai liên kết theo mục đích: cấu trúc, phụ thuộc nội du
 
 ## Nguồn hiện hành
 
-Requirement, solution, Story allocation và Prototype có một bản canonical. Dùng commit reference khi cần truy xuất nội dung cũ; không tạo package snapshot song song.
+Requirement, solution, phân bổ đợt giao và Prototype có một bản canonical. Dùng commit reference khi cần truy xuất nội dung cũ; không tạo package snapshot song song.
 
 <a id="workflow-4-2"></a>
 
@@ -30,7 +32,7 @@ Shared model/policy và consumer được nối bằng typed references. Giữ I
 
 ## Đầu vào thực thi
 
-Story đọc Epic Use Case, BR/AC/contracts, allocation, Prototype khi áp dụng và findings hiện hành. Không yêu cầu một Baseline package, receipt hoặc PM merge gate do kit tự đặt.
+Dev và QA đọc Use Case, BR/AC/contracts, allocation, Prototype khi áp dụng và findings hiện hành. Không yêu cầu một Baseline package, receipt hoặc PM merge gate do kit tự đặt.
 
 <a id="workflow-5-1"></a>
 
@@ -40,15 +42,12 @@ BA/Dev/QA review phần phù hợp; Business/PM authority theo policy dự án. 
 
 <a id="workflow-5-2"></a>
 
-## Tham chiếu từ Story
-
-Story ghi parent/derived-from/depends-on/verifies với ID, revision và locator phù hợp. Khi bàn giao, thêm commit/build refs nếu thực tế đã có; không tự bịa SHA.
 
 <a id="workflow-6"></a>
 
 ## Từ đặc tả đến thực thi
 
-Làm rõ Capability/Epic → solution và Story allocation → review → kiểm readiness → bàn giao triển khai. Không tự tạo ticket, merge hoặc thay status vì đã soạn xong tài liệu.
+Làm rõ Capability/Epic → solution và phân bổ đợt giao → review → kiểm readiness → bàn giao triển khai. Không tự tạo ticket, merge hoặc thay status vì đã soạn xong tài liệu.
 
 <a id="workflow-14"></a>
 
@@ -60,7 +59,7 @@ Các anchor workflow-* được giữ để truy nguồn bản standard gốc; p
 
 ## Liên kết cấu trúc, dependency và bằng chứng
 
-Một quan hệ cấu trúc chỉ khai một chiều tại nơi nhận: Epic ghi `parent` tới CAP; Story ghi `parent` tới Epic. Công cụ suy chiều ngược. C06 vẫn giải thích allocation và dẫn Epic để đọc hiểu, không lưu danh sách pin con phải đồng bộ. `applies-to` cũ tiếp tục được đọc như cấu trúc phân bổ; nếu đang dùng nó để diễn đạt policy bắt buộc, chuyển thành `depends-on` tại consumer khi được giao migration. Không tự sửa hồ sơ dự án khi update kit.
+Một quan hệ cấu trúc chỉ khai một chiều tại nơi nhận: Epic ghi `parent` tới CAP. Công cụ suy chiều ngược. C06 vẫn giải thích allocation và dẫn Epic để đọc hiểu, không lưu danh sách pin con phải đồng bộ. `applies-to` cũ tiếp tục được đọc như cấu trúc phân bổ; nếu đang dùng nó để diễn đạt policy bắt buộc, chuyển thành `depends-on` tại consumer khi được giao migration. Không tự sửa hồ sơ dự án khi update kit.
 
 `trace_links[].binding` có ba giá trị:
 

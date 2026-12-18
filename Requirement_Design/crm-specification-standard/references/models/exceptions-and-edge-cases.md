@@ -22,7 +22,7 @@ Nếu thiếu input ghi **Chưa kiểm**; có gap/mâu thuẫn ghi **Không đ�
 
 ### D08. Exception, edge case và tính nhất quán khi có lỗi
 
-**Khi dùng:** mọi Epic/Story rà các chiều dưới đây; chỉ giữ các case áp dụng, loại trừ có lý do và reviewer.
+**Khi dùng:** mọi Epic rà các chiều dưới đây; chỉ giữ các case áp dụng, loại trừ có lý do và reviewer.
 
 | Chiều rà soát | Câu hỏi cần quyết | Expected result phải nêu |
 |---|---|---|

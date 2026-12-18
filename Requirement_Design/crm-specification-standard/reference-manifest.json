@@ -1,7 +1,7 @@
 {
   "pack_id": "crm-specification-standard",
-  "version": "3.2.1",
-  "date": "2026-12-15",
+  "version": "4.5.0",
+  "date": "2026-12-18",
   "language": "vi",
   "scope": "Self-contained CRM workflow kit with deterministic local installation adapters; no automatic runtime discovery or external mutations",
   "entries": [
@@ -26,7 +26,7 @@
     {
       "id": "CRM-DECOMPOSITION",
       "kind": "reference",
-      "title": "Phân cấp và phân rã Capability, Epic, Story, Task",
+      "title": "Phân cấp và phân rã Capability, Epic",
       "path": "references/backlog-hierarchy-and-decomposition.md"
     },
     {
@@ -76,18 +76,6 @@
       "kind": "reference",
       "title": "Danh mục nội dung và tiêu chí đặc tả Epic",
       "path": "references/epic-specification-catalog.md"
-    },
-    {
-      "id": "CRM-STORY",
-      "kind": "reference",
-      "title": "Danh mục nội dung và tiêu chí đặc tả Story",
-      "path": "references/story-specification-catalog.md"
-    },
-    {
-      "id": "CRM-TASK",
-      "kind": "reference",
-      "title": "Lập kế hoạch, giao và hoàn tất Task",
-      "path": "references/task-planning-and-completion.md"
     },
     {
       "id": "Q01",
@@ -188,8 +176,8 @@
     {
       "id": "D10",
       "kind": "model",
-      "title": "D10 — Solution, phân rã Story và testability",
-      "path": "references/models/solution-and-story-decomposition.md"
+      "title": "D10 — Solution, thiết kế và kiểm chứng",
+      "path": "references/models/solution-design.md"
     },
     {
       "id": "TPL-EPIC-SPECIFICATION-TEMPLATE",
@@ -198,22 +186,10 @@
       "path": "assets/templates/epic-specification-template.md"
     },
     {
-      "id": "TPL-STORY-SPECIFICATION-TEMPLATE",
-      "kind": "template",
-      "title": "Mẫu hồ sơ Story",
-      "path": "assets/templates/story-specification-template.md"
-    },
-    {
       "id": "TPL-REQUIREMENTS-REVIEW-RECORD-TEMPLATE",
       "kind": "template",
       "title": "Mẫu bản ghi review",
       "path": "assets/templates/requirements-review-record-template.md"
-    },
-    {
-      "id": "TPL-IMPLEMENTATION-TASK-TEMPLATE",
-      "kind": "template",
-      "title": "Mẫu Task triển khai",
-      "path": "assets/templates/implementation-task-template.md"
     },
     {
       "id": "E01",
@@ -316,7 +292,7 @@
     {
       "id": "E15",
       "kind": "catalog-item",
-      "title": "E15 — B — Phương án Story",
+      "title": "E15 — C — Phạm vi bàn giao theo đợt",
       "path": "references/epic-specification-catalog.md",
       "anchor": "e15"
     },
@@ -326,146 +302,6 @@
       "title": "E16 — B — Decision, review và baseline",
       "path": "references/epic-specification-catalog.md",
       "anchor": "e16"
-    },
-    {
-      "id": "S01",
-      "kind": "catalog-item",
-      "title": "S01 — Định danh và baseline",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s01"
-    },
-    {
-      "id": "S02",
-      "kind": "catalog-item",
-      "title": "S02 — Outcome và scope",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s02"
-    },
-    {
-      "id": "S03",
-      "kind": "catalog-item",
-      "title": "S03 — Trigger và pre/postconditions",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s03"
-    },
-    {
-      "id": "S04",
-      "kind": "catalog-item",
-      "title": "S04 — Flow được chọn",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s04"
-    },
-    {
-      "id": "S05",
-      "kind": "catalog-item",
-      "title": "S05 — Rule/state/decision subset",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s05"
-    },
-    {
-      "id": "S06",
-      "kind": "catalog-item",
-      "title": "S06 — Data và quyền",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s06"
-    },
-    {
-      "id": "S07",
-      "kind": "catalog-item",
-      "title": "S07 — UI/API/contract/solution",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s07"
-    },
-    {
-      "id": "S08",
-      "kind": "catalog-item",
-      "title": "S08 — Edge/NFR/transition impact",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s08"
-    },
-    {
-      "id": "S09",
-      "kind": "catalog-item",
-      "title": "S09 — AC và ví dụ",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s09"
-    },
-    {
-      "id": "S10",
-      "kind": "catalog-item",
-      "title": "S10 — Verification approach",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s10"
-    },
-    {
-      "id": "S11",
-      "kind": "catalog-item",
-      "title": "S11 — Dependency, ownership, estimate",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s11"
-    },
-    {
-      "id": "S12",
-      "kind": "catalog-item",
-      "title": "S12 — Completion và change refs",
-      "path": "references/story-specification-catalog.md",
-      "anchor": "s12"
-    },
-    {
-      "id": "T01",
-      "kind": "catalog-item",
-      "title": "T01 — Liên kết và mục đích",
-      "path": "references/task-planning-and-completion.md",
-      "anchor": "t01"
-    },
-    {
-      "id": "T02",
-      "kind": "catalog-item",
-      "title": "T02 — Đầu ra và ranh giới",
-      "path": "references/task-planning-and-completion.md",
-      "anchor": "t02"
-    },
-    {
-      "id": "T03",
-      "kind": "catalog-item",
-      "title": "T03 — Đầu vào và phiên bản",
-      "path": "references/task-planning-and-completion.md",
-      "anchor": "t03"
-    },
-    {
-      "id": "T04",
-      "kind": "catalog-item",
-      "title": "T04 — Kế hoạch và constraint",
-      "path": "references/task-planning-and-completion.md",
-      "anchor": "t04"
-    },
-    {
-      "id": "T05",
-      "kind": "catalog-item",
-      "title": "T05 — Dependency và bàn giao",
-      "path": "references/task-planning-and-completion.md",
-      "anchor": "t05"
-    },
-    {
-      "id": "T06",
-      "kind": "catalog-item",
-      "title": "T06 — Owner, reviewer và timebox",
-      "path": "references/task-planning-and-completion.md",
-      "anchor": "t06"
-    },
-    {
-      "id": "T07",
-      "kind": "catalog-item",
-      "title": "T07 — Tiêu chí hoàn tất",
-      "path": "references/task-planning-and-completion.md",
-      "anchor": "t07"
-    },
-    {
-      "id": "T08",
-      "kind": "catalog-item",
-      "title": "T08 — Evidence và closure",
-      "path": "references/task-planning-and-completion.md",
-      "anchor": "t08"
     },
     {
       "id": "CRM-VALIDATOR",
@@ -506,7 +342,7 @@
     {
       "id": "CRM-MAPPING",
       "kind": "reference",
-      "title": "Mapping Epic/Story với phép kiểm, mô hình và evidence",
+      "title": "Mapping Epic với phép kiểm, mô hình và evidence",
       "path": "references/catalog-check-model-mapping.md"
     },
     {
@@ -636,12 +472,6 @@
       "kind": "workflow",
       "title": "Design Solution",
       "path": "workflows/crm-design-solution.md"
-    },
-    {
-      "id": "crm-prepare-stories",
-      "kind": "workflow",
-      "title": "Prepare Stories",
-      "path": "workflows/crm-prepare-stories.md"
     },
     {
       "id": "crm-review-specification",
@@ -876,6 +706,156 @@
       "kind": "reference",
       "title": "Commit message và cơ chế kiểm tra",
       "path": "references/commit-message-policy.md"
+    },
+    {
+      "id": "CRM-ENGINEER",
+      "kind": "reference",
+      "title": "Dẫn dắt, thực thi và kiểm chứng theo mục tiêu",
+      "path": "references/engineer-guide.md"
+    },
+    {
+      "id": "CRM-WRITING-LAYERS",
+      "kind": "reference",
+      "title": "Từ nhu cầu đến hành vi sản phẩm",
+      "path": "references/capability-and-epic-writing-guide.md"
+    },
+    {
+      "id": "CRM-UPGRADE-41",
+      "kind": "reference",
+      "title": "Nâng cấp 4.1",
+      "path": "UPGRADE-4.1.md"
+    },
+    {
+      "id": "CRM-CHANGELOG",
+      "kind": "reference",
+      "title": "Thay đổi theo phiên bản",
+      "path": "CHANGELOG.md"
+    },
+    {
+      "id": "CRM-EX-1",
+      "kind": "reference",
+      "title": "business-input",
+      "path": "assets/examples/capability-to-epic/01-business-input.md"
+    },
+    {
+      "id": "CRM-EX-2",
+      "kind": "reference",
+      "title": "capability-initial",
+      "path": "assets/examples/capability-to-epic/02-capability-initial.md"
+    },
+    {
+      "id": "CRM-EX-3",
+      "kind": "reference",
+      "title": "capability-refined",
+      "path": "assets/examples/capability-to-epic/03-capability-refined.md"
+    },
+    {
+      "id": "CRM-EX-4",
+      "kind": "reference",
+      "title": "epic-decomposition",
+      "path": "assets/examples/capability-to-epic/04-epic-decomposition.md"
+    },
+    {
+      "id": "CRM-EX-5",
+      "kind": "reference",
+      "title": "epic-specification",
+      "path": "assets/examples/capability-to-epic/05-epic-specification.md"
+    },
+    {
+      "id": "CRM-EX-6",
+      "kind": "reference",
+      "title": "review-and-refinement",
+      "path": "assets/examples/capability-to-epic/06-review-and-refinement.md"
+    },
+    {
+      "id": "CRM-EX-7",
+      "kind": "reference",
+      "title": "change-impact",
+      "path": "assets/examples/capability-to-epic/07-change-impact.md"
+    },
+    {
+      "id": "CRM-OWNERSHIP",
+      "kind": "reference",
+      "title": "Phân cấp và kiểm tra nội dung lặp",
+      "path": "references/content-ownership.md"
+    },
+    {
+      "id": "CRM-EX-8",
+      "kind": "reference",
+      "title": "Ví dụ review Pipeline",
+      "path": "assets/examples/capability-to-epic/08-overlap.md"
+    },
+    {
+      "id": "CRM-UPGRADE-42",
+      "kind": "reference",
+      "title": "Nâng cấp 4.2",
+      "path": "UPGRADE-4.2.md"
+    },
+    {
+      "id": "CRM-DOMAIN",
+      "kind": "reference",
+      "title": "Domain Knowledge và tham chiếu một chiều",
+      "path": "references/domain-knowledge.md"
+    },
+    {
+      "id": "CRM-UPGRADE-43",
+      "kind": "reference",
+      "title": "Nâng cấp 4.3",
+      "path": "UPGRADE-4.3.md"
+    },
+    {
+      "id": "CRM-DOMAIN-EXAMPLES",
+      "kind": "reference",
+      "title": "Ví dụ tạo và dùng Domain",
+      "path": "references/domain-examples.md"
+    },
+    {
+      "id": "TPL-DOMAIN-OBJECT",
+      "kind": "template",
+      "title": "Đối tượng và quan hệ",
+      "path": "assets/templates/domain-object.md"
+    },
+    {
+      "id": "TPL-DOMAIN-POLICY",
+      "kind": "template",
+      "title": "Chính sách và cơ chế",
+      "path": "assets/templates/domain-policy.md"
+    },
+    {
+      "id": "TPL-DOMAIN-MAP-DATA",
+      "kind": "template",
+      "title": "Bản đồ và nguồn dữ liệu dùng chung",
+      "path": "assets/templates/domain-map-and-data.md"
+    },
+    {
+      "id": "TPL-DOMAIN-MAP",
+      "kind": "template",
+      "title": "Domain Map",
+      "path": "assets/templates/domain-map.md"
+    },
+    {
+      "id": "TPL-SHARED-CONCEPT",
+      "kind": "template",
+      "title": "Shared Concept",
+      "path": "assets/templates/shared-concept.md"
+    },
+    {
+      "id": "TPL-SHARED-DATA",
+      "kind": "template",
+      "title": "Shared Data",
+      "path": "assets/templates/shared-data.md"
+    },
+    {
+      "id": "CRM-UPGRADE-44",
+      "kind": "reference",
+      "title": "Nâng cấp 4.4",
+      "path": "UPGRADE-4.4.md"
+    },
+    {
+      "id": "CRM-UPGRADE-45",
+      "kind": "reference",
+      "title": "Nâng cấp 4.5",
+      "path": "UPGRADE-4.5.md"
     }
   ],
   "agents": [
@@ -926,14 +906,22 @@
         "references/prototype-workflow-and-epic-gate.md",
         "references/meeting-input-guide.md",
         "references/current-state-and-history.md",
-        "references/commit-message-policy.md"
+        "references/commit-message-policy.md",
+        "references/engineer-guide.md",
+        "references/domain-knowledge.md",
+        "references/domain-examples.md"
       ],
       "templates": [
         "assets/templates/project-policy-register-template.md",
         "assets/templates/decision-record-template.md",
         "assets/templates/assumption-record-template.md",
         "assets/templates/constraint-record-template.md",
-        "assets/templates/artifact-document-template.md"
+        "assets/templates/artifact-document-template.md",
+        "assets/templates/domain-object.md",
+        "assets/templates/domain-policy.md",
+        "assets/templates/domain-map.md",
+        "assets/templates/shared-concept.md",
+        "assets/templates/shared-data.md"
       ],
       "next_functions": [
         "crm-define-capability"
@@ -962,13 +950,23 @@
         "references/meeting-input-guide.md",
         "references/current-state-and-history.md",
         "references/commit-message-policy.md",
-        "references/requirements-review-process-and-verdicts.md"
+        "references/requirements-review-process-and-verdicts.md",
+        "references/engineer-guide.md",
+        "references/capability-and-epic-writing-guide.md",
+        "references/content-ownership.md",
+        "references/domain-knowledge.md",
+        "references/domain-examples.md"
       ],
       "templates": [
         "assets/templates/capability-specification-template.md",
         "assets/templates/decision-record-template.md",
         "assets/templates/assumption-record-template.md",
-        "assets/templates/constraint-record-template.md"
+        "assets/templates/constraint-record-template.md",
+        "assets/templates/domain-object.md",
+        "assets/templates/domain-policy.md",
+        "assets/templates/domain-map.md",
+        "assets/templates/shared-concept.md",
+        "assets/templates/shared-data.md"
       ],
       "next_functions": [
         "crm-specify-epic",
@@ -1000,13 +998,23 @@
         "references/meeting-input-guide.md",
         "references/current-state-and-history.md",
         "references/commit-message-policy.md",
-        "references/requirements-review-process-and-verdicts.md"
+        "references/requirements-review-process-and-verdicts.md",
+        "references/engineer-guide.md",
+        "references/capability-and-epic-writing-guide.md",
+        "references/content-ownership.md",
+        "references/domain-knowledge.md",
+        "references/domain-examples.md"
       ],
       "templates": [
         "assets/templates/epic-specification-template.md",
         "assets/templates/decision-record-template.md",
         "assets/templates/assumption-record-template.md",
-        "assets/templates/constraint-record-template.md"
+        "assets/templates/constraint-record-template.md",
+        "assets/templates/domain-object.md",
+        "assets/templates/domain-policy.md",
+        "assets/templates/domain-map.md",
+        "assets/templates/shared-concept.md",
+        "assets/templates/shared-data.md"
       ],
       "next_functions": [
         "crm-design-solution",
@@ -1021,11 +1029,10 @@
       "agent": "crm-solution-architect",
       "workflow": "workflows/crm-design-solution.md",
       "supported_targets": [
-        "Epic",
-        "Story"
+        "Epic"
       ],
       "references": [
-        "references/models/solution-and-story-decomposition.md",
+        "references/models/solution-design.md",
         "references/models/api-and-integration-contracts.md",
         "references/catalog-check-model-mapping.md",
         "references/checks/feasibility-and-handoff-readiness.md",
@@ -1037,7 +1044,9 @@
         "references/review-visualization-standard.md",
         "references/meeting-input-guide.md",
         "references/current-state-and-history.md",
-        "references/commit-message-policy.md"
+        "references/commit-message-policy.md",
+        "references/engineer-guide.md",
+        "references/domain-knowledge.md"
       ],
       "templates": [
         "assets/templates/decision-record-template.md",
@@ -1047,47 +1056,8 @@
         "assets/templates/prototype-bundle-template.md"
       ],
       "next_functions": [
-        "crm-prepare-stories",
-        "crm-review-specification"
-      ],
-      "write_scope": "scoped-artifacts"
-    },
-    {
-      "id": "crm-prepare-stories",
-      "title": "Prepare Stories",
-      "description": "Story drafts/manifest, allocation/INVEST record, execution checklist hoặc optional Task briefs trong phạm vi được giao.",
-      "agent": "crm-requirements-analyst",
-      "workflow": "workflows/crm-prepare-stories.md",
-      "supported_targets": [
-        "Epic",
-        "Story",
-        "Task"
-      ],
-      "references": [
-        "references/backlog-hierarchy-and-decomposition.md",
-        "references/story-specification-catalog.md",
-        "references/task-planning-and-completion.md",
-        "references/catalog-check-model-mapping.md",
-        "references/artifact-layout-and-migration.md",
-        "references/knowledge-records-and-evidence.md",
-        "references/artifact-writing-standard.md",
-        "references/source-scope-and-decomposition-checkpoint.md",
-        "references/prototype-workflow-and-epic-gate.md",
-        "references/epic-use-case-policy.md",
-        "references/review-visualization-standard.md",
-        "references/meeting-input-guide.md",
-        "references/current-state-and-history.md",
-        "references/commit-message-policy.md"
-      ],
-      "templates": [
-        "assets/templates/story-specification-template.md",
-        "assets/templates/implementation-task-template.md",
-        "assets/templates/decision-record-template.md",
-        "assets/templates/assumption-record-template.md",
-        "assets/templates/constraint-record-template.md"
-      ],
-      "next_functions": [
-        "crm-review-specification"
+        "crm-review-specification",
+        "crm-check-readiness"
       ],
       "write_scope": "scoped-artifacts"
     },
@@ -1099,18 +1069,14 @@
       "workflow": "workflows/crm-review-specification.md",
       "supported_targets": [
         "Capability",
-        "Epic",
-        "Story",
-        "Task"
+        "Epic"
       ],
       "references": [
         "references/requirements-review-process-and-verdicts.md",
         "references/catalog-check-model-mapping.md",
         "references/coverage-inventories-and-traceability.md",
-        "references/task-planning-and-completion.md",
         "references/capability-specification-catalog.md",
         "references/epic-specification-catalog.md",
-        "references/story-specification-catalog.md",
         "references/artifact-layout-and-migration.md",
         "references/knowledge-records-and-evidence.md",
         "references/definition-maturity-scoring.md",
@@ -1120,7 +1086,11 @@
         "references/epic-use-case-policy.md",
         "references/review-visualization-standard.md",
         "references/current-state-and-history.md",
-        "references/commit-message-policy.md"
+        "references/commit-message-policy.md",
+        "references/engineer-guide.md",
+        "references/capability-and-epic-writing-guide.md",
+        "references/content-ownership.md",
+        "references/domain-knowledge.md"
       ],
       "templates": [
         "assets/templates/requirements-review-record-template.md",
@@ -1129,25 +1099,21 @@
       ],
       "next_functions": [
         "crm-specify-epic",
-        "crm-design-solution",
-        "crm-prepare-stories"
+        "crm-design-solution"
       ],
       "write_scope": "review-record-only"
     },
     {
       "id": "crm-check-readiness",
       "title": "Check Readiness",
-      "description": "DoR check record, evidence/gap list, gate impact và next actions; không thay target hoặc Jira state.",
+      "description": "Epic theo phạm vi và revision. DoR check record, evidence/gap list, gate impact và next actions; không thay target hoặc Jira state.",
       "agent": "crm-quality-reviewer",
       "workflow": "workflows/crm-check-readiness.md",
       "supported_targets": [
-        "Story",
-        "Task"
+        "Epic"
       ],
       "references": [
         "references/readiness-completion-and-approval-gates.md",
-        "references/story-specification-catalog.md",
-        "references/task-planning-and-completion.md",
         "references/project-policy-register.md",
         "references/artifact-layout-and-migration.md",
         "references/knowledge-records-and-evidence.md",
@@ -1155,13 +1121,15 @@
         "references/prototype-workflow-and-epic-gate.md",
         "references/epic-use-case-policy.md",
         "references/current-state-and-history.md",
-        "references/commit-message-policy.md"
+        "references/commit-message-policy.md",
+        "references/engineer-guide.md",
+        "references/domain-knowledge.md"
       ],
       "templates": [
         "assets/templates/requirements-review-record-template.md"
       ],
       "next_functions": [
-        "crm-prepare-stories",
+        "crm-specify-epic",
         "crm-design-solution"
       ],
       "write_scope": "check-record-only"
@@ -1169,11 +1137,11 @@
     {
       "id": "crm-check-handoff",
       "title": "Check Handoff",
-      "description": "Handoff check record scoped theo revision/build, missing/stale evidence và next actions cho Dev/QA.",
+      "description": "Epic theo phạm vi và revision. Handoff check record scoped theo revision/build, missing/stale evidence và next actions cho Dev/QA.",
       "agent": "crm-quality-reviewer",
       "workflow": "workflows/crm-check-handoff.md",
       "supported_targets": [
-        "Story"
+        "Epic"
       ],
       "references": [
         "references/readiness-completion-and-approval-gates.md",
@@ -1185,7 +1153,9 @@
         "references/artifact-writing-standard.md",
         "references/epic-use-case-policy.md",
         "references/current-state-and-history.md",
-        "references/commit-message-policy.md"
+        "references/commit-message-policy.md",
+        "references/engineer-guide.md",
+        "references/domain-knowledge.md"
       ],
       "templates": [
         "assets/templates/requirements-review-record-template.md"
@@ -1203,14 +1173,11 @@
       "agent": "crm-quality-reviewer",
       "workflow": "workflows/crm-check-completion.md",
       "supported_targets": [
-        "Task",
-        "Story",
         "Epic",
         "Capability"
       ],
       "references": [
         "references/readiness-completion-and-approval-gates.md",
-        "references/task-planning-and-completion.md",
         "references/capability-specification-catalog.md",
         "references/project-policy-register.md",
         "references/artifact-layout-and-migration.md",
@@ -1218,7 +1185,9 @@
         "references/artifact-writing-standard.md",
         "references/epic-use-case-policy.md",
         "references/current-state-and-history.md",
-        "references/commit-message-policy.md"
+        "references/commit-message-policy.md",
+        "references/engineer-guide.md",
+        "references/domain-knowledge.md"
       ],
       "templates": [
         "assets/templates/requirements-review-record-template.md"
@@ -1237,8 +1206,6 @@
       "supported_targets": [
         "Capability",
         "Epic",
-        "Story",
-        "Task",
         "Policy"
       ],
       "references": [
@@ -1253,7 +1220,10 @@
         "references/epic-use-case-policy.md",
         "references/current-state-and-history.md",
         "references/commit-message-policy.md",
-        "references/requirements-review-process-and-verdicts.md"
+        "references/requirements-review-process-and-verdicts.md",
+        "references/engineer-guide.md",
+        "references/content-ownership.md",
+        "references/domain-knowledge.md"
       ],
       "templates": [
         "assets/templates/artifact-document-template.md"
@@ -1262,7 +1232,6 @@
         "crm-define-capability",
         "crm-specify-epic",
         "crm-design-solution",
-        "crm-prepare-stories",
         "crm-review-specification"
       ],
       "write_scope": "assessment-record-only"

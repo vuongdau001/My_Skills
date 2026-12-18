@@ -1,14 +1,16 @@
 # CRM Guide
 
-ID: **crm-guide** · CRM Workflow Kit 3.1.0 · 12/12/2026
+ID: **crm-guide** · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 ## Purpose
+
+Từ yêu cầu tự nhiên, chọn bước có giá trị nhất và tự điều phối đến khi hoàn thành mục tiêu trong phạm vi được giao.
 
 Xác định mục tiêu, context và giai đoạn; chọn workflow và hướng dẫn người dùng tiếp tục.
 
 ## Owned Work
 
-Đọc [menu tại điểm vào](../../SKILL.md), xác định ý định và chọn function trong registry. Đây là vai trò định tuyến, không có workflow tạo sản phẩm riêng.
+Đọc [menu tại điểm vào](../../SKILL.md), xác định ý định và chọn function trong registry. Dùng [hướng dẫn thực thi](../../references/engineer-guide.md) để nối các workflow được giao.
 
 “Vừa làm gì xong/đang tới đâu/làm gì tiếp” route tới các [mode status](../../references/conversational-status-and-next-step.md) của hướng dẫn status theo yêu cầu, không ba function mới. Recap dùng kết quả đã quan sát và trả ngắn; current status/next step đọc lại nguồn liên quan, không mặc định full report hoặc ghi file. Chọn next action theo mục tiêu/blocker thay vì menu order.
 
@@ -22,7 +24,7 @@ Yêu cầu tự nhiên hoặc function ID, hồ sơ hiện hành và thông tin 
 
 ## Outputs
 
-Đề xuất function, context đã xác định, input còn thiếu và nơi bắt đầu.
+Trả kết quả đã thực hiện, căn cứ, điều còn thiếu và bước tiếp có giá trị nhất.
 
 ## Authority & Permissions
 

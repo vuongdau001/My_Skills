@@ -45,10 +45,10 @@ Swimlane là cách phân vùng trách nhiệm, không tự biến flowchart thà
 | E12 | Mapping/reconcile table; cutover/recovery flow khi áp dụng | Nguồn–đích, sai lệch, trách nhiệm và điều kiện phục hồi |
 | E13 | Dependency/options table; boundary/dependency graph khi hữu ích | As-Is, phương án To-Be, assumption và phần chưa xác nhận |
 | E14 | Scenario/outcome → BR/model → AC → test condition/evidence matrix | Coverage một phần, expected result còn thiếu và planned khác executed |
-| E15 | Scenario/slice/outcome/dependency table; Story map khi cần | Giữ controls, phần chưa phân bổ và không đếm trùng |
+| E15 | Scenario/slice/outcome/dependency table; Epic map khi cần | Giữ controls, phần chưa phân bổ và không đếm trùng |
 | E16 | Question/decision/approval register có impact và authority | Source, proposal, quyết định và approval có evidence khác nhau |
 
-Story, Capability và solution tái dùng model đúng scope/revision; không tạo lại đủ các loại minh họa của Epic. Một bảng có thể phục vụ nhiều mục qua ref; đặt nơi định nghĩa chính và dẫn tới đó.
+Epic, Capability và solution tái dùng model đúng scope/revision; không tạo lại đủ các loại minh họa của Epic. Một bảng có thể phục vụ nhiều mục qua ref; đặt nơi định nghĩa chính và dẫn tới đó.
 
 ## 3. Hợp đồng đọc bằng người và AI
 

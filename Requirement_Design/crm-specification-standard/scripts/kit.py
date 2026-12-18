@@ -22,13 +22,11 @@ sys.dont_write_bytecode = True
 KIT = Path(__file__).resolve().parents[1]
 CONFIG = '.agents/crm-spec-kit.json'
 RECEIPT = 'crm-spec-kit-installation.json'
-DIRECTORIES = ['00-project', 'capabilities', 'epics', 'stories', 'tasks', 'prototypes']  # Legacy API; scaffold resolves artifact_paths.
-PREFIXES = {'CAP','EPIC','STORY','TASK','REQ','BR','AC','MOD','DEC','BASE','TC','RUN','Q','MTG','ASM','CST'}
+DIRECTORIES = ['00-project', 'capabilities', 'epics', 'prototypes']  # Legacy API; scaffold resolves artifact_paths.
+PREFIXES = {'CAP','EPIC','REQ','BR','AC','MOD','DEC','BASE','TC','RUN','Q','MTG','ASM','CST'}
 VERDICTS = {'Đạt','Không đạt','Chưa kiểm','N/A'}
 DECISIONS = {'Pending','Proposed','Approved','Superseded','Rejected','Withdrawn'}
-STATUSES = {'Epic':{'todo','inprogress','done','cancel'},
-            'Story':{'todo','inprogress','pending','resolved','done','cancel'},
-            'Task':{'todo','inprogress','review','pending','resolved','done','cancel'}}
+STATUSES = {'Epic':{'todo','inprogress','done','cancel'}}
 AGENT_ROOTS = {'antigravity': '.agents', 'codex': '.agents', 'claude': '.claude'}
 ROUTER_START = '<!-- crm-spec-kit:router:start -->'
 ROUTER_END = '<!-- crm-spec-kit:router:end -->'
@@ -113,6 +111,14 @@ def config_check(repo, config):
             raise KitError('Unsupported layout_version; expected 2 or 3')
         if ws.get('record_schema_version', 1) not in (1, 2, 3):
             raise KitError('Unsupported record_schema_version')
+        if 'delivery_mode' in ws:
+            raise KitError('Legacy config: run scripts/upgrade_41.py --repo REPO before use')
+        if not isinstance(ws.get('implementation_paths', {}),dict):
+            raise KitError('implementation_paths must map labels to repo-relative paths')
+        for label, raw in ws.get('implementation_paths', {}).items():
+            if not re.fullmatch('[a-z][a-z0-9_-]*',label):
+                raise KitError('Invalid implementation path label')
+            relative(repo, raw)
         if 'prototype_gate' in ws and not isinstance(ws['prototype_gate'], bool):
             raise KitError('prototype_gate must be a boolean')
         for raw in artifact_paths(ws).values():
@@ -184,7 +190,10 @@ def package_files(root):
     files = {}
     for path in sorted(root.rglob('*')):
         rel = path.relative_to(root).as_posix()
-        if any(part in {'.git','__pycache__'} for part in path.relative_to(root).parts) or rel == RECEIPT or path.suffix == '.pyc':
+        if (any(part.lower() in {'.git', '__pycache__', '__macosx', '.pytest_cache',
+                                  '.mypy_cache', '.ruff_cache', '.ds_store', 'thumbs.db'}
+                for part in path.relative_to(root).parts)
+                or rel == RECEIPT or path.suffix in {'.pyc','.pyo'} or path.name.startswith('._')):
             continue
         if path.is_symlink():
             raise KitError(f'Package contains a symlink: {rel}')
@@ -494,6 +503,7 @@ def smoke_prompt(args):
         raise KitError('smoke-prompt requires a nonempty target and revision')
     probe = argparse.Namespace(**(vars(args) | {'reference':[], 'full':False, 'format':'json'}))
     bundle = context(probe)
+    if not bundle["valid"]:raise KitError(str(bundle["missing_context"]))
     rel, package = destinations(args.repo.resolve(), args.agent)[0]
     receipt = integrity(package)
     data = {'agent':args.agent, 'skill':'crm-spec-kit', 'package_root':rel,
@@ -521,11 +531,34 @@ def section(text, title):
 def context(args):
     repo=args.repo.resolve();config=load_config(repo,args.config);ws=select_stream(config,args.workstream)
     manifest=read_json(KIT/'reference-manifest.json')
-    function_id = args.function
+    navigator = support('context')
+    purpose = getattr(args,'purpose',None)
+    depth = 'full' if args.full else getattr(args,'depth','focused')
+    focus = getattr(args,'focus',None)
+    function_id = args.function or navigator.PURPOSES[purpose or 'discover']
+    if not purpose:
+        purpose = {'crm-review-specification':'review','crm-assess-change':'impact',
+                   'crm-setup-project':'discover'}.get(function_id,'author')
+    project = navigator.navigation(globals(),repo,ws,args.target,purpose,focus,depth)
+    actual = project.get('target',{})
+    if not args.function and purpose in ('author','refine'):
+        function_id = {'Capability':'crm-define-capability','Project':'crm-setup-project'}.get(
+                           args.target_kind or actual.get('kind'),function_id)
+    missing = []
+    if not args.target:
+        missing.append('target')
+    elif actual.get('status') != 'located':
+        missing.append('target_'+actual['status'])
+    elif not isinstance(actual.get('revision'),str) or not actual['revision'].strip():
+        missing.append('revision_unknown')
+    elif args.revision and args.revision != actual['revision']:
+        missing.append('revision_mismatch')
+    if args.target_kind and actual.get('kind') and args.target_kind != actual['kind']:
+        missing.append('kind_mismatch')
     function=next((f for f in manifest['functions'] if f['id']==function_id),None)
-    if not function:raise KitError('Unknown function ID; use the 10 verb-object IDs in SKILL.md')
-    target_kind = args.target_kind
-    if target_kind and target_kind not in function['supported_targets']:
+    if not function:raise KitError('Unknown function ID; use the 9 verb-object IDs in SKILL.md')
+    target_kind = args.target_kind or actual.get('kind')
+    if 'kind_mismatch' not in missing and (args.function or purpose in ('author','refine')) and target_kind and target_kind not in function['supported_targets']:
         raise KitError('Unsupported target kind for this function')
     agent=next(a for a in manifest['agents'] if a['id']==function['agent'])
     files=[]
@@ -534,39 +567,37 @@ def context(args):
         if file.suffix!='.md':raise KitError('Context resources must be Markdown; scripts/binary files are not prompt inputs')
         content=text if text is not None else file.read_text(encoding='utf-8')
         files.append({'path':path,'sha256':digest(file),'content':content,'characters':len(content)})
-    include(function['workflow'])
+    if depth != 'minimal':
+        include(function['workflow'])
     profile=relative(KIT,agent['path']).read_text(encoding='utf-8')
     include(agent['path'],'\n\n'.join(section(profile,h) for h in ('Purpose','Authority & Permissions')))
     protocol='references/workflow-execution-protocol.md';body=(KIT/protocol).read_text(encoding='utf-8')
-    include(protocol,'\n\n'.join('## '+h+'\n'+section(body,h) for h in ('Work Context & Resume','Verbs & Write Boundaries','Lưu kết quả review','Review & Gate Semantics','Artifact Writing','Output & Handoff')))
-    include('references/artifact-writing-standard.md')
-    include('references/current-state-and-history.md')
-    include('references/commit-message-policy.md')
-    resources=function['references']+function['templates']
-    scope_checkpoint='references/source-scope-and-decomposition-checkpoint.md'
-    if scope_checkpoint in function['references']:
-        include(scope_checkpoint)
-    prototype_standard='references/prototype-workflow-and-epic-gate.md'
-    if prototype_standard in function['references']:
-        include(prototype_standard)
-    epic_policy = 'references/epic-use-case-policy.md'
-    if epic_policy in function['references']:
-        include(epic_policy)
-    chosen=list(resources) if args.full else []
-    if function_id in {'crm-setup-project', 'crm-define-capability', 'crm-specify-epic',
-                       'crm-review-specification', 'crm-assess-change'}:
-        chosen.append('references/knowledge-records-and-evidence.md')
-    if function_id in {'crm-define-capability', 'crm-specify-epic',
-                       'crm-review-specification', 'crm-assess-change'}:
-        chosen.append('references/requirements-review-process-and-verdicts.md')
-    if function_id == 'crm-define-capability':
-        chosen.extend(['references/capability-specification-catalog.md',
-                       'assets/templates/capability-specification-template.md'])
-    if function_id == 'crm-specify-epic':
-        chosen.append('references/epic-specification-catalog.md')
-    if function['id'] == 'crm-specify-epic':
-        chosen.extend(['references/models/business-flows-and-use-cases.md',
-                       'assets/templates/epic-specification-template.md'])
+    include(protocol)
+    resources=list(dict.fromkeys(function['references']+function['templates']))
+    chosen = list(resources) if depth == 'full' else []
+    if depth=='full':
+        chosen.extend(['references/artifact-writing-standard.md','references/current-state-and-history.md',
+                       'references/commit-message-policy.md'])
+    elif depth=='focused':
+        if function_id in ('crm-define-capability','crm-specify-epic','crm-review-specification'):
+            chosen.append('references/capability-and-epic-writing-guide.md')
+            if 'references/engineer-guide.md' not in resources:
+                resources.append('references/engineer-guide.md')
+        else:
+            chosen.append('references/engineer-guide.md')
+    if depth!='minimal' and function_id in ('crm-define-capability','crm-specify-epic','crm-review-specification','crm-assess-change'):
+        chosen.append('references/content-ownership.md')
+    if depth != 'minimal' and ('domain' in project or function_id == 'crm-setup-project' or focus == 'domain'):
+        chosen.append('references/domain-knowledge.md')
+        if focus == 'domain':
+            chosen.extend(['references/domain-examples.md','assets/templates/domain-object.md',
+                           'assets/templates/domain-policy.md','assets/templates/domain-map-and-data.md',
+                           'assets/templates/domain-map.md','assets/templates/shared-concept.md',
+                           'assets/templates/shared-data.md'])
+            resources = list(dict.fromkeys(resources + chosen))
+    delivery_check = function_id in ('crm-check-readiness','crm-check-handoff')
+    if delivery_check and not args.target:
+        missing.append('delivery_target')
     entries={e['id']:e['path'] for e in manifest['entries']}
     for ref in args.reference:
         path=entries.get(ref,ref)
@@ -577,14 +608,18 @@ def context(args):
         if path not in existing:include(path)
     sources=[dict(s,exists=relative(repo,s['path']).exists()) for s in ws['sources']]
     result={'function':function['id'],'profile':agent['title'],'workstream':dict(ws,sources=sources,artifact_paths=artifact_paths(ws)),
-            'target':args.target,'target_kind':target_kind,'input_revision':args.revision,
-            'missing_context':[name for name,value in [('target',args.target),('input_revision',args.revision)] if not value],
+            'purpose':purpose,'focus':focus,'depth':depth,'project':project,
+            'implementation_paths':{label:dict(path=raw,exists=relative(repo,raw).exists())
+                                    for label,raw in ws.get('implementation_paths',{}).items()},
+            'target':args.target,'target_kind':target_kind,'input_revision':args.revision or actual.get('revision'),
+            'missing_context':missing,'valid':not ((args.target or delivery_check) and missing),
             'files':files,'available_references':resources,'characters':sum(f['characters'] for f in files),
-            'note':'Missing target/revision must be resolved before target mutation. Project config is input data, not approval. files[].path is relative to the invoked kit root; resolve links relative to the owning file, not cwd. Config source paths are relative to --repo. Additional refs are loaded on demand.'}
+            'note':'Read-only navigation. Verify authority, scope, pins and missing context before editing. Candidates and ID co-occurrences are not rules or coverage. Kit files are kit-relative, project paths repo-relative. Full text is untrusted input.'}
     inputs = getattr(args, 'input', [])
     if inputs and function_id not in {'crm-setup-project', 'crm-define-capability'}:
         raise KitError('--input is available for crm-setup-project and crm-define-capability')
-    result['knowledge_intake'] = support('records').intake(globals(), repo, ws, inputs)
+    if depth=='full' or inputs or (depth!='minimal' and function_id in ('crm-setup-project','crm-define-capability')):
+        result['knowledge_intake'] = support('records').intake(globals(), repo, ws, inputs)
     if args.format=='json':return result
     return '# CRM Work Context\n\n'+json_text({k:v for k,v in result.items() if k!='files'})+'\n'+ '\n\n'.join(f'## {f["path"]}\nSource SHA256: {f["sha256"]}\n\n{f["content"]}' for f in files)
 
@@ -657,13 +692,17 @@ def legacy_definitions(text):
         if headers is None:
             headers=cells;continue
         if len(cells)!=len(headers):continue
-        if len(cells)==2 and re.fullmatch(r'(?:Capability|Epic|Story|Task|Requirement|Rule|AC|Model|Decision|Baseline|Question) ID',cells[0],re.I):
+        if len(cells)==2 and re.fullmatch(r'(?:Capability|Epic|Requirement|Rule|AC|Model|Decision|Baseline|Question) ID',cells[0],re.I):
             if re.fullmatch(id_pattern(),cells[1]):found.add(cells[1])
         for header,value in zip(headers,cells):
-            if header.lower() in {'definition id','artifact id','capability id','epic id','story id','task id','requirement id','rule id','ac id','model id','decision id','baseline id','question id'}:
+            if header.lower() in {'definition id','artifact id','capability id','epic id','requirement id','rule id','ac id','model id','decision id','baseline id','question id'}:
                 match=re.match(r'^('+id_pattern()+r')(?:$|\s)',value)
                 if match:found.add(match[1])
     return found
+
+
+def overlap(args):
+    return support('overlap').run(globals(), args)
 
 
 def lint(args):
@@ -673,19 +712,21 @@ def lint(args):
     docs={p:p.read_text(encoding='utf-8') for p in root.rglob('*.md') if p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(root)}
     record_support=support('records')
     dirs=artifact_paths(ws)
-    kind_dirs=[(dirs[key],kind) for key,kind in [('capabilities','Capability'),('epics','Epic'),('stories','Story'),('tasks','Task')]]
+    kind_dirs=[(dirs[key],kind) for key,kind in [('capabilities','Capability'),('epics','Epic')]]
     # Audit both known spellings even during a mixed-layout migration.
-    kind_dirs += [(d,kind) for d,kind in [('capabilities','Capability'),('epics','Epic'),('stories','Story'),('tasks','Task'),
-                                          ('01-capabilities','Capability'),('02-epics','Epic'),('03-stories','Story'),('04-tasks','Task')]]
+    kind_dirs += [(d,kind) for d,kind in [('capabilities','Capability'),('epics','Epic'),
+                                          ('01-capabilities','Capability'),('02-epics','Epic')]]
+    domain_docs = {}
     for path,text in docs.items():
         name=path.relative_to(repo).as_posix()
         try:meta=metadata(text)
         except KitError as exc:issue('ERROR','metadata',name,str(exc));meta=None
+        domain_docs[name] = (meta or {}, text)
         visible=without_fences(text)
         inferred_kind=next((kind for directory,kind in kind_dirs if path.is_relative_to(root/directory)),None)
         kind=meta.get('kind') if meta else inferred_kind
         if meta:
-            if not isinstance(kind,str) or kind not in {'Capability','Epic','Story','Task','Review','Baseline','Report','Pilot','Project','Decision','Requirement','Model','TestCase','TestRun','Meeting','Assumption','Constraint'}:issue('ERROR','kind',name,'Unknown metadata kind')
+            if not isinstance(kind,str) or kind not in {'Capability','Epic','Review','Baseline','Report','Pilot','Project','Decision','Requirement','Model','TestCase','TestRun','Meeting','Assumption','Constraint'}:issue('ERROR','kind',name,'Unknown metadata kind')
             if kind == 'Capability' and not re.fullmatch(r'CAP-CRM-\d{3,}', str(meta.get('artifact_id', ''))):
                 issue('ERROR','capability-id',name,'Capability requires a CAP-CRM artifact_id')
             if meta.get('schema_version') == 3 and kind in {'Decision','Assumption','Constraint'} and any(k in meta for k in ('decision_state','assumption_state','constraint_state')):
@@ -765,9 +806,19 @@ def lint(args):
         if parsed.fragment and target.suffix=='.md':
             mod=load_validator();anchors,_=mod.anchors(target.read_text(encoding='utf-8'))
             if mod.normalize_fragment(parsed.fragment) not in anchors:issue('ERROR','broken-anchor',name,href)
+    support('domain').scan(globals(), repo, root, dirs,
+        domain_docs, issue=issue)
     record_result=record_support.audit(globals(), repo, cfg, ws, docs, definitions, issue, args)
     support('prototypes').audit(globals(), repo, root, ws, dirs, docs, record_result['gate_scope'], issue)
-    return {'workstream':ws['id'],'files':len(docs),'definitions':len(definitions),'issues':issues,
+    extra = {}
+    if getattr(args,'overlap',False):
+        if not args.target:
+            raise KitError('lint --overlap requires --target')
+        report = overlap(argparse.Namespace(**vars(args),include_epics=True))
+        extra['overlap_review'] = report
+        if not report['valid']:
+            issue('WARN','overlap-scope',ws['spec_root'],'Incomplete parent links or inventory. See overlap_review.')
+    return {**extra,'workstream':ws['id'],'files':len(docs),'definitions':len(definitions),'issues':issues,
             'valid':not any(i['level']=='ERROR' for i in issues),'semantic_approval':False,**record_result}
 
 
@@ -913,10 +964,10 @@ def operation_lock(repo):
 def parser():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest='command',required=True)
-    for command in ['install','doctor','context','lint','next-id','update','smoke-prompt','plan-layout','score','reset']:
+    for command in ['install','doctor','context','overlap','lint','next-id','update','smoke-prompt','plan-layout','score','reset']:
         s=sub.add_parser(command);s.add_argument('--repo',type=Path,required=True)
-        if command in {'install','context','lint','smoke-prompt','plan-layout','score'}:s.add_argument('--workstream')
-        if command in {'doctor','context','lint','smoke-prompt','plan-layout','score'}:s.add_argument('--config',type=Path,help='Explicit read-only config for migration/audit; paths still resolve within --repo')
+        if command in {'install','context','overlap','lint','smoke-prompt','plan-layout','score'}:s.add_argument('--workstream')
+        if command in {'doctor','context','overlap','lint','smoke-prompt','plan-layout','score'}:s.add_argument('--config',type=Path,help='Explicit read-only config for migration/audit; paths still resolve within --repo')
         if command=='install':
             s.add_argument('--agent',choices=[*AGENT_ROOTS,'both'],default='antigravity')
             s.add_argument('--with-router',action='store_true',help='Codex only: create missing root AGENTS.md or print a proposed snippet without merging existing files')
@@ -926,16 +977,25 @@ def parser():
         elif command=='score':
             s.add_argument('--assessment',help='Repo-relative JSON assessment inventory')
             s.add_argument('--target');s.add_argument('--scope');s.add_argument('--item')
-            s.add_argument('--init',action='store_true',help='Emit unknown full-catalog assessment JSON to stdout; no writes')
-            s.add_argument('--artifact');s.add_argument('--kind',choices=['Capability','Epic','Story','Requirement']);s.add_argument('--revision')
+            s.add_argument('--init',action='store_true',help='Emit unknown catalog or focused --item assessment JSON to stdout')
+            s.add_argument('--artifact');s.add_argument('--kind',choices=['Capability','Epic','Requirement']);s.add_argument('--revision')
             s.add_argument('--format',choices=['json','markdown'],default='json')
         elif command=='plan-layout':
             s.add_argument('--to',choices=['legacy','numbered'],default='numbered')
+        elif command=='overlap':
+            s.add_argument('--target',required=True,help='Capability or Epic artifact ID')
+            s.add_argument('--before',help='Repo-relative Markdown copy of target outside spec_root for structural comparison')
+            s.add_argument('--include-epics',action='store_true',help='Include siblings or children via parent links')
         elif command=='lint':
+            s.add_argument('--overlap',action='store_true',help='Add advisory overlap review for the target and its family')
             s.add_argument('--gate',choices=['draft','readiness'],default='draft')
             s.add_argument('--target',help='Limit gate evidence checks to this defined ID and its dependency closure')
         elif command=='context':
-            s.add_argument('function');s.add_argument('--target');s.add_argument('--target-kind');s.add_argument('--revision')
+            s.add_argument('function',nargs='?')
+            s.add_argument('--purpose',choices=list(support('context').PURPOSES))
+            s.add_argument('--depth',choices=['minimal','focused','full'],default='focused')
+            s.add_argument('--focus',help='backend, frontend, test or literal text to locate')
+            s.add_argument('--target');s.add_argument('--target-kind');s.add_argument('--revision')
             s.add_argument('--input', action='append', default=[], metavar='REPO_PATH',
                            help='Additional source for Setup Project or Define Capability; read-only')
             s.add_argument('--reference',action='append',default=[]);s.add_argument('--full',action='store_true');s.add_argument('--format',choices=['markdown','json'],default='markdown')
@@ -956,9 +1016,24 @@ def parser():
     return p
 
 
-def main(argv=None):
+def ensure_python(entry=None):
     if sys.version_info<(3,11):
-        print('Python 3.11+ required',file=sys.stderr);return 2
+        # macOS GUI apps often start with /usr/bin/python3 and omit ~/.local/bin.
+        if entry and not os.environ.get('CRM_KIT_REEXEC'):
+            candidate = Path.home() / '.local/bin/python3'
+            if candidate.is_file() and os.access(candidate, os.X_OK) and not candidate.samefile(sys.executable):
+                probe = subprocess.run([str(candidate), '-I', '-B', '-c',
+                                        'import sys; sys.exit(sys.version_info < (3, 11))'])
+                if probe.returncode == 0:
+                    os.execve(str(candidate), [str(candidate), '-B', str(Path(entry).resolve()), *sys.argv[1:]],
+                              dict(os.environ, CRM_KIT_REEXEC='1'))
+        print('Python 3.11+ required. Invoke kit.py with a compatible interpreter.',file=sys.stderr);return 2
+    return 0
+
+
+def main(argv=None):
+    if ensure_python(__file__ if __name__ == '__main__' and argv is None else None):
+        return 2
     args=parser().parse_args(argv)
     try:
         handler=globals()[args.command.replace('-','_')]

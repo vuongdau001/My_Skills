@@ -10,7 +10,7 @@ Dùng cùng [scoring guideline](../../references/definition-maturity-scoring.md)
 
 ## Thông tin cần có trong assessment
 
-- Root: `policy: "crm-definition-v2"`, `epic_policy: "use-case-v1"`, snapshot có timezone; workstream; inventory scope/revision; complete=false nếu chưa xác định toàn phạm vi.
+- Root: `policy: "crm-definition-v3"`, `epic_policy: "use-case-v1"`, snapshot có timezone; workstream; inventory scope/revision; complete=false nếu chưa xác định toàn phạm vi.
 - Target: id/kind/path/revision/sha256/scope do --init cấp từ artifact thật; không sửa target khi review.
 - Items: giữ đủ catalog, không loại phần chưa rõ. Applicability Unknown cần được quyết; N/A chỉ theo policy và có người xác nhận.
 - Rationale: nội dung nào đã rõ, gap nào còn, vì sao chọn mức này ở bước hiện tại; không chỉ “đã có mục”.
@@ -37,6 +37,6 @@ Mảng evidence rỗng ở ví dụ phải được điền trước khi tính; 
 
 ## Snapshot dependency và báo cáo
 
-Dùng --init của kit 1.9+ để lấy record_dependencies hiện hành; không tự tạo IDs/hash giả. Với record unresolved, map items cần cap, allocation.rationale/reviewer/evidence. items=null giữ Unknown impact và không cấp chỉ số. Sau thay đổi record/evidence, reassess snapshot mới; Validated không tự làm consumer lên 3. Báo cáo --format markdown có declared/effective/rationale/evidence và có thể --output tới file mới trong reports. Không ghi đè record cũ.
+Dùng --init của kit 4.2 để lấy record_dependencies hiện hành; không tự tạo IDs/hash giả. Với record unresolved, map items cần cap, allocation.rationale/reviewer/evidence. items=null giữ Unknown impact và không cấp chỉ số. Sau thay đổi record/evidence, reassess snapshot mới; Validated không tự làm consumer lên 3. Báo cáo --format markdown có declared/effective/rationale/evidence và có thể --output tới file mới trong reports. Không ghi đè record cũ.
 
 Áp dụng [hồ sơ hiện hành](../../references/current-state-and-history.md): cập nhật vị trí canonical theo target/scope, không tạo file theo lần chạy hoặc timeline. Review/check không tự sửa target; evidence stale phải được đánh giá lại.

@@ -1,6 +1,8 @@
 # Inventory, coverage, AC và truy vết
 
-Mã tài liệu: **CRM-COVERAGE** · Gói CRM 1.3.1 · 03/11/2026
+Tổng hợp coverage từ nguồn hiện hành khi cần, chỉ lưu theo policy hoặc yêu cầu rõ. [Oracle và kiểm thử](engineer-guide.md#cùng-căn-cứ-cho-dev-và-qa) tách bao phủ dự kiến khỏi bằng chứng thực thi.
+
+Mã tài liệu: **CRM-COVERAGE** · Gói CRM 4.5.0 · 18/12/2026
 
 **Mục đích:** Xác định mẫu số của việc kiểm đủ và tách planned/executed coverage.
 
@@ -24,7 +26,7 @@ Mã tài liệu: **CRM-COVERAGE** · Gói CRM 1.3.1 · 03/11/2026
 | D07 — Contract API và tích hợp | [Inventory, bước kiểm và điều kiện dừng](models/api-and-integration-contracts.md) |
 | D08 — Ngoại lệ và edge cases | [Inventory, bước kiểm và điều kiện dừng](models/exceptions-and-edge-cases.md) |
 | D09 — NFR, migration và vận hành | [Inventory, bước kiểm và điều kiện dừng](models/nonfunctional-migration-and-operations.md) |
-| D10 — Solution, phân rã Story và testability | [Inventory, bước kiểm và điều kiện dừng](models/solution-and-story-decomposition.md) |
+| D10 — Solution, thiết kế và kiểm chứng | [Inventory, bước kiểm và điều kiện dừng](models/solution-design.md) |
 
 Một nhóm không áp dụng phải có lý do và reviewer. Chưa biết không phải N/A. Số item có disposition chỉ là coverage trên inventory được xác nhận, không là chứng minh mọi tình huống thực tế. Inventory model và điều kiện dừng được duy trì tại từng file model, tránh hai bảng tiêu chí độc lập.
 
@@ -69,19 +71,19 @@ Given/When/Then có thể dùng để diễn đạt; không bắt mọi tổ h�
 ```text
 Nhu cầu/Capability
   → Epic scope + BR + flow/state/decision/data/permission/NFR
-  → Story selected scope + AC
+  → AC theo kết quả từng nhánh
   → Test condition / scenario dự kiến
   → Testcase/script
   → Test run + build + evidence + verdict
 ```
 
-Đây là các liên kết của cùng công việc, không phải hai bộ requirement độc lập. Story dùng AC của mình để cụ thể hóa phần được chọn từ Epic; Task là cách tổ chức thực hiện, không là nguồn rule mới.
+Mỗi điều kiện cần có kết quả mong đợi. Mỗi kết quả dẫn được tới AC của Epic và bằng chứng kiểm tương ứng.
 
-| Model / rule item | Outcome cần kiểm | Story / AC | Test condition dự kiến | Gap / quyết định |
+| Model / rule item | Outcome cần kiểm | Epic / AC | Test condition dự kiến | Gap / quyết định |
 |---|---|---|---|---|
-| MOD-CRM-001 submit hợp lệ | Đổi state và ghi đúng một logical operation | Story… / AC… | Test condition ref cần điền | … |
-| MOD-CRM-201 (kind: permission) — deny wrong owner | Không đổi state/data; response đúng | Story… / AC… | Test condition ref cần điền | … |
-| MOD-CRM-202 (kind: data constraint) — maximum length | Biên hợp lệ và vượt biên | Story… / AC… | Test condition ref cần điền | … |
+| MOD-CRM-001 submit hợp lệ | Đổi state và ghi đúng một logical operation | Epic… / AC… | Test condition ref cần điền | … |
+| MOD-CRM-201 (kind: permission) — deny wrong owner | Không đổi state/data; response đúng | Epic… / AC… | Test condition ref cần điền | … |
+| MOD-CRM-202 (kind: data constraint) — maximum length | Biên hợp lệ và vượt biên | Epic… / AC… | Test condition ref cần điền | … |
 
 Trước revision áp dụng chỉ có thể xác nhận **planned coverage**, chưa được ghi test đã pass. Khi code/test chạy mới có executed coverage và evidence.
 
@@ -98,7 +100,7 @@ Trước revision áp dụng chỉ có thể xác nhận **planned coverage**, c
 | Data | Equivalence groups và boundary áp dụng | Có valid/invalid/biên; các tổ hợp cross-field quan trọng không bị bỏ qua |
 | Permission | Các nhóm actor/action/resource/condition trong scope | Cả allow/deny, khác owner/state/tenant nếu có |
 | NFR/integration | Các control/failure/performance condition liên quan | Có acceptance method, environment/data và authority; chưa có số đo thì chưa tuyên bố đã đạt |
-| Requirement/AC | BR/AC được chọn | Không có rule áp dụng mà không biết Story/verification nào thực hiện; không có AC không truy được nhu cầu hoặc quyết định |
+| Requirement/AC | BR/AC được chọn | Không có rule áp dụng mà không biết Epic/verification nào thực hiện; không có AC không truy được nhu cầu hoặc quyết định |
 
 QA đề xuất scope/độ sâu kiểm theo risk; Business/TL xác nhận phần nghiệp vụ/kỹ thuật; PM kiểm residual risk và thiếu sót trước chốt. Không yêu cầu mọi đường đi vô hạn hay mọi tổ hợp toàn hệ thống đều được liệt kê. Mọi giảm phạm vi kiểm có lý do và authority, không được dùng để bỏ rule bắt buộc.
 

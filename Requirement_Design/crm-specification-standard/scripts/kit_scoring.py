@@ -5,9 +5,9 @@ import os
 import json
 import re
 
-POLICY = 'crm-definition-v2'
-CATALOGS = {'Capability':('C',8), 'Epic':('E',16), 'Story':('S',12), 'Requirement':('definition',1)}
-CORE = {'E01','E02','E03','E05','E06','E07','E10','E13','E14','E15','E16'}
+POLICY = 'crm-definition-v3'
+CATALOGS = {'Capability':('C',8), 'Epic':('E',16), 'Requirement':('definition',1)}
+CORE = {'E01','E02','E03','E05','E06','E07','E10','E13','E14','E16'}
 
 def criteria(kind):
     prefix,count = CATALOGS[kind]
@@ -22,6 +22,7 @@ def run(api, args):
     repo = args.repo.resolve()
     cfg = api['load_config'](repo,args.config)
     ws = api['select_stream'](cfg,args.workstream)
+    core = CORE
     root = api['relative'](repo,ws['spec_root'])
     def pin(value, label):
         require(isinstance(value,dict),label+': expected reference object')
@@ -64,18 +65,22 @@ def run(api, args):
     if args.init:
         require(not args.assessment and args.artifact and args.target and args.kind and args.revision and args.scope,
                 '--init requires --artifact --target --kind --revision --scope, without --assessment')
-        require(not args.item,'--init always creates the full catalog')
+        require(not args.item or args.item in criteria(args.kind),'Invalid catalog item')
         p=api['relative'](repo,args.artifact)
         t=dict(id=args.target,kind=args.kind,path=args.artifact,revision=args.revision,
                sha256=api['digest'](p),scope=args.scope)
         identity(t)
         t['record_dependencies']=[dict(r,items=None) for r in api['support']('score_dependencies').snapshot(api,args,args.target)]
-        t['items']=[dict(id=i,applicability='unknown',present=None,level=None,rationale='',evidence=[],blockers=[]) for i in criteria(t['kind'])]
-        return dict(schema_version=1,policy=POLICY,epic_policy=epic_policy,workstream=ws['id'],snapshot=api['now'](),
+        t['items']=[dict(id=i,applicability='unknown',present=None,level=None,rationale='',evidence=[],blockers=[]) for i in criteria(t['kind']) if not args.item or i==args.item]
+        return dict(schema_version=1,focused_item=args.item,policy=POLICY,epic_policy=epic_policy,workstream=ws['id'],snapshot=api['now'](),
                     inventory=dict(revision=args.revision,scope='Selected artifact only',complete=False),targets=[t])
     require(args.assessment and not any([args.artifact,args.kind,args.revision]),'Use --assessment for calculation; authoring arguments require --init')
     data=api['read_json'](api['relative'](repo,args.assessment))
-    require(isinstance(data,dict) and data.get('schema_version')==1 and data.get('policy')==POLICY,'Unsupported assessment schema/policy; v2 requires dependency snapshot: regenerate --init and reassess')
+    require(isinstance(data,dict) and data.get('schema_version')==1 and data.get('policy')==POLICY,'Unsupported assessment schema/policy; v3 requires current Epic criteria: regenerate --init and reassess')
+    focus = data.get('focused_item')
+    if focus is not None:
+        require(focus and focus==args.item and len(data['targets'])==1 and data['inventory'].get('complete') is False,
+                'Focused assessment requires matching --item and incomplete inventory')
     assessment_policy = data.get('epic_policy', legacy_policy)
     require(assessment_policy in (legacy_policy, epic_policy), 'Unsupported Epic assessment method')
     reassessment_required = assessment_policy != epic_policy
@@ -102,6 +107,9 @@ def run(api, args):
         items=t.get('items')
         require(isinstance(items,list) and all(isinstance(i,dict) for i in items),'items must be object list')
         expected=criteria(t['kind']);ids=[i.get('id') for i in items]
+        if focus is not None:
+            require(focus in expected, 'Invalid focused item')
+            expected = [focus]
         require(len(ids)==len(expected) and set(ids)==set(expected),'Full catalog required; use --item to filter results, not to omit assessment rows')
         for i in items:
             label=t['id']+'/'+i['id'];app=i.get('applicability');level=i.get('level')
@@ -118,8 +126,8 @@ def run(api, args):
                 require(level is None and i.get('present') is None,label+': N/A/unknown must not carry score/presence')
             require(type(i.get('weight',1)) is int and i.get('weight',1)==1,label+': scoring policy uses equal weights only')
             if app=='na':
-                require(not (t['kind']=='Epic' and i['id'] in CORE),label+': mandatory Epic catalog item cannot be N/A')
-                require(t['kind']=='Epic',label+': only conditional Epic items may be wholly N/A; use applicable refs/delta for Capability/Story')
+                require(not (t['kind']=='Epic' and i['id'] in core),label+': mandatory Epic catalog item cannot be N/A')
+                require(t['kind']=='Epic',label+': only conditional Epic items may be wholly N/A; use applicable refs/delta for Capability')
                 require(not blockers,label+': N/A cannot hide blockers')
                 c=i.get('na_confirmation',{})
                 require(string(i.get('rationale')) and string(c.get('reviewer')),label+': N/A rationale/reviewer required')
@@ -143,7 +151,7 @@ def run(api, args):
             i['declared_level']=i['level']
         t['_declared_items'] = copy.deepcopy(items)
         t['_prototype_blocker'] = None
-        if ws.get('prototype_gate') and t['kind'] == 'Epic':
+        if ws.get('prototype_gate') and t['kind'] == 'Epic' and 'E08' in ids:
             e08 = next(i for i in items if i['id'] == 'E08')
             try:
                 meta = api['metadata'](artifact.read_text(encoding='utf-8'))
@@ -198,6 +206,7 @@ def run(api, args):
                 semantic_approval=False,authority_verified=False,project_completeness_verified=False,
                 dependency_policy='Current typed ASM/DEC/CST closure checked and pinned; unresolved mapped items capped at 1; unmapped impact suppresses index',
                 note='Equal-weight ordinal definition index, not percent correct/effort/value. Unknown applicability suppresses index. Bounds cover known applicable inventory only. No gate/approval granted; evidence hashes validate bytes, not truth or reviewer authority. Inventory completeness is a declaration, not a discovered fact. No source artifacts modified; output is computed on demand and written to stdout only.')
+    result.update(focused_item=focus)
     for name,kind in [('catalog_obligations',False),('canonical_requirements',True)]:
         if any(t['_dependency_check']['blockers'] or t['_prototype_blocker'] for t,_ in selected if (t['kind']=='Requirement')==kind):
             result['rollup'][name]['gate']='blocked'

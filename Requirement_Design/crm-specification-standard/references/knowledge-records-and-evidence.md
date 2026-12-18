@@ -1,6 +1,8 @@
 # Meeting, Decision, Assumption và Constraint
 
-ID: CRM-KNOWLEDGE · CRM Workflow Kit 3.1.0 · 12/12/2026
+Khi tiếp nhận kết luận có căn cứ, áp dụng [quy trình owner và consumer](engineer-guide.md#thực-thi-thay-đổi-đã-giao). Ưu tiên E16 cho gap cục bộ, ASM khi cần theo dõi giả thiết lâu dài hoặc xuyên scope. Không biến ghi nhận thảo luận thành approval.
+
+ID: CRM-KNOWLEDGE · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 DEC/ASM/CST mới dùng **schema 3, không có trường state**. Biên bản là nguồn đầu vào, không tạo Meeting record. Schema 1/2 chỉ được đọc để tương thích.
 
@@ -41,7 +43,7 @@ Không dùng độ nhỏ làm tiêu chí duy nhất; xét nhu cầu quản lý �
 
 1. Đọc ASM và xác minh thực tế, kết quả, phạm vi cùng evidence. Chấp nhận rủi ro không xác nhận giả định đúng; AI không tự xác nhận hoặc tự chọn chính sách dự phòng.
 2. Đề xuất đích trong gói duyệt chủ đề theo [quy trình chỉnh lý](requirements-review-process-and-verdicts.md#review-chỉnh-lý-theo-chủ-đề). Duyệt tổ chức khác xác nhận nghiệp vụ; tái dùng xác nhận hợp lệ đúng phạm vi, không hỏi lại máy móc.
-3. Cập nhật nội dung/revision/evidence ở đích. Tìm mọi consumer, gồm Capability/Epic/Story/record/model/assessment; review ý nghĩa từng dependency và đổi sang đúng ID/path/locator/revision/hash còn áp dụng. Reassess evidence/approval cũ, không chỉ thay hash để giữ verdict.
+3. Cập nhật nội dung/revision/evidence ở đích. Tìm mọi consumer, gồm Capability/Epic/record/model/assessment; review ý nghĩa từng dependency và đổi sang đúng ID/path/locator/revision/hash còn áp dụng. Reassess evidence/approval cũ, không chỉ thay hash để giữ verdict.
 4. Chỉ xóa ASM khi kết luận được lưu đầy đủ và không còn consumer cần giả định, hoặc đã có disposition có căn cứ cho từng dependency khi giả định sai/không còn cần. Không giữ resolves/depends-on tới file bị xóa và không dùng ASM làm archive.
 5. Chạy lint và review tác động. Kết quả chỉ đúng một phần phạm vi thì cập nhật ASM giữ phần chưa xác minh, điều chỉnh consumer theo phạm vi; chưa xóa toàn bộ.
 

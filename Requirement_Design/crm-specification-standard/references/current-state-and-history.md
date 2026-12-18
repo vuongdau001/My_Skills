@@ -26,7 +26,7 @@ Nếu dự án có nhiều phiên bản đang được triển khai đồng th�
 
 Từ 3.0.0 không có nghiệp vụ Prepare Baseline, Report Status hay Run Pilot. Không scaffold các category baselines/reports/pilot, không tạo Baseline/Report/Pilot artifacts hoặc BASE IDs mới. Metadata và ID lịch sử vẫn có thể đọc để migration; chúng không cấp quyền mở lại workflow đã bỏ.
 
-Nội dung requirement, solution, Story allocation, Prototype và review được tham chiếu trực tiếp từ bản canonical. Readiness, handoff, completion và impact assessment giữ chức năng riêng; không bắt chuẩn bị package/receipt hoặc merge Git như một gate mặc định. Dự án có policy được duyệt yêu cầu merge/approval vẫn phải kiểm evidence tương ứng.
+Nội dung requirement, solution, phân bổ đợt giao, Prototype và review được tham chiếu trực tiếp từ bản canonical. Readiness, handoff, completion và impact assessment giữ chức năng riêng; không bắt chuẩn bị package/receipt hoặc merge Git như một gate mặc định. Dự án có policy được duyệt yêu cầu merge/approval vẫn phải kiểm evidence tương ứng.
 
 ## Nâng cấp và migration
 

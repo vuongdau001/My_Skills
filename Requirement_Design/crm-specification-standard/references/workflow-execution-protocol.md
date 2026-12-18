@@ -1,16 +1,20 @@
 # Workflow Execution Protocol
 
-ID: CRM-WORKFLOW-PROTOCOL · CRM Workflow Kit 3.1.0
+ID: CRM-WORKFLOW-PROTOCOL · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 ## Purpose & Routing
 
-Chọn một trong 10 function của [SKILL](../SKILL.md). Status/next step là [hướng dẫn chung](conversational-status-and-next-step.md), không function riêng. Không dùng workflow đã bỏ để tạo package/report/pilot. Khi user đang giao authoring và hỏi status, trả lời ngắn rồi tiếp tục scope đã giao.
+Tự phối hợp các function của [SKILL](../SKILL.md). Status/next step là [hướng dẫn chung](conversational-status-and-next-step.md), không function riêng. Không dùng workflow đã bỏ để tạo package/report/pilot. Khi user đang giao authoring và hỏi status, trả lời ngắn rồi tiếp tục scope đã giao.
+
+Một yêu cầu có thể đi qua assess → author → check → sửa và kiểm lại. Review/check đơn thuần giữ ranh giới đọc. Khi đã được giao “rà soát và sửa” hoặc “triển khai theo đề xuất”, tiếp tục trong phạm vi đó, không hỏi lại từng thao tác. Dùng [hướng dẫn thực thi](engineer-guide.md) cho chọn owner, lan truyền quyết định, phản ví dụ và căn cứ Dev/QA. Không cần tạo agent mới.
 
 ## Work Context & Resume
 
 Đọc config, spec_root instructions và canonical artifacts. Context gồm function, workstream, target ID/kind, selected scope, revision hiện hành, nguồn, quyền đọc/sửa và gaps. Không lưu active target hoặc checkpoint theo lượt. Chat chỉ giúp tìm nguồn, không thay nội dung hiện hành.
 
-Nguồn function list/WBS/estimation và allocation áp dụng [scope checkpoint](source-scope-and-decomposition-checkpoint.md). Không biến số dòng nguồn thành số Epic/Story đã được duyệt. Resume đọc lại target/dependency để phát hiện stale evidence; không suy approval từ tracker cũ.
+Nguồn function list/WBS/estimation và allocation áp dụng [scope checkpoint](source-scope-and-decomposition-checkpoint.md). Không biến số dòng nguồn thành số Epic đã được duyệt. Resume đọc lại target/dependency để phát hiện stale evidence; không suy approval từ tracker cũ.
+
+Khi xử lý nguồn, đọc [tri thức và evidence](knowledge-records-and-evidence.md) và kiểm tra cả ghi chú trong thư mục nguồn đã cấu hình. Không sửa nguồn read-only. Dùng artifact_paths do config chỉ định. Áp dụng đúng phạm vi và thẩm quyền khi tiếp nhận câu trả lời. Đánh dấu nguồn chưa xem hoặc thiếu quyền, không mặc định đã được phê duyệt. Khi context tối giản, đọc thêm workflow và quy tắc chuyên biệt trước thực thi.
 
 ## Verbs & Write Boundaries
 
@@ -28,7 +32,7 @@ Review/check/assessment mặc định trả kết quả trong chat, gồm scope/
 
 ## Review & Gate Semantics
 
-Dùng verdict Đạt/Không đạt/Chưa kiểm/N/A theo target/scope/revision. Full review xét catalog và Q01–Q07; Task dùng T01–T08/SMART. Thiếu input/authority ghi Chưa kiểm; có counterexample/gap ghi Không đạt; N/A có lý do. Không lấy điểm trung bình để bù blocker.
+Dùng verdict Đạt/Không đạt/Chưa kiểm/N/A theo target/scope/revision. Full review xét catalog và Q01–Q07. Thiếu input/authority ghi Chưa kiểm; có counterexample/gap ghi Không đạt; N/A có lý do. Không lấy điểm trung bình để bù blocker.
 
 Tự chuyển profile vẫn là self-check, không independent review. Approval, QA verdict, PM closure và Business acceptance phải có evidence thật. Kit lint/validator không thay thẩm quyền hoặc runtime. Readiness kiểm trực tiếp hồ sơ/revision/dependency hiện hành; không có gate chuẩn bị Baseline package hoặc merge bắt buộc mặc định. Policy dự án yêu cầu external action thì kiểm evidence thật.
 

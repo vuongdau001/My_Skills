@@ -2,7 +2,7 @@
 
 Mã tài liệu: **CRM-POLICY** · Gói CRM 1.3.1 · 03/11/2026
 
-**Đọc khi:** thiết lập dự án, xét DoR/DoD, chọn độ sâu review/test hoặc giải quyết policy còn thiếu. **Đầu vào:** constraints tổ chức/hợp đồng, scope, hệ thống thực tế và authority. **Đầu ra:** register policy được duy trì trong repo dự án, version refs trên revision áp dụng/Story và các câu hỏi chưa chốt.
+**Đọc khi:** thiết lập dự án, xét DoR/DoD, chọn độ sâu review/test hoặc giải quyết policy còn thiếu. **Đầu vào:** constraints tổ chức/hợp đồng, scope, hệ thống thực tế và authority. **Đầu ra:** register policy được duy trì trong repo dự án, version refs trên revision áp dụng/Epic và các câu hỏi chưa chốt.
 
 ## Phân biệt chuẩn dùng lại và quyết định dự án
 
@@ -16,13 +16,13 @@ Severity, risk, SLA, required checks là các policy khác nhau. Không dùng m�
 
 | ID/tên | Nội dung phải được quyết định | Authority xác nhận | Gate/hoạt động ảnh hưởng |
 |---|---|---|---|
-| <a id="pol-severity"></a>POL-SEVERITY — Phân loại ảnh hưởng lỗi | Định nghĩa Critical/Major/Minor theo tác động dữ liệu, an toàn/control, phạm vi người dùng, gián đoạn và khả năng workaround; ví dụ/ranh giới, cách giải quyết tranh chấp | QA lead + Business/control/TL theo tác động | Story/Epic completion, defect triage |
+| <a id="pol-severity"></a>POL-SEVERITY — Phân loại ảnh hưởng lỗi | Định nghĩa Critical/Major/Minor theo tác động dữ liệu, an toàn/control, phạm vi người dùng, gián đoạn và khả năng workaround; ví dụ/ranh giới, cách giải quyết tranh chấp | QA lead + Business/control/TL theo tác động | Epic completion, defect triage |
 | <a id="pol-priority"></a>POL-PRIORITY — Thứ tự xử lý | Cách kết hợp urgency, dependency và business priority; ai sắp thứ tự | PM/Business | Planning và xử lý lỗi; priority không thay severity |
 | <a id="pol-risk"></a>POL-RISK — Đánh giá và mức kiểm | Cách đánh giá tác động/khả năng xảy ra, input/evidence, phân mức; mỗi mức đòi review/model/test nào; ai được xác nhận loại trừ | TL + QA + Business/control authority | Applicability, test approach, gate liên quan |
-| <a id="pol-quality"></a>POL-QUALITY — Chất lượng và completion | Quy định defect mở, review/code/test/doc/migration cần có; liên kết severity và risk policy; phần bắt buộc không được miễn | TL/QA/Business; PM chốt áp dụng | Dev handoff, Story/Epic DoD |
+| <a id="pol-quality"></a>POL-QUALITY — Chất lượng và completion | Quy định defect mở, review/code/test/doc/migration cần có; liên kết severity và risk policy; phần bắt buộc không được miễn | TL/QA/Business; PM chốt áp dụng | Dev handoff, Epic DoD |
 | <a id="pol-checks"></a>POL-CHECKS — Required checks | Tên/job ID chính xác, trigger, scope, pass/fail, evidence/build refs, owner; skipped/not-run khác passed | TL + CI owner + QA | Merge/code handoff; kiểm thật cần khảo sát repo/CI |
 | <a id="pol-review"></a>POL-REVIEW — Thời hạn review và escalation | Ai nhận queue, mốc bắt đầu/dừng, lịch làm việc/timezone, SLA theo loại review, backup, khi quá hạn báo ai | PM + các reviewer có trách nhiệm | Review queue; quá hạn không tự Approved |
-| <a id="pol-blocker"></a>POL-BLOCKER — Theo dõi blocker | Quy tắc mở/đóng, owner, clock, ngưỡng aging, escalation, giữ lịch sử reopen | PM + leads | Báo cáo và điều phối; không đổi nghĩa Jira pending |
+| <a id="pol-blocker"></a>POL-BLOCKER — Theo dõi blocker | Quy tắc mở/đóng, owner, clock, ngưỡng aging, escalation, giữ lịch sử reopen | PM + leads | Báo cáo và điều phối; giữ trạng thái Epic khi bị chặn |
 | <a id="pol-evidence"></a>POL-EVIDENCE — Bằng chứng và quyền | Nơi lưu, access, retention, ràng buộc evidence với người thực hiện, revision và build; dữ liệu nhạy cảm, quyền đọc và thời điểm hết hiệu lực | Data/security/technical authority | Review/gate/evidence validation |
 | <a id="pol-exception"></a>POL-EXCEPTION — Ngoại lệ | Policy nào có thể/không thể miễn, authority, scope/revision, compensating checks, hạn hết hiệu lực, cách xem lại | Authority của policy + PM trong thẩm quyền | Chỉ gate được chỉ rõ; không áp dụng waiver ngầm |
 

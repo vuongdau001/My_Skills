@@ -2,7 +2,7 @@
 
 Mã tài liệu **D01** · CRM Workflow Kit 2.0.0
 
-Dùng khi soạn E03, review hành vi hoặc phân bổ Story. Mỗi Epic sở hữu một Use Case `user-goal` theo [policy Epic](../epic-use-case-policy.md). Đầu ra gồm hồ sơ hành vi, inventory đường đi, refs và questions. [Mẫu Epic](../../assets/templates/epic-specification-template.md) minh họa cách ghi.
+Dùng khi soạn E03, review hành vi hoặc phân bổ Epic. Mỗi Epic sở hữu một Use Case `user-goal` theo [policy Epic](../epic-use-case-policy.md). Đầu ra gồm hồ sơ hành vi, inventory đường đi, refs và questions. [Mẫu Epic](../../assets/templates/epic-specification-template.md) minh họa cách ghi.
 
 <a id="spec-d01"></a>
 
@@ -17,8 +17,8 @@ Dùng khi soạn E03, review hành vi hoặc phân bổ Story. Mỗi Epic sở h
 | 5. Viết luồng chính. Trigger, điểm đầu và success outcome. | Trigger là việc bắt đầu. Preconditions là sự thật đã đúng trước khi bắt đầu. Điều kiện hệ thống phải kiểm nằm trong bước/guard. Mỗi bước có chủ thể, tương tác và phản hồi quan sát được, cùng locator ổn định. | Lần theo từ trigger đến success. “Xử lý” cần dữ liệu hoặc kết quả cụ thể. Ghi gap cho thứ tự, phản hồi hoặc trách nhiệm chưa rõ. |
 | 6. Tìm nhánh tại từng bước. Quyết định, hành động có side effect và ranh giới giao tiếp. | Điều kiện nào rẽ nhánh? Ai làm gì, hệ thống trả gì, quay về bước nào hay kết thúc tại outcome nào? Xét input sai, quyền, trạng thái thay đổi, timeout, retry, concurrency, hủy và partial failure theo mức áp dụng. | Kiểm overlap/default, vòng lặp/điều kiện dừng và lỗi trước/sau commit. Ghi điều kiện + hành vi đã biết, outcome còn thiếu, question/authority. N/A cần lý do được review. |
 | 7. Đối chiếu models. E04–E13 và contract hiện hành. | Truy step/branch tới state, BR, data, permission, UI/Prototype, interface và NFR áp dụng qua đúng ID/revision. E10 làm inventory edge cases và dẫn lại nhánh/kết quả E03. | Dùng cùng điều kiện so rule, state, quyền, UI và contract. Ghi các phát hiện thiếu authority, model hoặc solution. |
-| 8. Phân bổ Story. Scenario, outcomes và phạm vi đợt. | Chọn subset/delta hữu ích và có thể kiểm. Giữ controls, dependency và phần còn lại. E14 nối scenario/kết quả cuối → AC → test condition/evidence. E15 ghi Story và cách kiểm tích hợp. | Kiểm bỏ sót và đếm trùng theo scenario/delta. Ghi unallocated scope, blocker và owner; planned coverage khác kết quả chạy. |
-| 9. Review. Epic/revision, inventory và evidence. | Reviewer lần theo actor, boundary, mỗi đường đi, kết quả, guarantee và Story coverage. Ghi check, locator, expected/observed, finding, authority và follow-up ở record review. | Thiếu input để kết luận thì Chưa kiểm. Gap đã xác định, như nhánh thiếu expected result, là Không đạt ở phạm vi ảnh hưởng dù lint cấu trúc đạt. |
+| 8. Phân kỳ nếu cần | Gắn tình huống với E15 và AC. | Giữ điều kiện bảo vệ và kiểm kết quả sau tích hợp. |
+| 9. Review. Epic/revision, inventory và evidence. | Reviewer lần theo actor, boundary, mỗi đường đi, kết quả, guarantee và Epic coverage. Ghi check, locator, expected/observed, finding, authority và follow-up ở record review. | Thiếu input để kết luận thì Chưa kiểm. Gap đã xác định, như nhánh thiếu expected result, là Không đạt ở phạm vi ảnh hưởng dù lint cấu trúc đạt. |
 
 ## Cách trình bày
 
@@ -48,4 +48,4 @@ Trong hồ sơ mới hoặc phần được giao chuẩn hóa, đặt heading th
 
 Đây là mã **local dưới Epic/Use Case hoặc model**, không phải namespace `PREFIX-CRM-NNN`; không dùng next-id để cấp số và không đổi Epic thành MOD. Định danh đầy đủ khi dẫn xuyên hồ sơ gồm Epic ID, revision và fragment heading. Số duy nhất trong mỗi prefix của cùng Epic; không cấp lại số của item đã bỏ hoặc đánh lại hàng loạt chỉ để liền số. Luồng/bước/nhánh cùng số vẫn khác loại (`STP03` khác `B03`). Giữ B01… đang tồn tại và những local IDs nguồn khác khi duy nhất/truy được; khi cần chuyển quy ước cũ, có mapping và cập nhật consumer trong scope, không tự đổi ID nguồn hàng loạt.
 
-Dùng cùng mã/tên ở heading, diagram, điểm rẽ/quay lại, outcome và coverage. Nhánh chỉ rõ rẽ ở STP nào và quay về STP/FLOW hoặc kết thúc ở OUT nào; chưa xác định thì giữ gap/question, không gán kết quả để làm kín bảng. Scenario không tự là Story/AC và không bắt tạo thêm mã khi không có scenario độc lập. Các heading nhóm như “Tóm tắt” hoặc “Câu hỏi” không phải flow item và không cần cấp mã giả.
+Dùng cùng mã/tên ở heading, diagram, điểm rẽ/quay lại, outcome và coverage. Nhánh chỉ rõ rẽ ở STP nào và quay về STP/FLOW hoặc kết thúc ở OUT nào; chưa xác định thì giữ gap/question, không gán kết quả để làm kín bảng. Scenario không tự là Epic/AC và không bắt tạo thêm mã khi không có scenario độc lập. Các heading nhóm như “Tóm tắt” hoặc “Câu hỏi” không phải flow item và không cần cấp mã giả.

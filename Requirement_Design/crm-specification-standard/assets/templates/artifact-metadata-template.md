@@ -13,7 +13,7 @@ Mẫu dưới minh họa Capability schema 1. Chọn đúng kind/schema, ID/revi
 artifact_id và defined_ids là definitions; references là links tương đối từ artifact. trace_links có ID/path/relation và binding theo [chính sách liên kết](../../references/revision-and-change-impact.md#liên-kết-cấu-trúc-dependency-và-bằng-chứng). `parent` không cần revision/hash; dependency live có thể dẫn locator và bỏ pin; evidence/verifies snapshot bắt buộc revision/hash đúng input đã đánh giá. Thay `<assigned-capability-id>` bằng ID được cấp theo quy ước của workstream trước khi dùng block này.
 
 
-Với Epic, bổ sung epic_policy và use_case theo [mẫu Epic](epic-specification-template.md). Story dùng Epic ID, revision và path có anchor E03 trong trace `derived-from`. Ví dụ, đặt `id: EPIC-CRM-003`, `revision: r1` và `path: ../02-epics/EPIC-CRM-003.md#e03-step-02` nếu đây là file và anchor thật.
+Với Epic, bổ sung epic_policy và use_case theo [mẫu Epic](epic-specification-template.md). Khai `parent` tới CAP có thật. Dùng ID Epic, revision và locator E03 để dẫn hành vi từ nơi sử dụng.
 
 <details>
 <summary>Metadata mẫu — thay bằng giá trị thật</summary>

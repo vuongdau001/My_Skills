@@ -1,8 +1,10 @@
 # BA Getting Started — từ nhu cầu đến phần việc có thể bàn giao
 
+Bắt đầu bằng điều Engineer có. Với “tôi muốn import Excel”, đọc import gần nhất và luồng tạo, dựng một file ví dụ gồm dòng hợp lệ, lỗi và trùng. Đề xuất cách xử lý khác biệt và nêu điều cần chốt thay vì giao lại bảng câu hỏi. Xem [hành trình thực thi](engineer-guide.md).
+
 ID: CRM-BA-START · Bổ sung onboarding cho CRM Workflow Kit 1.7.1 · 04/11/2026
 
-Đọc khi mới dùng kit, cần chuyển từ BRD/SRS/Use Case sang cách tổ chức Capability/Epic/Story/Task, hoặc chưa biết phân tích tới đâu là đủ. Guide giải thích cách dùng; tiêu chí chính thức vẫn nằm ở các catalog và gate được liên kết. Không cần đọc hết kit trước khi bắt đầu.
+Đọc khi mới dùng kit, cần chuyển từ BRD/SRS/Use Case sang cách tổ chức Capability/Epic, hoặc chưa biết phân tích tới đâu là đủ. Guide giải thích cách dùng; tiêu chí chính thức vẫn nằm ở các catalog và gate được liên kết. Không cần đọc hết kit trước khi bắt đầu.
 
 Lộ trình: [hiểu khái niệm](#concepts) → [theo ví dụ Customer–Contact](#walkthrough) → [chọn độ sâu](#depth) → [tự thực hành](#practice). Nếu đã có hồ sơ đang làm, vào bước tương ứng trong [START-HERE](../START-HERE.md), không bắt đầu lại từ đầu.
 
@@ -15,10 +17,10 @@ Hãy tưởng tượng người phụ trách kinh doanh nói: “Một người 
 | Câu hỏi | Trục đang xét | Ví dụ |
 |---|---|---|
 | Yêu cầu nói về điều gì? | Loại requirement | Business, Stakeholder, Functional, Non-functional, Transition |
-| Phạm vi nào được tổ chức và bàn giao cùng nhau? | Cấp phạm vi/công việc | Capability, Epic, Story, Task |
+| Phạm vi nào được tổ chức và bàn giao cùng nhau? | Cấp phạm vi/công việc | Capability, Epic |
 | Trình bày thông tin bằng cách nào? | Hồ sơ hoặc mô hình | BRD, SRS, Use Case, decision table, data dictionary |
 
-Một Epic sở hữu một Use Case cấp user-goal và có thể áp dụng nhiều loại requirement. [Policy Epic–Use Case](epic-use-case-policy.md). Một SRS có thể tập hợp nội dung từ nhiều Epic. Khi chia lại Story, requirement dùng chung vẫn giữ ID và nguồn chuẩn; cập nhật quan hệ phân bổ thay vì chép thành các bản riêng. Xem [requirement types, ID và traceability](requirement-types-identifiers-and-traceability.md).
+Một Epic sở hữu một Use Case cấp user-goal và có thể áp dụng nhiều loại requirement. [Policy Epic–Use Case](epic-use-case-policy.md). Một SRS có thể tập hợp nội dung từ nhiều Epic. Khi chia lại Epic, requirement dùng chung vẫn giữ ID và nguồn chuẩn; cập nhật quan hệ phân bổ thay vì chép thành các bản riêng. Xem [requirement types, ID và traceability](requirement-types-identifiers-and-traceability.md).
 
 IIBA phân loại Business requirements (mục tiêu thay đổi), Stakeholder requirements (nhu cầu của các bên), Solution requirements (Functional và Non-functional), và Transition requirements (phục vụ chuyển từ hiện trạng sang trạng thái mới). [IIBA Core Standard, mục 1.5](https://www.iiba.org/globalassets/standards-and-resources/core-standard/iiba-core-standard.pdf).
 
@@ -30,12 +32,11 @@ IIBA phân loại Business requirements (mục tiêu thay đổi), Stakeholder r
 |---|---|---|
 | Business Case | Nguồn cho rationale, outcome và lựa chọn đầu tư của Capability | Capability không tự bao phủ phân tích chi phí/lợi ích và các phương án đầu tư |
 | BRD — Business Requirements Document | Nội dung Capability, business/stakeholder requirements, constraints và decisions liên quan là đầu vào biên soạn | Một BRD có thể bao phủ nhiều Capability; không có quy tắc một Capability = một BRD |
-| SRS — Software Requirements Specification | Tập hợp requirement từ Epic, shared models/controls và chi tiết/delta liên quan trong Story theo scope/revision | Cần rà coverage và consistency toàn scope; danh sách Story riêng lẻ chưa chứng minh SRS đầy đủ |
+| SRS — Software Requirements Specification | Tập hợp requirement từ Epic, shared models/controls và chi tiết/delta liên quan trong Epic theo scope/revision | Cần rà coverage và consistency toàn scope; danh sách Epic riêng lẻ chưa chứng minh SRS đầy đủ |
 | FRD/FSD | Có thể dùng phần đặc tả chức năng của Epic để biên soạn theo template tổ chức | Cần thống nhất nghĩa các tên này trong glossary dự án |
-| Use Case Specification | E03 giữ actor goal, trigger, pre/postconditions, main/alternate/exception flows; Story chọn phần áp dụng ở S03–S05 | Một Use Case thuộc một Epic; các Story nhận lát cắt của nó |
-| Technical Design | Solution/contract refs, đặc biệt E09/E13 và S07 | Phân biệt lựa chọn thiết kế với requirement; BA không tự quyết cơ chế kỹ thuật chưa được chốt |
-| RTM — Requirements Traceability Matrix | Các quan hệ source → requirement/rule → model → Story/AC → testcase/evidence | Trace có thể nhiều–nhiều; cần kiểm đúng revision và phần chưa phân bổ |
-| Task | Đầu ra thực hiện cần giao/theo dõi riêng, áp dụng T01–T08 | Không tạo thêm một tầng yêu cầu nghiệp vụ; Task tùy nhu cầu |
+| Use Case Specification | E03 giữ mục tiêu, trigger, điều kiện, đường chính và nhánh | Một Use Case thuộc một Epic |
+| Technical Design | Solution/contract refs, đặc biệt E09/E13 | Phân biệt lựa chọn thiết kế với requirement; BA không tự quyết cơ chế kỹ thuật chưa được chốt |
+| RTM — Requirements Traceability Matrix | Các quan hệ source → requirement/rule → model → Epic/AC → testcase/evidence | Trace có thể nhiều–nhiều; cần kiểm đúng revision và phần chưa phân bổ |
 
 IIBA giới thiệu BRD với mục tiêu, scope, business requirements và constraints. IREB định nghĩa SRS là requirements specification cho một software system và phân biệt với SyRS. Các mapping trong bảng là diễn giải áp dụng cho CRM. [IIBA — BRD](https://go.iiba.org/free-download-business-requirement-document-BRD-template), [IREB — Glossary](https://cpre.ireb.org/en/downloads-and-resources/glossary).
 
@@ -43,12 +44,12 @@ Muốn bàn giao BRD/SRS, chọn phạm vi và revision, tập hợp nội dung 
 
 Hai điểm cần nhớ khi đọc tài liệu từ dự án khác:
 
-- Kit dùng Capability → Epic → Story; Task/checklist phục vụ triển khai. Azure Boards dùng Epic → Feature → User Story → Task. Jira mặc định đặt Story và Task cùng cấp dưới Epic, Subtask ở cấp dưới. Đừng suy ra parent-child trong công cụ chỉ từ sơ đồ tư duy. [Microsoft](https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/define-features-epics?view=azure-devops), [Atlassian](https://support.atlassian.com/jira-cloud-administration/docs/what-are-issue-types/).
-- `BR` trong kit là Business Rule; Business Requirement dùng `REQ` với type riêng. Business analysis task trong giáo trình là hoạt động phân tích, không tự thành ticket Task triển khai. [IIBA — BA tasks](https://www.iiba.org/knowledgehub/business-analysis-standard/4-tasks-and-knowledge-areas/introducing-business-analysis-tasks/).
+- Kit có hai tầng Capability → Epic. Đọc [hướng dẫn viết](capability-and-epic-writing-guide.md) trước khi phân rã.
+- BR giữ quy tắc nghiệp vụ. REQ dùng cho yêu cầu cần quản lý độc lập.
 
 <a id="walkthrough"></a>
 
-## 3. Theo một nhu cầu Customer–Contact đến Story
+## 3. Theo một nhu cầu Customer–Contact đến Epic
 
 Toàn bộ EX-* dưới đây là local locators của ví dụ đào tạo, không phải ID dự án được cấp. Các câu trả lời Business là giả định của bài học, không là approval hoặc policy CRM thật. Khi áp dụng vào dự án, dùng source/decision/revision thực tế và giữ câu hỏi chưa trả lời.
 
@@ -72,7 +73,7 @@ Prompt áp dụng, thay các chỗ trong ngoặc bằng dữ liệu thật:
 
 ### Bước B — Đặt Capability và chọn một phạm vi Epic
 
-Khi bắt đầu từ function list/WBS/estimation, áp dụng [checkpoint nguồn scope](source-scope-and-decomposition-checkpoint.md) trước khi dùng số dòng làm allocation hoặc báo tiến độ. Giữ nguyên nguồn; số dòng estimation, số Epic candidates và số Story đủ DoR là các thông tin khác nhau.
+Khi bắt đầu từ function list/WBS/estimation, áp dụng [checkpoint nguồn scope](source-scope-and-decomposition-checkpoint.md) trước khi dùng số dòng làm allocation hoặc báo tiến độ. Giữ nguyên nguồn; số dòng estimation, số Epic candidates và số Epic đủ DoR là các thông tin khác nhau.
 
 Trước khi đặt tên, tìm Capability/Epic hiện có và áp dụng [phép kiểm chọn cấp/cha–con](source-scope-and-decomposition-checkpoint.md#level-selection). Cây dưới là ví dụ có điều kiện; không biến mọi yêu cầu tra cứu thành Capability riêng hoặc mọi CRM thành một cây cố định.
 
@@ -91,7 +92,7 @@ Một số tình huống để chọn trọng tâm, không phải taxonomy/issue
 | Lifecycle | State, command, guard, side effect | Một thao tác trạng thái làm đổi dữ liệu của phạm vi khác nhưng chưa rõ owner |
 | Quan hệ Customer–Contact | Identity, cardinality, history, uniqueness | Sửa profile và sửa relation bị trộn, không rõ nguồn dữ liệu chuẩn |
 | Import/export | Mapping, lỗi theo dòng/lô, retry, quyền dữ liệu | Gộp vì đều dùng file dù outcome/acceptance khác nhau; chỉ tách khi có lý do thực tế |
-| Integration/technical enablement | Consumer, contract, failure, output/quality cần đạt | Việc nhỏ chỉ cần Task/PoC lại được nâng thành Epic |
+| Integration/technical enablement | Consumer, contract, failure, output/quality cần đạt | Việc nhỏ chỉ cần PoC lại được nâng thành Epic |
 
 Import dùng thường xuyên là chức năng sản phẩm; migration một lần để chuyển hệ thống là transition. Permission/NFR dùng chung vẫn áp dụng tại mọi hành vi liên quan, dù có công việc kỹ thuật riêng để hỗ trợ.
 
@@ -108,21 +109,19 @@ Preconditions gồm các đối tượng tồn tại và dữ liệu đầu vào
 
 Điểm cần giải thích lại bằng lời: “Customer Active khi gắn” và “Contact phải luôn có Customer Active” là hai quy tắc khác nhau. EX-D4 cho phép Contact giữ Active sau khi Customer chuyển Inactive. Nhầm guard thành invariant sẽ làm sai cả solution và tests.
 
-Chọn model theo câu hỏi cần trả lời: flow cho đường đi; decision table cho tổ hợp điều kiện; state model cho transition; data dictionary cho identity/relation; permission matrix cho ai được làm gì. Dẫn [mapping E/S → model/evidence](catalog-check-model-mapping.md) và [D01 — Use Case](models/business-flows-and-use-cases.md). Diagram hữu ích khi cần nhìn nhánh/phối hợp; không bắt vẽ lại mọi thông tin đã rõ bằng bảng hoặc bước văn bản.
+Chọn model theo câu hỏi cần trả lời: flow cho đường đi; decision table cho tổ hợp điều kiện; state model cho transition; data dictionary cho identity/relation; permission matrix cho ai được làm gì. Dẫn [mapping E → model/evidence](catalog-check-model-mapping.md) và [D01 — Use Case](models/business-flows-and-use-cases.md). Diagram hữu ích khi cần nhìn nhánh/phối hợp; không bắt vẽ lại mọi thông tin đã rõ bằng bảng hoặc bước văn bản.
 
 Prompt áp dụng:
 
 > Dùng crm-specify-epic cho [Epic/revision], selected scope [hành vi]. Walkthrough từ trigger tới postcondition; liên kết rules/data/quyền/state. Ghi rõ expected result đã có nguồn và nhánh còn cần Business/TL/QA quyết định.
 
-### Bước D — Chọn Story theo kết quả bàn giao
+### Bước D — Chọn tình huống nghiệm thu cho Epic
 
-EX-S1: “Người dùng có quyền gắn Contact New/Inactive vào Customer Active; khi thành công, Contact chuyển Active để sử dụng đầu mối liên hệ đó.”
+EX-FLOW01: “Người dùng có quyền gắn Contact New/Inactive vào Customer Active; khi thành công, Contact chuyển Active để sử dụng đầu mối liên hệ đó.”
 
-Story này nhận cả link và activation, cùng guards bắt buộc. “Kiểm trạng thái”, “tạo API” và “viết màn hình” không tự thành ba Story. Use Case giúp hiểu tương tác; Story chọn scope phát triển. Một Use Case có thể được phân bổ qua nhiều Story và một Story có thể sử dụng nhiều phần mô hình. [Agile Alliance — User Stories](https://agilealliance.org/glossary/user-stories/).
+Giữ liên kết và kích hoạt trong cùng kết quả. Nếu một trong hai lỗi, phải làm rõ trạng thái sau lỗi trước khi bàn giao.
 
-Một Story candidate khác có thể nhận gắn Contact đang Active với pháp nhân thứ hai. Gộp/tách còn tùy outcome, constraints và sizing của team; tên khác hoặc một nhánh khác chưa tự chứng minh cần Story riêng. Use-Case 2.0 minh họa cách chia thành các slices để phát triển từng phần có giá trị. [Ivar Jacobson — Use Cases](https://www.ivarjacobson.com/publications/articles/use-cases-ultimate-guide).
-
-AC draft của EX-S1:
+AC draft của EX-FLOW01:
 
 | Locator | Điều kiện và thao tác | Kết quả mong đợi / mức đã rõ |
 |---|---|---|
@@ -131,17 +130,16 @@ AC draft của EX-S1:
 | EX-AC3 | Customer không Active; yêu cầu gắn mới | Không tạo liên kết từ yêu cầu bị chặn, giữ status Contact ban đầu |
 | EX-AC4 | Trùng/relink hoặc lỗi giữa link và activation | Expected behavior chi tiết Pending; chưa báo toàn thao tác thành công khi thiếu postcondition |
 
-EX-AC1/2 chưa chứng minh toàn Story đủ rõ: quyền, relation constraints và EX-AC4 còn gap. Có thể tiếp tục refinement; chỉ chọn một phần độc lập khi chứng minh phần đó thực sự không phụ thuộc quyết định chưa có. Không bỏ permission/failure bắt buộc để tạo vẻ Ready.
+EX-AC1/2 chưa chứng minh toàn Epic đủ rõ: quyền, relation constraints và EX-AC4 còn gap. Có thể tiếp tục refinement; chỉ chọn một phần độc lập khi chứng minh phần đó thực sự không phụ thuộc quyết định chưa có. Không bỏ permission/failure bắt buộc để tạo vẻ Ready.
 
-Trace minh họa: EX-N1 → EX-D3 → rule tự activation → flow gắn → EX-S1 → EX-AC1/2 → test conditions cho New và Inactive. Test run chỉ được bổ sung khi thực thi thật. Dự án dùng IDs/revisions theo [quy ước](requirement-types-identifiers-and-traceability.md), không sao chép EX-* làm registry thật.
+Trace minh họa: EX-N1 → EX-D3 → rule tự activation → flow gắn → EX-FLOW01 → EX-AC1/2 → test conditions cho New và Inactive. Test run chỉ được bổ sung khi thực thi thật. Dự án dùng IDs/revisions theo [quy ước](requirement-types-identifiers-and-traceability.md), không sao chép EX-* làm registry thật.
 
 ### Bước E — Làm rõ solution, review và bàn giao
 
 Dev/TL làm rõ contract và cơ chế đạt postcondition khi lỗi/đồng thời; QA cùng BA xác nhận oracle, test conditions và dữ liệu kiểm. BA không tự chọn DB transaction hay compensation chỉ để khép flow. `crm-design-solution` có thể diễn ra lặp với việc đặc tả và phân rã.
 
-Khi chuẩn bị Story, chọn subset và pin shared model/rule revision; viết delta ở Story. Không sao chép toàn Epic. [Story S01–S12](story-specification-catalog.md) cho biết nội dung cần có; [phân rã/INVEST](backlog-hierarchy-and-decomposition.md) giúp kiểm kích thước và giá trị.
+Khi bàn giao, pin revision của rule và model chung, ghi phần áp dụng trong Epic.
 
-Dev/QA lập kế hoạch: API/data, UI integration, verification có thể là checklist hoặc Task riêng nếu có nhu cầu giao đầu ra. Task Done chưa chứng minh Story đáp ứng AC tích hợp.
 
 Review ghi findings, tác giả sửa bằng workflow authoring, rồi review lại revision. Chuẩn bị revision áp dụng và approval/merge theo [revision áp dụng/change control](revision-and-change-impact.md); kiểm DoR theo [gate](readiness-completion-and-approval-gates.md). Tạo draft, review đặc tả, revision áp dụng approval, đủ DoR và runtime acceptance là các kết luận riêng.
 
@@ -154,7 +152,7 @@ Review ghi findings, tác giả sửa bằng workflow authoring, rồi review l�
 | Mới nhận nhu cầu | Hiểu vấn đề, nguồn, bên liên quan nghiệp vụ, scope sơ bộ và câu hỏi ưu tiên | Chi tiết flow/solution, acceptance chưa chốt ghi Pending |
 | Chọn phạm vi Epic | Có outcome, ranh giới, dependencies và shared controls cần điều tra | Những phạm vi tương lai chưa được chọn có thể giữ draft |
 | Chuẩn bị selected slice để revision áp dụng | Requirement/model/solution/AC ảnh hưởng lát cắt đủ rõ, review và decisions đúng authority | Phần độc lập ngoài revision áp dụng tiếp tục refinement; ghi disposition và impact |
-| Nhận Story để triển khai | Có revision áp dụng/scope, đủ điều kiện DoR, input/quyền/dependency/capacity tương ứng | Dev quyết chi tiết tổ chức code trong constraints; không tự quyết business behavior còn thiếu |
+| Nhận Epic để triển khai | Có revision áp dụng/scope, đủ điều kiện DoR, input/quyền/dependency/capacity tương ứng | Dev quyết chi tiết tổ chức code trong constraints; không tự quyết business behavior còn thiếu |
 | Hoàn tất | Có evidence đúng build/revision và acceptance theo gate áp dụng | Lợi ích sau sử dụng được đo theo kế hoạch riêng nếu authority cho phép |
 
 Đây là bảng chỉ đường, không thay gate. Không đòi đóng mọi câu hỏi của cả Capability trước khi làm một scope độc lập. Đồng thời, tất cả yêu cầu áp dụng cho scope được chọn phải được xét: hạng mục “có điều kiện” cần quyết applicability, không tự bỏ vì chưa có thông tin. [Capability theo từng bước](capability-specification-catalog.md), [Epic catalog](epic-specification-catalog.md).
@@ -165,12 +163,7 @@ Sau mỗi lượt làm việc, BA nên nói được: “Tôi đang làm target/
 
 | Cách làm dễ gặp | Điều cần sửa |
 |---|---|
-| Capability = BRD, Epic = SRS, Story = Use Case | Mapping nội dung/phạm vi, giữ quan hệ nhiều–nhiều |
-| Mỗi bước Use Case hoặc mỗi mục SRS tạo một Story | Chọn outcome có thể bàn giao; controls bắt buộc đi cùng hành vi |
-| Điền đủ E01–E16 là Epic đã Ready | Kiểm applicability, chất lượng và evidence theo selected scope/gate |
-| Chia Story quá lớn thành nhiều Task rồi coi là Small | Xem lại cách chia hành vi và sizing của team |
-| Tạo Task “chốt quyền sau” để cho Story bắt đầu | Ghi câu hỏi/blocker; quyền ảnh hưởng hành vi phải rõ đúng thời điểm |
-| Tạo Epic security rồi cho Story export bỏ kiểm quyền | Shared control vẫn áp dụng ở từng consumer |
+| Tách riêng mỗi màn hình | Tìm kết quả dùng được và kiểm các màn hình phục vụ kết quả đó |
 | Dùng câu trả lời AI làm Decision Approved | Xác minh nguồn, authority và scope; đề xuất vẫn là đề xuất |
 | Các test dự kiến đều có tên nên báo QA Pass | Phân biệt coverage dự kiến với kết quả chạy và verdict thật |
 
@@ -178,16 +171,9 @@ Sau mỗi lượt làm việc, BA nên nói được: “Tôi đang làm target/
 
 ## 6. Thử tự giải thích và áp dụng
 
-Hãy giải thích bằng lời cho đồng nghiệp: “Capability giữ năng lực và mục tiêu; Epic sở hữu một mục tiêu sử dụng và các mô hình áp dụng; Story chọn hành vi bàn giao; Task chia việc thực hiện. BRD/SRS tập hợp thông tin cho người nhận; Use Case mô tả cách actor đạt mục tiêu.” Nếu chỉ nhớ tên mà chưa nêu được ví dụ, quay lại EX-S1.
+Hãy giải thích vì sao cần quản lý Contact, người nào cần liên kết Contact và điều gì phải đúng nếu liên kết thất bại.
 
-Bài tập chuyển tình huống: Business yêu cầu “Cho AM xuất danh sách Contact theo bộ lọc để chuẩn bị chăm sóc khách hàng.” Chưa biết AM được xem trường nào, có xuất lịch sử hay không và giới hạn dữ liệu. Hãy tự trả lời trước khi xem gợi ý:
-
-1. Ba câu hỏi nào cần ưu tiên và vì sao?
-2. Đề xuất một Story outcome, nêu dependency và hai AC candidate.
-3. Có cần Task riêng ngay không? Nội dung nào còn chặn revision áp dụng/DoR?
-4. Nếu nhận được một file SRS hiện có, bạn sẽ tái sử dụng nó thế nào?
-
-Gợi ý đối chiếu: ưu tiên data/field permission, nghĩa filter/current-history và giới hạn volume/output. Story có thể là “AM có quyền xuất Contact trong phạm vi được phép theo bộ lọc được chọn”; AC candidate gồm dữ liệu khớp filter trong scope quyền và không lộ field ngoài quyền, nhưng oracle cụ thể vẫn Pending. Task tùy đầu ra/phân công. Tái sử dụng sections/requirements đúng revision của SRS, rà khoảng trống và phân bổ theo outcome; không tạo một Story cho mỗi chương. Có thể có nhiều cách chia hợp lý, miễn giải thích được giá trị và coverage.
+Thử viết C01 và E01 riêng rồi so sánh với [ví dụ Pipeline](../assets/examples/capability-to-epic/01-business-input.md).
 
 Prompt để bắt đầu trên dự án thật:
 

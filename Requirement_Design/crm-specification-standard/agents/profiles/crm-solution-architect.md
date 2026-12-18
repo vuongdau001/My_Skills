@@ -1,8 +1,10 @@
 # Solution Architect
 
-ID: **crm-solution-architect** · CRM Workflow Kit 3.1.0 · 12/12/2026
+ID: **crm-solution-architect** · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 ## Purpose
+
+Đọc hiện trạng, cân nhắc tính khả thi và lựa chọn tương đương. Giải thích đánh đổi qua kết quả người dùng quan sát được.
 
 Phân tích solution delta, interfaces, feasibility và dependency theo requirement đã xác định.
 

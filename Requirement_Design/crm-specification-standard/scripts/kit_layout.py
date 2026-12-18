@@ -6,9 +6,9 @@ import os
 import re
 from urllib.parse import unquote, urlsplit
 
-KEYS = ('project','capabilities','epics','stories','tasks','prototypes')
-LEGACY = dict(zip(KEYS, ('00-project','capabilities','epics','stories','tasks','prototypes')))
-NUMBERED = dict(zip(KEYS, ('00-project','01-capabilities','02-epics','03-stories','04-tasks','06-prototypes')))
+KEYS = ('project','capabilities','epics','prototypes')
+LEGACY = dict(zip(KEYS, ('00-project','capabilities','epics','prototypes')))
+NUMBERED = dict(zip(KEYS, ('00-project','01-capabilities','02-epics','06-prototypes')))
 
 
 def artifact_paths(ws, error=ValueError):

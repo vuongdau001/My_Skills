@@ -1,6 +1,8 @@
 # Bàn giao context và enforcement
 
-ID: CRM-AI-HANDOFF · CRM Workflow Kit 3.0.0
+Dùng Epic, locator E03, revision và phạm vi. Dev và QA cùng dùng [nguồn phân xử](engineer-guide.md#cùng-căn-cứ-cho-dev-và-qa). Dùng purpose implement/test, cung cấp kết quả cần chứng minh, blocker và contract. Thực thi code theo quyền tại repo sản phẩm.
+
+ID: CRM-AI-HANDOFF · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 <a id="workflow-13"></a>
 
@@ -12,7 +14,7 @@ Dẫn canonical target ID, scope, path/locator, revision và dependency. Nếu �
 
 ## Trước thực thi
 
-Đối chiếu Story outcome, Epic E03, BR/AC/contract, Prototype và review hiện hành. Kiểm policy/authority, environment/data/access và capacity khi áp dụng. Không bắt merge Git mặc định để được viết Story hoặc xét DoR; yêu cầu merge chỉ áp dụng khi policy dự án đã quyết. Không tự tạo ticket hoặc đoán Jira key.
+Đối chiếu Epic outcome, Epic E03, BR/AC/contract, Prototype và review hiện hành. Kiểm policy/authority, environment/data/access và capacity khi áp dụng. Không bắt merge Git mặc định để được viết Epic hoặc xét DoR; yêu cầu merge chỉ áp dụng khi policy dự án đã quyết. Không tự tạo ticket hoặc đoán Jira key.
 
 <a id="workflow-13-2"></a>
 

@@ -1,12 +1,18 @@
 # Standard viết và trình bày artifact CRM
 
-ID: CRM-ARTIFACT-WRITING · CRM Workflow Kit 3.1.0 · 12/12/2026
+Khi sửa nhỏ, đọc quy tắc chung và phần liên quan. Catalog là các chiều cần xem xét. Chỉ lưu nội dung phục vụ quyết định, triển khai, kiểm chứng và bảo trì. Cho phép kế thừa qua locator và bỏ heading rỗng trừ vị trí máy cần như E03. Giữ các hình minh họa hữu ích.
+
+ID: CRM-ARTIFACT-WRITING · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 Standard này áp dụng cho mọi artifact do kit soạn hoặc chỉnh sửa, ở mọi dự án và workstream. Người đọc phải tìm được nội dung chính, hiểu điều kiện/kết quả và biết việc cần làm tiếp. Standard điều chỉnh cách viết; nội dung bắt buộc, quyền và gate vẫn theo catalog/workflow tương ứng.
 
+## Ranh giới Domain
+
+Theo [chuẩn phân tầng](domain-knowledge.md), Domain giải thích nghĩa, quan hệ, vòng đời, bất biến và nguồn dữ liệu. Capability giữ chính sách xuyên chức năng, Epic giữ hành vi cụ thể và Solution giữ cách triển khai. Dẫn định nghĩa từ nơi sử dụng, giữ ngoại lệ và căn cứ tại nơi sở hữu. Khi refine, thử đổi cách thực hiện trong khi giữ nguyên nghĩa. Nếu Domain vẫn đúng, giữ nguyên file. Khi review, tách phát hiện ngữ nghĩa khỏi kết quả lint.
+
 ## Phạm vi áp dụng
 
-Áp dụng cho Capability, Epic, Story, Task; requirement/BR/AC; model, solution, UI/API/read contract; project/source/scope/policy/question registers; Decision/Assumption/Constraint; Review, revision áp dụng, change assessment, Report, TestCase/TestRun, Pilot và handoff.
+Áp dụng cho Capability, Epic; requirement/BR/AC; model, solution, UI/API/read contract; project/source/scope/policy/question registers; Decision/Assumption/Constraint; Review, revision áp dụng, change assessment, Report, TestCase/TestRun, Pilot và handoff.
 
 Markdown dùng chuẩn dưới đây. JSON/config/assessment/evidence giữ schema gốc, không thêm prose hoặc HTML vào dữ liệu máy đọc. Tóm tắt chat dùng cùng nguyên tắc ngôn ngữ và phân biệt evidence nhưng không bắt tạo file hay đủ mọi mục của template.
 
@@ -51,7 +57,7 @@ Khi dùng `owner`, ghi rõ họ phụ trách dữ liệu, hồ sơ, kiểm chứ
 5. **Điểm chưa chốt và việc tiếp theo:** ID, phạm vi ảnh hưởng, người cần trả lời và output tiếp theo. Riêng DEC, đặt câu hỏi mở ở review/question liên quan, không trộn vào kết luận; draft còn thiếu căn cứ không được gọi là đã xác nhận.
 6. **Metadata:** dữ liệu cho helper ở cuối file.
 
-Không biến thứ tự này thành sáu heading trống trong mọi tài liệu. Artifact nhỏ có thể gộp bối cảnh/handoff; artifact dài giữ mục C/E/S/T và thêm mục con theo nội dung. ID và anchor đã được tham chiếu phải được giữ hoặc có mapping khi thay đổi có kiểm soát.
+Không biến thứ tự này thành sáu heading trống trong mọi tài liệu. Artifact nhỏ có thể gộp bối cảnh/handoff; artifact dài giữ mục C/E và thêm mục con theo nội dung. ID và anchor đã được tham chiếu phải được giữ hoặc có mapping khi thay đổi có kiểm soát.
 
 ## 3. Đoạn văn, danh sách và bảng
 
@@ -83,16 +89,14 @@ Flow trình bày các bước chính, sau đó tách nhánh thay thế/ngoại l
 
 Tách rõ nguồn ghi nhận, suy luận, đề xuất, quyết định nghiệp vụ và approval có evidence. Nêu source locator/revision; suy luận theo quy ước question binding của dự án. Khi nguồn khác nhau, giữ witness và câu hỏi cần authority xử lý.
 
-DEC/ASM/CST schema 3 không state; review_verdict và lifecycle của Epic/Story/Task vẫn theo schema riêng. Không dùng bố cục đẹp, checklist đầy, điểm cao hoặc đổi agent profile để nâng trạng thái. Thiếu owner/due thì ghi chưa được giao hoặc null theo schema; không biến thành N/A nếu chưa có reason/authority.
+DEC/ASM/CST schema 3 không state; review_verdict và lifecycle của Epic vẫn theo schema riêng. Không dùng bố cục đẹp, checklist đầy, điểm cao hoặc đổi agent profile để nâng trạng thái. Thiếu owner/due thì ghi chưa được giao hoặc null theo schema; không biến thành N/A nếu chưa có reason/authority.
 
 ## 6. Cách tổ chức theo loại artifact
 
 | Nhóm | Nội dung cần để người đọc tra được |
 |---|---|
 | Capability | Nhu cầu/outcome; bên liên quan nghiệp vụ; phạm vi; requirements chung; Epic allocation; acceptance; quyết định — C01–C08 |
-| Epic | Actor/domain terms; flows, state/rules, data/quyền, UI/API, ngoại lệ, NFR/migration, solution, AC, Story candidates và gaps — E01–E16 |
-| Story | Actor/outcome; selected scope/model/BR/AC; điều kiện/thất bại; test approach; kế hoạch và DoD — S01–S12 |
-| Task | Mục đích, một Epic owner và các Story/Epic sử dụng đầu ra. Đầu ra, ranh giới, inputs, dependency, owner, tiêu chí kiểm và evidence khi đóng — T01–T08 |
+| Epic | Mục tiêu, actor, flow, kết quả, quy tắc, dữ liệu, quyền, UI/API, ngoại lệ, solution, AC, đợt giao khi cần và quyết định mở. Dùng E01–E16 theo phạm vi |
 | Requirement/BR/AC register | Index ngắn; một mục cho mỗi ID có statement, type nếu áp dụng, source/revision, applies-to, cách kiểm và gap |
 | Model/solution/UI/API/read contract | Mục đích và consumers; assumptions/constraints; options/contract; flows/data/quyền/errors; verification và quyết định còn thiếu |
 | Project/source/scope/policy register | Bối cảnh; danh mục tra; phạm vi/authority/evidence; tình trạng và câu hỏi; mapping giữ một nơi định nghĩa |
@@ -169,7 +173,7 @@ Self-check/reviewer rà link labels, mã rút gọn, nhãn bước/nhánh và c�
 | Cấp | Vai trò | Cách viết |
 |---|---|---|
 | H1 | Tên tài liệu | Một tiêu đề chính có ID/tên theo loại artifact |
-| H2 | Phần chính | Catalog C/E/S/T hoặc các mục bắt buộc của template; giữ E03 ở đầu heading để helper nhận diện |
+| H2 | Phần chính | Catalog C/E hoặc các mục bắt buộc của template; giữ E03 ở đầu heading để helper nhận diện |
 | H3 | Nhóm nội dung hoặc item trực thuộc phần chính | FLOW, nhóm review, mỗi BR/AC khi cấp cha phù hợp |
 | H4 | Item trực thuộc một nhóm | STP, B, OUT, câu hỏi hoặc finding nếu nằm dưới H3 |
 | Nhãn trong item | Điều kiện, thao tác, kết quả, người nhận… | Chữ đậm trong danh sách gọn, không tạo heading chỉ để phóng chữ |
@@ -191,8 +195,7 @@ Heading của item có ID có thể in đậm cả **mã + tên** bên trong H3/
 | Loại | Giữ cấu trúc riêng | Khối trình bày phù hợp |
 |---|---|---|
 | Capability | C01–C08, outcome, allocation, acceptance liên Epic | Mục tiêu bằng đoạn; allocation/matrix bằng bảng; mỗi CAP-AC dài là item rõ điều kiện/kết quả/nguồn |
-| Epic/Story | E01–E16 hoặc S01–S12, flow/rule/AC | FLOW/STP/B/OUT và BR/AC có mã/tên nổi; hành vi gọn, gap tách riêng, trace ở cuối |
-| Task | T01–T08 và output/verification | Danh sách output, ranh giới, điều kiện hoàn tất và evidence; không suy Done từ checklist đầy |
+| Epic | E01–E16, flow/rule/AC | FLOW/STP/B/OUT và BR/AC có mã/tên nổi; hành vi gọn, gap tách riêng, trace ở cuối |
 | DEC/ASM/CST | Thứ tự mục của template và một nội dung hiện hành, không state | DEC giữ quyết định/lý do/phạm vi/căn cứ; gap xác nhận ở review/question liên quan. ASM/CST giữ căn cứ, phạm vi và phần chưa kiểm rõ ràng |
 | Review/check | Scope/revision, cách kiểm, observed/evidence và verdict | Mỗi finding/scenario một item; tách expected/observed/gap; không làm nổi verdict như đã có authority khi chỉ self-check |
 | Report/handoff/register | Kết quả scoped, nguồn, người nhận và việc tiếp theo | Tóm tắt trước; bảng index ngắn, mục chi tiết cho nội dung dài; status khác action/approval |
@@ -212,3 +215,11 @@ Trạng thái xác nhận chung ghi một lần; chỉ nêu ngoại lệ tại m
 Template hướng dẫn nội dung, không bắt số bảng, dòng, bullet, ACC hoặc câu hỏi. Chọn bảng cho mapping ngắn; giữ mục có mã và đoạn ngắn khi bảng sẽ chứa nhiều câu dài. Mục tùy chọn không có thông tin riêng thì bỏ. Độ gọn, đúng tầng và ý nghĩa cần review nội dung; không thêm lint theo độ dài hay hình thức.
 
 C08 sở hữu xác nhận, quyết định/điểm mở và điều kiện riêng còn chặn. Capability kết thúc bằng metadata sau C08, không thêm Work Context hoặc mục bước tiếp theo. Context thực hiện, trách nhiệm SDLC và đề xuất bước tiếp trả trong chat; chỉ dùng hồ sơ bàn giao riêng khi được giao. Quy trình gate chung dẫn kit/policy, không chép thành nội dung Capability.
+
+## Bảo toàn ý nghĩa
+
+Áp dụng [phép thử đọc độc lập, truy ngược và thay đổi](capability-and-epic-writing-guide.md) trước khi bỏ nội dung. Giữ câu nêu nhu cầu, ví dụ phân biệt và điều chưa được chốt nếu chúng có vai trò riêng. Độ dài chỉ là tín hiệu để xem lại cách trình bày.
+
+## Kiểm tra nơi định nghĩa
+
+Áp dụng [ma trận phân cấp và bảo toàn](content-ownership.md). Xem [ví dụ Pipeline](../assets/examples/capability-to-epic/08-overlap.md).

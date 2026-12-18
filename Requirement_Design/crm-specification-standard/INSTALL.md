@@ -1,6 +1,6 @@
 # Install and Operate CRM Spec Kit
 
-ID: **CRM-INSTALL** · CRM Workflow Kit 2.1.0 · 06/11/2026
+ID: **CRM-INSTALL** · CRM Workflow Kit 4.5.0 · 18/12/2026
 
 AI được đưa folder kit để tự cài đọc [BOOTSTRAP](BOOTSTRAP.md) trước. Nội dung/workflow dùng chung; filesystem adapters và router tùy chọn xử lý phần tích hợp tool.
 
@@ -12,7 +12,7 @@ Config dự án ở `.agents/crm-spec-kit.json`, nằm ngoài package và do rep
 
 ## Bootstrap
 
-Cần Python **3.11+**, chỉ stdlib, không pip/network. Từ folder nguồn kit đã tải hoặc clone, dùng:
+Cần Python **3.11+**, chỉ stdlib, không pip/network. Khi Python mặc định quá cũ, kit.py thử Python 3.11+ tại ~/.local/bin/python3 nếu có. Không thay đổi PATH hệ thống. Dùng trực tiếp Python 3.11+ cho unittest và các script khác. Từ folder nguồn kit đã tải hoặc clone, dùng:
 
 ```text
 python3 scripts/kit.py install --repo <repo-root> --agent both --workstream p3 --spec-root phase-3/spec --source SRC-FL=phase-3/function-list.md
@@ -44,7 +44,7 @@ AGENTS.override.md không rỗng được xét trước AGENTS.md; helper không
 
 Mẫu nền: [project config blueprint](assets/installation/project-config.template.json). Mỗi workstream có id/title, spec_root, optional input_root, sources với id/path/use và read_only. Tất cả path là repo-relative POSIX; không `..`, absolute path hoặc symlink thoát repo. spec_root không được chồng tool dirs, source/read_only của bất kỳ workstream nào hoặc spec_root khác. input_root cũng phải tránh mọi source/read_only. Namespace hiện hành là CRM theo bộ chuẩn; không đổi ngầm theo tên domain.
 
-Scaffold mới mặc định numbered: `00-project`, `01-capabilities`, `02-epics`, `03-stories`, `04-tasks`, `06-prototypes`. Workstream mới có `layout_version: 3` và `prototype_gate: true`; workstream cũ thiếu layout_version giữ path Prototype cũ. Workstream cũ có thể thêm field này trong config và chạy lại install --apply để tạo category Prototype. Xem [quy trình Prototype](references/prototype-workflow-and-epic-gate.md). Project có các vùng 02-decisions/03-assumptions/04-constraints; nguồn biên bản nằm ngoài spec cho schema-3 DEC/ASM/CST (biên bản chỉ là nguồn đầu vào, không tạo Meeting record). Chọn `--layout legacy` khi cần layout không đánh số. Workstream thiếu layout dùng preset không đánh số; install lại/update không tự migration hoặc thêm record_schema_version vào config cũ. Context trả artifact_paths; có thể override category paths có kiểm boundary/overlap. [Layout và migration](references/artifact-layout-and-migration.md) là quy ước canonical. Category reviews đã bỏ; không hỗ trợ `artifact_paths.reviews`. Config cũ cần bỏ key này; helper không xóa file cũ. Review/check mặc định trả trong chat; chỉ ghi file khi được yêu cầu lưu rõ. Có thư mục tasks không có nghĩa phải tạo Task. Mỗi thư mục scaffold có marker .crm-spec-kit-keep để tồn tại sau git clone; không sinh artifact nghiệp vụ giả để lấp thư mục.
+Scaffold mới gồm `00-project`, `01-capabilities`, `02-epics` và `06-prototypes`. Giữ layout hiện tại khi cập nhật. Review trả trong chat trừ khi được giao lưu file.
 
 Scoped AGENTS/CLAUDE chỉ được tạo khi chưa có; file có sẵn được giữ và báo cần xem xét. Chúng hướng dẫn trong spec_root, không override instruction/policy cấp cao hơn. Mọi adapter vẫn tạo hai scoped files như 1.5 để giữ tương thích; chỉ root router mới là Codex opt-in. Không tự tạo file `.agents/rules` rồi tuyên bố mọi nền tảng sẽ nạp. Các thay đổi config để thêm workstream là cập nhật config kit có chủ đích; config fields/values cũ được giữ.
 
@@ -65,7 +65,7 @@ Sau cài, mở phiên mới trên từng công cụ; xác nhận chỉ một pub
 Sinh prompt chỉ đọc và evidence template từ package đã cài:
 
 ```text
-python3 scripts/kit.py smoke-prompt crm-check-readiness --repo <repo-root> --agent codex --workstream "<workstream-id>" --target "<story-id>" --target-kind Story --revision "<current-revision>"
+python3 scripts/kit.py smoke-prompt crm-check-readiness --repo <repo-root> --agent codex --workstream "<workstream-id>" --target "<epic-id>" --target-kind Epic --revision "<current-revision>"
 ```
 
 Lệnh nhận một tool, function và explicit target/kind/revision, kiểm managed receipt và sinh [prompt](assets/installation/smoke-test-prompt.md); --format json trả prompt + evidence_template. Không chạy workflow, ghi artifact, mở chat hoặc sửa config. Mode chọn skill thật khác manual đọc SKILL theo path; template giữ runtime_verified=false/verdict Chưa kiểm cho tới khi người kiểm ghi evidence quan sát được. Prompt generation không cấp runtime verification hoặc authority approval.
@@ -78,14 +78,29 @@ Từ package đã cài, dùng helper bên trong package. Thay các placeholder t
 
 ```text
 python3 scripts/kit.py context crm-define-capability --repo <repo-root> --workstream "<workstream-id>" --target "<capability-id>" --target-kind Capability --revision "<current-revision>"
-python3 scripts/kit.py context crm-review-specification --repo <repo-root> --workstream "<workstream-id>" --target "<story-id>" --target-kind Story --revision "<current-revision>" --reference Q03 --reference D05
+python3 scripts/kit.py context crm-review-specification --repo <repo-root> --workstream "<workstream-id>" --target "<epic-id>" --target-kind Epic --revision "<current-revision>" --reference Q03 --reference D05
 ```
 
-Context mặc định gồm workflow, phần profile liên quan, các section protocol bắt buộc và standard viết artifact chung; các function setup/define-capability/specify-epic/prepare-stories/review-specification/report-status còn nạp checkpoint nguồn scope theo registry; config được in như dữ liệu, không approval. Tài nguyên chi tiết nằm ở available_references; thêm bằng --reference (entry ID hoặc path nội bộ). --full chỉ để so sánh/debug, không mặc định nạp mọi catalog. --format json cung cấp paths/hashes/character counts. Helper không tự chọn active workstream khi có nhiều stream, không tự đoán target/revision.
+## Context và phạm vi bàn giao 4.2
+
+Bàn giao trực tiếp theo Epic và revision. [Nâng cấp 4.1](UPGRADE-4.1.md) trước khi dùng config cũ.
+
+```text
+python3 scripts/kit.py context --repo . --workstream p3 --purpose discover --depth minimal
+python3 scripts/kit.py context --repo . --workstream p3 --target EPIC-CRM-027 --purpose implement --focus backend
+python3 scripts/kit.py context --repo . --workstream p3 --target EPIC-CRM-027 --purpose test --format json
+python3 scripts/kit.py context --repo . --workstream p3 --target CAP-CRM-004 --purpose impact --focus Revenue
+```
+
+Chọn discover, author, refine, review, implement, test hoặc impact. Có thể chỉ rõ function để chọn workflow. Focus là frontend, backend, test hoặc chuỗi tìm nguyên văn. Minimal cung cấp chỉ dẫn và đường dẫn trực tiếp. Focused mặc định thêm workflow, hướng dẫn Engineer, mục đọc, nguồn evidence và đầu mối review. Full hoặc --full thêm tài liệu đăng ký, nội dung target và intake. --reference chọn thêm ID hoặc path đã đăng ký. characters chỉ tính hướng dẫn trong files. Xem cả project, missing_context, issues và pin_matches. Các path project tính từ repo, files tính từ Kit.
+
+Dùng discover không có target để khảo sát hoặc chuẩn bị tạo mới. Target đã truyền phải định vị được trong workstream bằng metadata. Sai revision, không tìm được, trùng ID hoặc thiếu revision trả valid=false và exit 1, lỗi CLI/config trả 2. Không truyền revision thì đọc revision thực tế. Đọc nguồn khi thiếu metadata. valid chỉ kiểm định vị, không xác nhận nghiệp vụ. Danh sách dependency là khai báo, candidates là gợi ý. decision_headings định vị câu hỏi có mã, decision_review_lines gợi ý dòng bảng cần đọc ở E16/C08 cũ. Không suy rằng thiếu heading nghĩa là hết điểm mở. check_for_missing_e14_refs chỉ so mã văn bản, cần đọc nhánh và ngoại lệ để kết luận. Kiểm lint và authority trước khi tin. Dùng --depth full khi cần toàn bộ đồ thị khai báo trong workstream. Ngoài workstream tìm thêm bằng lint và khảo sát repo.
+
+Chấm điểm một mục bằng score --init --item E07 kèm --target, --kind, --artifact, --revision, --scope như đánh giá đầy đủ. Khi tính lại dùng --assessment với cùng --target và --item. Không thay thế gate toàn phạm vi.
 
 Các lệnh đọc doctor/context/lint/smoke-prompt nhận --config <candidate-config.json> để audit migration mà không tạo config trong repo thật; đường dẫn trong config vẫn được kiểm theo --repo.
 
-Sau khi ghi artifact chạy lint; cuối run ghi Handoff theo template hiện có. Admin actions install/doctor/context/lint/next-id/update/smoke-prompt là helper, không thêm function nghiệp vụ vào bộ 10 function IDs.
+Sau khi ghi artifact chạy lint; bàn giao ngắn trong chat trừ khi được giao lưu. Admin actions install/doctor/context/lint/next-id/update/smoke-prompt là helper, không thêm function nghiệp vụ vào bộ 9 function IDs.
 
 Setup Project và Define Capability tự nạp hướng dẫn [tái dùng hồ sơ](references/knowledge-records-and-evidence.md#tái-dùng-hồ-sơ-từ-đầu-vào) và `knowledge_intake`. Để thêm tệp đầu vào cho lần chạy, dùng `--input` với path repo-relative. Ví dụ:
 
@@ -140,15 +155,15 @@ Backup update được giữ tại `.agents/crm-spec-kit-backups/<installation-k
 
 ## Definition Maturity Scoring
 
-Đọc [scoring guideline](references/definition-maturity-scoring.md) cho schema/rubric/evidence. Lệnh `score --init` tạo JSON Unknown trên stdout; `score --assessment <repo-relative-json>` tính điểm. `--target <ID>` lọc Epic/Story/Capability/requirement; `--scope <scope>` chọn lát cắt; `--item E07` hoặc S09 tính riêng mục trong target; `--format markdown` in báo cáo. Không có --target thì tổng hợp inventory, tách catalog obligations và canonical requirements. Kết quả luôn xuất stdout; --output đã bỏ trong 3.0.0. Không tự lưu report hoặc chấm semantics. Thay source/target/evidence phải reassess, không refresh hash để giữ điểm. Không tạo Ready hoặc approval dù điểm 100.
+Đọc [scoring guideline](references/definition-maturity-scoring.md) cho schema/rubric/evidence. Lệnh `score --init` tạo JSON Unknown trên stdout; `score --assessment <repo-relative-json>` tính điểm. `--target <ID>` lọc Epic/Capability/requirement; `--scope <scope>` chọn lát cắt; `--item E07` tính riêng mục trong target; `--format markdown` in báo cáo. Không có --target thì tổng hợp inventory, tách catalog obligations và canonical requirements. Kết quả luôn xuất stdout; --output đã bỏ trong 3.0.0. Không tự lưu report hoặc chấm semantics. Thay source/target/evidence phải reassess, không refresh hash để giữ điểm. Không tạo Ready hoặc approval dù điểm 100.
 
 ## Standard trình bày — 1.10
 
-[Standard viết artifact](references/artifact-writing-standard.md) được nạp cho cả 10 function. Update package không tự rewrite artifact hoặc scoped instructions có sẵn; tác giả áp dụng khi author/correction được giao, giữ revision/evidence lịch sử. Templates schema 2 và Markdown metadata footer vẫn đọc được bởi helper; JSON/config giữ schema gốc.
+[Standard viết artifact](references/artifact-writing-standard.md) được nạp cho cả 9 function. Update package không tự rewrite artifact hoặc scoped instructions có sẵn; tác giả áp dụng khi author/correction được giao, giữ revision/evidence lịch sử. Templates schema 2 và Markdown metadata footer vẫn đọc được bởi helper; JSON/config giữ schema gốc.
 
 ## Checkpoint nguồn scope — 1.11
 
-[Checkpoint nguồn scope và phân rã](references/source-scope-and-decomposition-checkpoint.md) được nạp mặc định cho sáu function liên quan. Trigger và độ sâu được quyết trong workflow: status ngắn chỉ đọc evidence hiện hành, không tự chia lại scope. `--reference CRM-SCOPE-CHECKPOINT` mở tài liệu từ các context khác khi áp dụng. Helper không phân tích semantic nội dung nguồn, không tự chọn số Capability/Epic hoặc chứng nhận allocation; lint giữ giới hạn structural/record obligations. Không thêm CLI/function, schema hoặc gate approval mới.
+[Checkpoint nguồn scope và phân rã](references/source-scope-and-decomposition-checkpoint.md) được đọc khi cần xác định hoặc thay đổi phạm vi. Trigger và độ sâu được quyết trong workflow: status ngắn chỉ đọc evidence hiện hành, không tự chia lại scope. `--reference CRM-SCOPE-CHECKPOINT` mở tài liệu từ các context khác khi áp dụng. Helper không phân tích semantic nội dung nguồn, không tự chọn số Capability/Epic hoặc chứng nhận allocation; lint giữ giới hạn structural/record obligations. Không thêm CLI/function, schema hoặc gate approval mới.
 
 ## Reset sạch — 2.2.0
 
@@ -156,7 +171,7 @@ Helper `reset --scope project` xóa outputs/reservations toàn namespace dự á
 
 ## Minh họa đặc tả — 2.3
 
-[CRM-VISUAL-REVIEW](references/review-visualization-standard.md) quy định cách chọn diagram/matrix/ví dụ để review và giữ source/model, ID/anchor, text trace, uncertainty và revision. Standard viết chung truyền nguyên tắc tối thiểu trong context của 10 functions; reference chi tiết đọc theo nhu cầu hoặc `--reference CRM-VISUAL-REVIEW`. Template Epic, D01 và workflows tác giả/review dẫn cùng một standard. Không thêm CLI, schema, gate approval hoặc tự rewrite spec đang có. Update package theo dry-run/apply hiện hành.
+[CRM-VISUAL-REVIEW](references/review-visualization-standard.md) quy định cách chọn diagram/matrix/ví dụ để review và giữ source/model, ID/anchor, text trace, uncertainty và revision. Standard viết chung truyền nguyên tắc tối thiểu trong context của 9 functions; reference chi tiết đọc theo nhu cầu hoặc `--reference CRM-VISUAL-REVIEW`. Template Epic, D01 và workflows tác giả/review dẫn cùng một standard. Không thêm CLI, schema, gate approval hoặc tự rewrite spec đang có. Update package theo dry-run/apply hiện hành.
 
 ## Hồ sơ Decision/Assumption/Constraint — 2.4
 
@@ -172,10 +187,30 @@ Helper `reset --scope project` xóa outputs/reservations toàn namespace dự á
 
 ## Phân cấp Markdown — 2.6
 
-[Standard phân cấp chung](references/artifact-writing-standard.md#13-phân-cấp-thị-giác-bằng-markdown-thuần) được nạp qua standard viết của 10 functions và dẫn từ mọi template. Heading/list/blockquote/separator giúp nhìn rõ item, nội dung chính, gap và trace; không đổi schema, function, state hoặc approval gate. Update kit không tự format hồ sơ ngoài scope, không tạo HTML/PDF phụ.
+[Standard phân cấp chung](references/artifact-writing-standard.md#13-phân-cấp-thị-giác-bằng-markdown-thuần) được nạp qua standard viết của 9 functions và dẫn từ mọi template. Heading/list/blockquote/separator giúp nhìn rõ item, nội dung chính, gap và trace; không đổi schema, function, state hoặc approval gate. Update kit không tự format hồ sơ ngoài scope, không tạo HTML/PDF phụ.
 
 ## Thay đổi 3.0.0
 
-10 function, không còn ba workflow/category baseline/report/pilot. Đọc [current-state policy](references/current-state-and-history.md) và [migration](references/artifact-layout-and-migration.md). Layout mới dùng 06-prototypes; update giữ config/data cũ, không tự xóa folder. Lint chỉ có draft/readiness; BASE IDs không cấp mới.
+9 function, không còn ba workflow/category baseline/report/pilot. Đọc [current-state policy](references/current-state-and-history.md) và [migration](references/artifact-layout-and-migration.md). Layout mới dùng 06-prototypes; update giữ config/data cũ, không tự xóa folder. Lint chỉ có draft/readiness; BASE IDs không cấp mới.
 
 Commit policy: scripts/commit_policy.py validate --message-file <file>; range --repo <repo> --base <sha> --head <sha>; doctor --repo <repo>. Cài hook là bước quản trị riêng: install-hook --repo <repo> để dry-run rồi --apply khi được giao. Không ghi đè hook/core.hooksPath hiện hữu, không tự bật CI/ruleset. Xem [policy](references/commit-message-policy.md).
+
+## Kiểm tra nội dung lặp
+
+Xem [lệnh overlap và nâng cấp](UPGRADE-4.2.md), [quy tắc review](references/content-ownership.md) và [ví dụ Pipeline](assets/examples/capability-to-epic/08-overlap.md).
+
+## Domain Knowledge 4.5
+
+Xem [quy ước Domain](references/domain-knowledge.md) và [hướng dẫn nâng cấp](UPGRADE-4.5.md).
+
+## Kiểm chứng bản phát hành
+
+Từ thư mục nguồn tin cậy, chạy lệnh sau với Python 3.11 trở lên. Chọn nơi xuất bên ngoài nguồn, chưa có gói cùng tên. Lệnh chạy mã kiểm thử của bộ nguồn trong thư mục tạm.
+
+```sh
+python3 -B scripts/release.py --output ../dist
+```
+
+Lệnh kiểm tra phiên bản, tạo ZIP nguồn và ZIP cài đặt, giải nén, kiểm tra cấu trúc, chạy bộ kiểm thử trên nguồn sạch, cài và chạy doctor riêng cho Codex và Antigravity từ mỗi ZIP. Tệp SHA256SUMS và báo cáo đi kèm hai ZIP. Đối chiếu mã hash trong thư mục nhận bằng `shasum -a 256 -c crm-specification-standard-4.5.0-SHA256SUMS.txt` trên macOS. Tệp cache, .DS_Store, Thumbs.db và __MACOSX bị loại khỏi gói.
+
+Để thiết lập dự án, giải nén gói nguồn rồi làm theo [BOOTSTRAP](BOOTSTRAP.md). ZIP codex-agy chứa thư mục crm-spec-kit đã đổi tên đăng ký kèm biên nhận. Chọn một cách cài cho mỗi đường dẫn. Cài trực tiếp thư mục skill chưa thiết lập cấu hình dự án. Với bản cài hiện có, dùng update từ bộ nguồn và giữ bản sao lưu. Xác minh nhận diện bằng phiên mới từng công cụ.
