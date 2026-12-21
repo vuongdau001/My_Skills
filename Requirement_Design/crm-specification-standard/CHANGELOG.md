@@ -1,3 +1,21 @@
+# CRM Spec Kit 4.6.1
+
+- Kiểm chứng trích dẫn trong phạm vi nguồn, tách `EVIDENCE_VERIFIED` khỏi nhận định `AI_ASSESSED`.
+- Ràng buộc AI Review với phiên bản, nội dung Epic, bản đối chiếu và các nguồn liên quan. Yêu cầu bằng chứng khi bỏ cảnh báo.
+- Giữ câu hỏi mở khi thiếu quyết định đúng thẩm quyền. Không chuyển tham chiếu có owner sang CAP cha khi thiếu nguồn.
+
+# CRM Spec Kit 4.6.0
+
+- [Context Engine theo lát cắt](UPGRADE-4.6.md): hỗ trợ `--plan`, `--inline-required`, `--compact`, `--budget` và `--query` kèm kiểm tra bao phủ tham chiếu, khử trùng lặp và giữ nguyên hợp đồng `context` mặc định.
+- [Tự chủ Mức 1–4, Thin Epic và Đa góc nhìn Review](references/decision-driven-review.md): tích hợp bộ lọc bảy câu hỏi trước khi hỏi Engineer, quy tắc bảo toàn bảy thuộc tính ngữ nghĩa, chú thích `<!-- crm:covers ... -->`, lệnh `view` (`decision` Markdown/HTML, `spec`, `compiled`, `change`) và `sync-meta` (`--init`, `--check`, `--update`) an toàn không mất pin.
+- [Ranh giới kiến trúc bốn lớp & Flow Review Model không Hardcode](references/decision-driven-review.md#5-kiến-trúc-bốn-lớp-và-ranh-giới-chống-hardcode-nghiệp-vụ): tách lõi công cụ tổng quát (`OwnerID::LocalRuleID`, trả về `UNVERIFIED` khi thiếu nguồn, `MISSING_FLOW` khi thiếu bước `E03`, 6 tầng ưu tiên trong `Evidence Graph`, kiểm chứng `Flow Integrity` Nhóm A–D, 5 trục trạng thái độc lập và bộ vẽ HTML/SVG `kit_flow_html.py` đi dây vuông góc tránh cắt khối) khỏi tri thức dự án và lớp phân tích ngữ nghĩa `--emit-review-packet` / `--ai-review` có xác thực mã băm cùng trích dẫn nguồn.
+
+# CRM Spec Kit 4.5.1
+
+- [Chuẩn ngôn ngữ và thuật ngữ](references/artifact-writing-standard.md#1-ngôn-ngữ-và-thuật-ngữ): giữ thuật ngữ Tiếng Anh chuẩn cho đối tượng nghiệp vụ, cơ chế dùng chung (`Snapshot`, `Audit Log`), chiều hạch toán (`External` / `Internal`) và đơn vị đo; bỏ cách dịch gượng Hán–Việt.
+- [Domain Knowledge](references/domain-knowledge.md#thuật-ngữ-theo-ngữ-cảnh): kiểm chứng schema và payload tích hợp trước khi gộp định danh gần nghĩa; tập trung danh mục `System Role` và `Record Role` tại một đầu mối dùng chung.
+- [Thực thi thay đổi đa tầng](references/engineer-guide.md#thực-thi-thay-đổi-đã-giao): đối soát Code vs Spec theo nguyên tắc không bịa nội dung (`Zero Fabrication`) và quét bảo toàn liên kết `#anchor` trước khi sửa lan `01-domain` → `01-capabilities` → `02-epics`.
+
 # CRM Spec Kit 4.5.0
 
 - Rà Domain ở ba cấp, phân biệt thuật ngữ theo miền, nguồn và hiệu lực giá trị, tác động của vòng đời và nơi định nghĩa chính.

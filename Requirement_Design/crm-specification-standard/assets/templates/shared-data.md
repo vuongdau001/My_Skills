@@ -8,7 +8,7 @@ Theo [chuẩn Domain](../../references/domain-knowledge.md), dùng cho 00-shared
 |---|---|---|---|---|
 | Thị trường trên hồ sơ khách hàng | Miền quan hệ khách hàng | Miền quản lý hồ sơ chọn từ danh mục | Miền cơ hội | Còn mở cách phản ánh thay đổi sau khi lập cơ hội |
 
-Tách quyền quản trị danh mục khỏi trách nhiệm ghi giá trị trên hồ sơ. Phân biệt giá trị hiện hành, bản chụp tại một sự kiện và giá trị theo kỳ hiệu lực. Chỉ chọn khi có căn cứ.
+Tách quyền quản trị danh mục khỏi trách nhiệm ghi giá trị trên hồ sơ. Phân biệt giá trị hiện hành (`Current Value`), giá trị chốt tại mốc sự kiện (`Snapshot`) và giá trị theo kỳ hiệu lực (`Effective-dated`). Chỉ chọn khi có căn cứ.
 
 ## Định danh và chuyển quyền
 

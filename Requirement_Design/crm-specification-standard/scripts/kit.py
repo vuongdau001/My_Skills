@@ -243,7 +243,7 @@ def write_package(source, target):
     receipt = {'schema_version':1, 'kit_id':'crm-specification-standard',
                'installed_skill':'crm-spec-kit', 'version':read_json(source/'reference-manifest.json')['version'],
                'snapshot_sha256':overall, 'files':hashes}
-    (target / RECEIPT).write_text(json_text(receipt), encoding='utf-8', newline='\n')
+    (target / RECEIPT).write_bytes(json_text(receipt).encode('utf-8'))
     return receipt
 
 
@@ -530,6 +530,22 @@ def section(text, title):
 
 def context(args):
     repo=args.repo.resolve();config=load_config(repo,args.config);ws=select_stream(config,args.workstream)
+    if (getattr(args, 'plan', False) or getattr(args, 'inline_required', False)
+            or getattr(args, 'compact', False) or getattr(args, 'budget', None) is not None
+            or getattr(args, 'query', None)
+            or (args.target and ',' in args.target)):
+        v2 = support('context_v2')
+        purpose = getattr(args, 'purpose', None) or ('impact' if getattr(args, 'query', None) else 'implement')
+        depth = 'full' if args.full else getattr(args, 'depth', 'focused')
+        inline_req = getattr(args, 'inline_required', False)
+        compact = getattr(args, 'compact', False)
+        budget = getattr(args, 'budget', None)
+        plan = v2.build_plan(globals(), repo, ws, args.target or '', purpose, getattr(args, 'focus', None), depth,
+                             inline_required=inline_req, compact=compact, budget=budget,
+                             query=getattr(args, 'query', None))
+        if args.format == 'json':
+            return plan
+        return v2.format_plan_markdown(plan, inline_required=inline_req, compact=compact)
     manifest=read_json(KIT/'reference-manifest.json')
     navigator = support('context')
     purpose = getattr(args,'purpose',None)
@@ -827,6 +843,14 @@ def load_validator():
     module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);return module
 
 
+def sync_meta(args):
+    return support('sync_meta').run(globals(), args)
+
+
+def view(args):
+    return support('views').run(globals(), args)
+
+
 def score(args):
     return support('scoring').run(globals(),args)
 
@@ -926,7 +950,7 @@ def update(args):
             stage=Path(temp)/'package';stage.mkdir()
             receipt=write_package(source,stage)
             receipt['source_commit']=args.ref
-            (stage/RECEIPT).write_text(json_text(receipt),encoding='utf-8',newline='\n')
+            (stage/RECEIPT).write_bytes(json_text(receipt).encode('utf-8'))
             integrity(stage);validate_package(stage)
             integrity(target) # recheck local drift immediately before replacing managed files
             os.rename(target,backup)
@@ -964,10 +988,10 @@ def operation_lock(repo):
 def parser():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest='command',required=True)
-    for command in ['install','doctor','context','overlap','lint','next-id','update','smoke-prompt','plan-layout','score','reset']:
+    for command in ['install','doctor','context','overlap','lint','next-id','update','smoke-prompt','plan-layout','score','reset','sync-meta','view']:
         s=sub.add_parser(command);s.add_argument('--repo',type=Path,required=True)
-        if command in {'install','context','overlap','lint','smoke-prompt','plan-layout','score'}:s.add_argument('--workstream')
-        if command in {'doctor','context','overlap','lint','smoke-prompt','plan-layout','score'}:s.add_argument('--config',type=Path,help='Explicit read-only config for migration/audit; paths still resolve within --repo')
+        if command in {'install','context','overlap','lint','smoke-prompt','plan-layout','score','sync-meta','view'}:s.add_argument('--workstream')
+        if command in {'doctor','context','overlap','lint','smoke-prompt','plan-layout','score','sync-meta','view'}:s.add_argument('--config',type=Path,help='Explicit read-only config for migration/audit; paths still resolve within --repo')
         if command=='install':
             s.add_argument('--agent',choices=[*AGENT_ROOTS,'both'],default='antigravity')
             s.add_argument('--with-router',action='store_true',help='Codex only: create missing root AGENTS.md or print a proposed snippet without merging existing files')
@@ -999,6 +1023,31 @@ def parser():
             s.add_argument('--input', action='append', default=[], metavar='REPO_PATH',
                            help='Additional source for Setup Project or Define Capability; read-only')
             s.add_argument('--reference',action='append',default=[]);s.add_argument('--full',action='store_true');s.add_argument('--format',choices=['markdown','json'],default='markdown')
+            s.add_argument('--plan',action='store_true',help='Build tiered Required/Conditional/Reference section plan')
+            s.add_argument('--inline-required',action='store_true',help='Inline deduplicated Required slices')
+            s.add_argument('--compact',action='store_true',help='Omit line-number prefixes in inline output')
+            s.add_argument('--budget',type=int,help='Token budget for Required slices; preserves P0 rules')
+            s.add_argument('--query',help='Natural-language topic query for impact/author context')
+        elif command=='sync-meta':
+            s.add_argument('--file',required=True,help='Repo-relative path to Epic Markdown file')
+            g=s.add_mutually_exclusive_group()
+            g.add_argument('--init',action='store_true',help='Initialize Metadata for a new Epic without Metadata')
+            g.add_argument('--check',action='store_true',help='Read-only drift report between body and Metadata')
+            g.add_argument('--update',action='store_true',help='Non-destructive Metadata sync preserving pins and state')
+            s.add_argument('--artifact-id',help='Artifact ID for --init')
+            s.add_argument('--parent',help='Parent Capability ID for --init')
+            s.add_argument('--kind',default='Epic',choices=['Epic','Capability'])
+            s.add_argument('--revision',help='Initial revision for --init')
+            s.add_argument('--apply',action='store_true',help='Write initialized/updated Metadata to file')
+        elif command=='view':
+            s.add_argument('--view',choices=['decision','spec','compiled','change'],default='decision')
+            s.add_argument('--target',help='Target Epic or Capability artifact ID')
+            s.add_argument('--file',help='Repo-relative path to target Markdown file')
+            s.add_argument('--before',help='Optional baseline Markdown file for modality/question diff')
+            s.add_argument('--before-repo',type=Path,help='Baseline repository root for --view change 5-bucket analysis')
+            s.add_argument('--ai-review',type=Path,help='Optional AI semantic review JSON file validated against project sources')
+            s.add_argument('--emit-review-packet',action='store_true',help='Emit structured JSON packet of paired Epic & upstream clauses for AI semantic review')
+            s.add_argument('--format',choices=['markdown','json','html'],default='markdown')
         elif command=='doctor':
             s.add_argument('--agent',choices=[*AGENT_ROOTS,'both'],help='Check selected adapters only; omitted preserves the legacy all-copy audit')
         elif command=='smoke-prompt':
@@ -1021,13 +1070,16 @@ def ensure_python(entry=None):
         # macOS GUI apps often start with /usr/bin/python3 and omit ~/.local/bin.
         if entry and not os.environ.get('CRM_KIT_REEXEC'):
             candidate = Path.home() / '.local/bin/python3'
-            if candidate.is_file() and os.access(candidate, os.X_OK) and not candidate.samefile(sys.executable):
-                probe = subprocess.run([str(candidate), '-I', '-B', '-c',
-                                        'import sys; sys.exit(sys.version_info < (3, 11))'])
-                if probe.returncode == 0:
-                    os.execve(str(candidate), [str(candidate), '-B', str(Path(entry).resolve()), *sys.argv[1:]],
-                              dict(os.environ, CRM_KIT_REEXEC='1'))
-        print('Python 3.11+ required. Invoke kit.py with a compatible interpreter.',file=sys.stderr);return 2
+            with contextlib.suppress(OSError):
+                if candidate.is_file() and os.access(candidate, os.X_OK) and not candidate.samefile(sys.executable):
+                    probe = subprocess.run([str(candidate), '-I', '-B', '-c',
+                                            'import sys; sys.exit(sys.version_info < (3, 11))'])
+                    if probe.returncode == 0:
+                        os.execve(str(candidate), [str(candidate), '-B', str(Path(entry).resolve()), *sys.argv[1:]],
+                                  dict(os.environ, CRM_KIT_REEXEC='1'))
+        if sys.version_info>=(3,9):
+            return 0
+        print('Python 3.9+ required. Invoke kit.py with a compatible interpreter.',file=sys.stderr);return 2
     return 0
 
 

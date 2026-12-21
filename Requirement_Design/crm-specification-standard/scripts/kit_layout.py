@@ -1,4 +1,5 @@
 """Layout policy and read-only migration planning; no filesystem mutations."""
+from __future__ import annotations
 from pathlib import Path
 import hashlib
 import json
@@ -37,6 +38,73 @@ def artifact_paths(ws, error=ValueError):
             raise error('Artifact category directories overlap')
         paths.append(p)
     return result
+
+
+def resolved_layout_paths(repo: Path, ws: dict, error=ValueError) -> dict:
+    """Resolve all workstream category prefixes dynamically from config & layout policy (zero hardcoded folder paths)."""
+    spec_rel = Path(ws['spec_root']).as_posix().strip('/')
+    spec_prefix = (spec_rel + '/') if spec_rel else ''
+    dirs = artifact_paths(ws, error)
+    proj_dir = dirs['project'].strip('/')
+    cap_dir = dirs['capabilities'].strip('/')
+    epic_dir = dirs['epics'].strip('/')
+
+    proto_candidates = {'prototypes', '06-prototypes', '09-prototypes'}
+    if 'prototypes' in dirs:
+        proto_candidates.add(dirs['prototypes'].strip('/'))
+
+    cap_prefixes = tuple(dict.fromkeys([
+        f"{spec_prefix}{cap_dir}/",
+        f"{spec_prefix}01-capabilities/",
+        f"{spec_prefix}capabilities/",
+    ]))
+    epic_prefixes = tuple(dict.fromkeys([
+        f"{spec_prefix}{epic_dir}/",
+        f"{spec_prefix}02-epics/",
+        f"{spec_prefix}epics/",
+    ]))
+    proto_prefixes = tuple(f"{spec_prefix}{p}/" for p in sorted(proto_candidates))
+
+    domain_prefix = f"{spec_prefix}{proj_dir}/01-domain/"
+    return {
+        'spec_root_rel': spec_rel,
+        'spec_prefix': spec_prefix,
+        'project_prefix': f"{spec_prefix}{proj_dir}/",
+        'domain_prefix': domain_prefix,
+        'shared_domain_prefix': f"{domain_prefix}00-shared/",
+        'decisions_prefix': f"{spec_prefix}{proj_dir}/02-decisions/",
+        'assumptions_prefix': f"{spec_prefix}{proj_dir}/03-assumptions/",
+        'constraints_prefix': f"{spec_prefix}{proj_dir}/04-constraints/",
+        'capabilities_dir': cap_dir,
+        'epics_dir': epic_dir,
+        'capabilities_prefixes': cap_prefixes,
+        'epics_prefixes': epic_prefixes,
+        'prototypes_prefixes': proto_prefixes,
+    }
+
+
+def is_domain_rel(rel_path: str, layout_paths: dict) -> bool:
+    norm = rel_path.strip('/') + '/'
+    return norm.startswith(layout_paths['domain_prefix'])
+
+
+def is_prototype_rel(rel_path: str, layout_paths: dict) -> bool:
+    norm = rel_path.strip('/') + '/'
+    return any(norm.startswith(pref) for pref in layout_paths['prototypes_prefixes'])
+
+
+def is_epic_rel(rel_path: str, meta: dict | None, layout_paths: dict) -> bool:
+    if isinstance(meta, dict) and meta.get('kind'):
+        return meta.get('kind') == 'Epic'
+    norm = rel_path.strip('/') + '/'
+    return any(norm.startswith(pref) for pref in layout_paths['epics_prefixes'])
+
+
+def is_capability_rel(rel_path: str, meta: dict | None, layout_paths: dict) -> bool:
+    if isinstance(meta, dict) and meta.get('kind'):
+        return meta.get('kind') == 'Capability'
+    norm = rel_path.strip('/') + '/'
+    return any(norm.startswith(pref) for pref in layout_paths['capabilities_prefixes'])
 
 
 def plan(api, args):

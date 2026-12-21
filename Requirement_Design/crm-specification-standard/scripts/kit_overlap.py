@@ -11,6 +11,45 @@ PAIRS = {'C01':'C05','C02':'C07','C05':'E04 E05 E06 E07','C06':'E01',
          'C07':'E14','C08':'E16','E03':'E04 E05 E06 E07 E10 E14','E05':'E06 E14',
          'E09':'E10 E14','E10':'E14'}
 SECTION = re.compile(r'^##\s+\**([CE]\d\d)\b')
+COVERS = re.compile(r'<!--\s*crm:covers\s+([CE0-9,\s]+?)\s*-->', re.I)
+
+
+def h2_section_map(body):
+    """Map line numbers of H2 headings to covered C/E catalog codes (prefix + optional <!-- crm:covers ... -->)."""
+    lines = list(visible(body))
+    by_line = {}
+    sections = {}
+    idx = 0
+    while idx < len(lines):
+        n, line = lines[idx]
+        if line.startswith('## '):
+            codes = []
+            m = SECTION.match(line)
+            if m:
+                codes.append(m.group(1))
+            look = idx + 1
+            while look < len(lines) and look <= idx + 4:
+                _, nxt = lines[look]
+                s = nxt.strip()
+                if not s:
+                    look += 1
+                    continue
+                cm = COVERS.search(s)
+                if cm:
+                    for tok in re.findall(r'\b[CE]\d\d\b', cm.group(1).upper()):
+                        if tok not in codes:
+                            codes.append(tok)
+                    look += 1
+                    continue
+                if s.startswith('<a '):
+                    look += 1
+                    continue
+                break
+            by_line[n] = codes
+            for c in codes:
+                sections.setdefault(c, n)
+        idx += 1
+    return sections, by_line
 
 
 def parents(meta):
@@ -52,7 +91,7 @@ def scope(docs, target, include_epics=False):
             continue
         if not m.get('revision'):
             gaps.append(dict(id=key, problem='missing revision'))
-        sections = {s.group(1):n for n,line in visible(body) if (s:=SECTION.match(line))}
+        sections, _ = h2_section_map(body)
         rows.append(dict(id=key,path=path,revision=m.get('revision'),sections=sections))
     return dict(documents=rows,gaps=gaps,guide=GUIDE,compare=PAIRS)
 
@@ -70,7 +109,9 @@ def visible(body):
             yield n,line
 
 
-def blocks(doc, body):
+def blocks(doc, body, dynamic_roles=None):
+    role_vocab = set(dynamic_roles or ()) | {'author', 'reviewer', 'approver'}
+    _, by_line = h2_section_map(body)
     section = heading = ''
     table = False
     for n,line in visible(body):
@@ -80,8 +121,8 @@ def blocks(doc, body):
         if header:
             continue
         if line.startswith('## '):
-            match = SECTION.match(line)
-            section = match[1] if match else ''
+            codes = by_line.get(n) or []
+            section = ','.join(codes) if codes else ''
         if line.startswith('#'):
             heading = line.lstrip('# *').rstrip('*')
             continue
@@ -100,22 +141,23 @@ def blocks(doc, body):
         for formula in re.findall(r'\b\w+\s*=\s*[^|,;。]{1,90}',expression):
             if re.search(r'[+*/×÷-]',formula):
                 keys.add(('formula',re.sub(r'\s+','',formula.casefold().rstrip('.'))))
-        # Only single-token identifier lists. Skip source rows, role rosters and prose fragments.
+        # Only single-token technical identifier lists. Skip source rows, dynamically discovered domain role rosters, and prose fragments.
         for group in re.findall(r'(?:\b[\w`-]+\s*[,;]\s*){2,}[\w`-]+',clean):
             fields = sorted(set(re.findall(r'\w+',group)))
-            roles = {'ba','business','fc','bul','gl','am','lead','qa','dev','tl','ams','pmo','ops','po','pm'}
-            if (len(fields)>=3 and not all(f.casefold() in roles for f in fields) and all(f.isascii() and not f.isdigit() for f in fields)
+            all_acronyms = all(f.isupper() and len(f) <= 5 for f in fields)
+            if (len(fields)>=3 and not all_acronyms and not all(f.casefold() in role_vocab for f in fields)
+                    and all(f.isascii() and not f.isdigit() for f in fields)
                     and any(not f.isupper() and (f[0].isupper() or '_' in f or f in raw.split('`')[1::2]) for f in fields)):
                 keys.add(('field-list',', '.join(sorted(f.casefold() for f in fields))))
         yield dict(id=doc['id'],path=doc['path'],line=n,section=section,
                    heading=heading,excerpt=raw[:210]),keys,set(words)
 
 
-def compare(docs, rows):
+def compare(docs, rows, dynamic_roles=None):
     groups = defaultdict(list)
     topics = defaultdict(list)
     for doc in rows:
-        for loc,keys,words in blocks(doc,docs[doc['path']][1]):
+        for loc,keys,words in blocks(doc,docs[doc['path']][1], dynamic_roles=dynamic_roles):
             for key in keys:
                 groups[key].append(loc)
             if len(words)>=10:

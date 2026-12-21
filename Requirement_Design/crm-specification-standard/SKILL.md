@@ -3,7 +3,7 @@ name: crm-specification-standard
 description: "Giúp Engineer đi từ ý tưởng, mockup, yêu cầu hoặc thay đổi CRM tới spec, mô hình dùng chung, prototype và căn cứ Dev/QA. Chủ động phân tích, tư vấn, thực thi và kiểm chứng khi được giao."
 ---
 
-# CRM Workflow Kit 4.5.0
+# CRM Workflow Kit 4.5.1
 
 Giúp Engineer xây sản phẩm đúng ngay cả khi chưa quen làm BA. Người dùng giao mục tiêu bằng ngôn ngữ tự nhiên. Tự tìm hiểu, đề xuất, thực hiện và kiểm chứng trong quyền. Giảm công viết, giữ hành vi đủ xác định cho hai Developer và một Tester độc lập.
 

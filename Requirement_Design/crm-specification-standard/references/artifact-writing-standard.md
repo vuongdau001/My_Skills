@@ -2,7 +2,7 @@
 
 Khi sửa nhỏ, đọc quy tắc chung và phần liên quan. Catalog là các chiều cần xem xét. Chỉ lưu nội dung phục vụ quyết định, triển khai, kiểm chứng và bảo trì. Cho phép kế thừa qua locator và bỏ heading rỗng trừ vị trí máy cần như E03. Giữ các hình minh họa hữu ích.
 
-ID: CRM-ARTIFACT-WRITING · CRM Workflow Kit 4.5.0 · 18/12/2026
+ID: CRM-ARTIFACT-WRITING · CRM Workflow Kit 4.5.1 · 20/12/2026
 
 Standard này áp dụng cho mọi artifact do kit soạn hoặc chỉnh sửa, ở mọi dự án và workstream. Người đọc phải tìm được nội dung chính, hiểu điều kiện/kết quả và biết việc cần làm tiếp. Standard điều chỉnh cách viết; nội dung bắt buộc, quyền và gate vẫn theo catalog/workflow tương ứng.
 
@@ -18,7 +18,10 @@ Markdown dùng chuẩn dưới đây. JSON/config/assessment/evidence giữ sche
 
 ## 1. Ngôn ngữ và thuật ngữ
 
-Viết câu tiếng Việt đầy đủ: ai làm gì, trong điều kiện nào, kết quả gì. Giữ tên domain/DDD/tech, role, state, field và source IDs khi cần chính xác; giải thích lần đầu nếu người nhận có thể chưa quen.
+Viết cấu trúc câu bằng tiếng Việt tự nhiên, đầy đủ chủ ngữ, điều kiện, thao tác và kết quả; đồng thời **giữ nguyên thuật ngữ Tiếng Anh chuẩn** cho `Bounded Context`, `Domain Object`, `Role`, `State` / `Enum`, `Field` / `Attribute`, cơ chế dùng chung (`Shared Mechanism`), chiều hạch toán – tích hợp và đơn vị đo chuyên ngành.
+
+- **Giải thích một lần tại điểm định nghĩa:** Dùng tiêu đề song ngữ (`# <English Term> — <Nghĩa tiếng Việt>`) hoặc cột giải thích tiếng Việt ở bảng định nghĩa đầu tiên. Từ các câu quy tắc, bất biến, nhãn liên kết, bảng quan hệ và sơ đồ Mermaid trở đi, dùng xuyên suốt thuật ngữ Tiếng Anh chuẩn (chỉ dùng danh từ tiếng Việt đời thường trong câu ví dụ kể chuyện như *"công ty X..."*, *"chị An..."*).
+- **Không dịch gượng Hán–Việt, không dịch sai nghĩa mã phân loại và không gọi một khái niệm bằng nhiều cụm tiếng Việt rời rạc:** Chỉ diễn đạt bằng tiếng Việt cho các cụm từ điều phối quy trình SDLC chung (bảng trên), tuyệt đối không dịch máy các thuật ngữ chuyên môn/hệ thống (bảng dưới).
 
 | Tránh dùng như câu ghi chú | Cách diễn đạt rõ hơn |
 |---|---|
@@ -29,7 +32,17 @@ Viết câu tiếng Việt đầy đủ: ai làm gì, trong điều kiện nào,
 | Canonical UI | Giao diện được chọn làm chuẩn |
 | Consumer | Chức năng hoặc nơi sử dụng dữ liệu/contract |
 
-Không dùng dấu `/`, `;` hoặc chuỗi từ tiếng Anh để thay nhiều mệnh đề. Không dịch/đổi hàng loạt Customer, Contact, Aggregate, Active, CURRENT, tên field hoặc ID nguồn. Viết tắt role không tự chứng minh quyền phê duyệt của một cá nhân.
+| Tránh dịch gượng hoặc lệch nghĩa chuyên môn | Thuật ngữ Tiếng Anh chuẩn phải giữ |
+|---|---|
+| ngoại bộ / nội bộ *(khi chỉ chiều thương mại, phân bổ, đơn giá, hạch toán)* | `External` / `Internal` *(chỉ dùng từ "nội bộ" cho ngữ cảnh sinh hoạt thông thường, không dùng cho chiều hạch toán)* |
+| bản chụp / bản chụp pháp lý | `Snapshot` *(giải thích một lần tại nơi định nghĩa gốc)* |
+| dấu vết kiểm toán / kiểm toán hệ thống | `Audit` / `Audit Log` *(nhật ký truy vết, tránh nhầm với kiểm toán tài chính)* |
+| thư điện tử / hệ thống thư nguồn / luồng bình luận nội bộ | `Email`, `Email Address`, `Mailbox`, `Conversation` (`Email Thread`), `Comment Thread` |
+| 12 tháng công / mỗi tháng công *(trong quy tắc, công thức)* | `Man-month` (`MM`), `Man-day` (`MD`), `Man-hour` (`MH`) *(chỉ ghi "tổng tháng công" ở cột giải thích bảng lần đầu)* |
+| hóa đơn chi phí *(dịch sai từ mã `Order Type = Expenditure`)* | Giữ nguyên mã phân loại gốc `Order Type = Expenditure` / `Internal` theo đúng nghĩa nghiệp vụ trong hệ thống |
+| Nhiều cách gọi rời rạc (*WO bổ sung / WO thủ công / WO tạo tay*) | Chốt một thuật ngữ Tiếng Anh chuẩn duy nhất (ví dụ `Additional WO` đặt cạnh `WO Sale`) |
+
+Không dùng dấu `/`, `;` hoặc chuỗi từ tiếng Anh để thay nhiều mệnh đề. Không dịch/đổi hàng loạt `Customer`, `Contact`, `Pipeline`, `Project Code`, `Contract`, `Payment`, `Invoice`, `Aggregate`, `Active`, `CURRENT`, tên field hoặc ID nguồn. Viết tắt role không tự chứng minh quyền phê duyệt của một cá nhân.
 
 <a id="business-and-sdlc-roles"></a>
 

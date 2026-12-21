@@ -1,6 +1,6 @@
 # Domain Knowledge · Kiến thức nghiệp vụ dùng chung
 
-ID: CRM-DOMAIN · CRM Workflow Kit 4.5.0 · 18/12/2026
+ID: CRM-DOMAIN · CRM Workflow Kit 4.5.1 · 20/12/2026
 
 ## Chọn nơi sở hữu trước khi viết
 
@@ -83,9 +83,12 @@ Khi review tổng thể, thực hiện đủ ba cấp dưới đây. Với thay 
 
 Cùng tên và cùng nghĩa thì dùng chung định nghĩa. Cùng tên nhưng khác nghĩa thì ghi rõ miền của từng nghĩa. Khác tên nhưng đã xác nhận cùng nghĩa thì chọn tên chuẩn và ghi tên tương đương tại nơi tra cứu nếu cần. Trạng thái và thuộc tính thường nằm trong khái niệm sở hữu. Khi gặp cách phiên âm bất thường, đối chiếu vai trò, chiều trao đổi và nguồn độc lập, hỏi lại khi chưa đủ căn cứ. Không tạo thêm miền hoặc hệ thống chỉ vì tên khác. README có thể dẫn đến từng nghĩa bằng câu hỏi phân biệt.
 
+- **Kiểm chứng code và schema trước khi gộp định danh gần nghĩa:** Khi giao tiếp nghiệp vụ dùng chung một từ cho nhiều mã hoặc thực thể (chẳng hạn gọi chung là "mã dự án"), phải đối chiếu schema DB, trạng thái vòng đời và payload tích hợp trước khi gộp thành `A / B`. Nếu hai định danh khác thời điểm xuất hiện hoặc khác phạm vi hệ thống nhận (ví dụ hồ sơ `Project Code (PC)`, khóa nội bộ `Project Code Key` có từ `Draft` không gửi ERP, và mã `MVV` dùng đối soát vận hành/hạch toán), bắt buộc tách thành các mục định danh riêng.
+- **Tập trung danh mục vai trò chuẩn:** Định nghĩa tập trung toàn bộ vai trò phân quyền hệ thống (`System Role`) và vị trí quan hệ trên từng hồ sơ (`Record Role`) tại một tài liệu dùng chung (`00-shared/identity-access.md#roles`). Các nhãn gọi gộp của quy trình cũ (như `TC-KT`) hoặc mã quyền kỹ thuật (`CRM_*`) chỉ ghi chú một lần để đối chiếu lịch sử/phân quyền, không dùng làm tên vai trò nghiệp vụ rải rác trong thân bài.
+
 ### Năm câu hỏi về dữ liệu
 
-Với mỗi dữ liệu xuyên miền, xác định nguồn cung cấp, bên quyết định ý nghĩa và giá trị chuẩn, bên có quyền sửa trên từng hồ sơ, bên sử dụng và mốc hiệu lực. Nguồn gợi ý ban đầu có thể khác nơi quản lý giá trị sau đó. Phân biệt giá trị hiện hành, bản chụp tại sự kiện và giá trị theo kỳ. Thử đổi nguồn sau khi hồ sơ được tạo rồi đọc lại kỳ cũ. Ghi điều chưa rõ nếu nguồn chưa xác định cách xử lý. Không suy ra cách lưu trữ.
+Với mỗi dữ liệu xuyên miền, xác định nguồn cung cấp, bên quyết định ý nghĩa và giá trị chuẩn, bên có quyền sửa trên từng hồ sơ, bên sử dụng và mốc hiệu lực. Nguồn gợi ý ban đầu có thể khác nơi quản lý giá trị sau đó. Phân biệt giá trị hiện hành (`Current Value`), giá trị chốt tại mốc sự kiện (`Snapshot`) và giá trị theo kỳ hiệu lực (`Effective-dated`). Thử đổi nguồn sau khi hồ sơ được tạo rồi đọc lại kỳ cũ. Ghi điều chưa rõ nếu nguồn chưa xác định cách xử lý. Không suy ra cách lưu trữ.
 
 ### Ảnh hưởng của vòng đời
 

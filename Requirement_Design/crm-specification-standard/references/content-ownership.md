@@ -41,3 +41,7 @@ Trước khi sửa, lưu mốc so sánh gồm cả thay đổi chưa commit. Sau
 ## Domain Knowledge
 
 Tra [quy ước Domain](domain-knowledge.md) trước khi định nghĩa hoặc dùng lại thuật ngữ. Mỗi concept có một nơi định nghĩa trong ngữ cảnh. Chỉ bên sử dụng dẫn đến concept.
+
+## Tổng hợp đa góc nhìn
+
+Mỗi quy định có một nơi sở hữu nhưng có thể được kết xuất thành góc nhìn `decision`, `spec`, `compiled` hoặc `change` theo [cơ chế đa góc nhìn](decision-driven-review.md#3-bốn-góc-nhìn-đọc-và-review-sinh-từ-một-nguồn-duy-nhất).

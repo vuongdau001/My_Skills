@@ -1,4 +1,4 @@
-# Bắt đầu với CRM Workflow Kit 4.5.0
+# Bắt đầu với CRM Workflow Kit 4.6.1
 
 Hãy nói mục tiêu bằng ngôn ngữ quen thuộc. AI tự chọn bước tiếp theo. Bạn có thể bắt đầu từ một câu, file, mockup hoặc chức năng đang chạy.
 
@@ -45,3 +45,7 @@ Xem [lệnh overlap và nâng cấp](UPGRADE-4.2.md), [quy tắc review](referen
 Xem [quy ước Domain](references/domain-knowledge.md) và [hướng dẫn nâng cấp](UPGRADE-4.5.md).
 
 Khi giao “review toàn bộ Domain”, yêu cầu kết quả ở ba cấp gồm từng khái niệm, trong miền và xuyên miền. Khi phát hành cho nhóm, xem [kiểm chứng gói](INSTALL.md). Chọn từng công cụ khi chạy doctor. Tùy chọn both dành cho Antigravity và Claude.
+
+## Context Engine và Decision Review 4.6
+
+Xem [chuẩn tự chủ và đa góc nhìn review](references/decision-driven-review.md) cùng [hướng dẫn nâng cấp](UPGRADE-4.6.md).

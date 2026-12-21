@@ -50,6 +50,7 @@ Kiểm hai chiều từ delta Epic đến Prototype và từ thay đổi Prototy
 - [Loại requirement, quy ước ID và truy vết](../references/requirement-types-identifiers-and-traceability.md)
 - [Q05 — Truy vết và quản lý phiên bản](../references/checks/traceability-and-versioning.md)
 - [Policy dự án: khai báo, phê duyệt và áp dụng vào gate](../references/project-policy-register.md)
+- [Change Review View năm nhóm tác động và truy vết ngược](../references/decision-driven-review.md)
 
 ## Outputs
 

@@ -1,7 +1,7 @@
 {
   "pack_id": "crm-specification-standard",
-  "version": "4.5.0",
-  "date": "2026-12-18",
+  "version": "4.6.1",
+  "date": "2026-12-20",
   "language": "vi",
   "scope": "Self-contained CRM workflow kit with deterministic local installation adapters; no automatic runtime discovery or external mutations",
   "entries": [
@@ -856,6 +856,18 @@
       "kind": "reference",
       "title": "Nâng cấp 4.5",
       "path": "UPGRADE-4.5.md"
+    },
+    {
+      "id": "CRM-DECISION-REVIEW",
+      "kind": "reference",
+      "title": "Tự chủ Mức 1–4, Thin Epic và Đa góc nhìn Duyệt Quyết định",
+      "path": "references/decision-driven-review.md"
+    },
+    {
+      "id": "CRM-UPGRADE-46",
+      "kind": "reference",
+      "title": "Nâng cấp 4.6",
+      "path": "UPGRADE-4.6.md"
     }
   ],
   "agents": [
@@ -1003,7 +1015,8 @@
         "references/capability-and-epic-writing-guide.md",
         "references/content-ownership.md",
         "references/domain-knowledge.md",
-        "references/domain-examples.md"
+        "references/domain-examples.md",
+        "references/decision-driven-review.md"
       ],
       "templates": [
         "assets/templates/epic-specification-template.md",
@@ -1090,7 +1103,8 @@
         "references/engineer-guide.md",
         "references/capability-and-epic-writing-guide.md",
         "references/content-ownership.md",
-        "references/domain-knowledge.md"
+        "references/domain-knowledge.md",
+        "references/decision-driven-review.md"
       ],
       "templates": [
         "assets/templates/requirements-review-record-template.md",
@@ -1223,7 +1237,8 @@
         "references/requirements-review-process-and-verdicts.md",
         "references/engineer-guide.md",
         "references/content-ownership.md",
-        "references/domain-knowledge.md"
+        "references/domain-knowledge.md",
+        "references/decision-driven-review.md"
       ],
       "templates": [
         "assets/templates/artifact-document-template.md"

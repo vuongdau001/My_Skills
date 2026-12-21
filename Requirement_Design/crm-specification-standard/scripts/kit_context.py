@@ -74,8 +74,15 @@ def navigation(api, repo, ws, target, purpose, focus, depth, overlap_scan=None):
 
     if overlap_scan is not None:
         tool = api['support']('overlap')
+        own_mod = api['support']('ownership')
+        layout_mod = api['support']('layout')
+        lpaths = layout_mod.resolved_layout_paths(repo, ws, api['KitError'])
+        dyn_roles = set()
+        for d_rel, (_, d_body) in docs.items():
+            if layout_mod.is_domain_rel(d_rel, lpaths):
+                dyn_roles.update(own_mod._extract_roles_from_domain_tables(d_body.splitlines()))
         plan = tool.scope(docs, target, overlap_scan)
-        return dict(**plan, issues=issues, candidates=tool.compare(docs, plan['documents']))
+        return dict(**plan, issues=issues, candidates=tool.compare(docs, plan['documents'], dynamic_roles=dyn_roles))
 
     def locate(key):
         paths = sorted(owners.get(key, ()))

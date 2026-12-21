@@ -6,22 +6,47 @@ LEGACY = 'legacy'
 ANCHOR = re.compile(r'#[^\s#]+')
 
 
+COVERS_E03 = re.compile(r'<!--\s*crm:covers\s+([CE0-9,\s]+?)\s*-->', re.I)
+
+
+def _find_e03_span(raw_visible):
+    lines = raw_visible.splitlines()
+    for i, line in enumerate(lines):
+        if not line.startswith('## '):
+            continue
+        has_e03 = bool(re.match(r'^##\s+\**E03\b', line))
+        if not has_e03:
+            for j in range(i + 1, min(len(lines), i + 5)):
+                s = lines[j].strip()
+                if not s or s.startswith('<a '):
+                    continue
+                cm = COVERS_E03.search(s)
+                if cm and 'E03' in re.findall(r'\b[CE]\d\d\b', cm.group(1).upper()):
+                    has_e03 = True
+                    break
+                if not cm:
+                    break
+        if has_e03:
+            end = next((k for k in range(i + 1, len(lines)) if lines[k].startswith('## ')), len(lines))
+            return i, end
+    return None, None
+
+
 def case_anchors(api, source):
     validator = api['load_validator']()
-    visible = validator.unfenced(source)
-    visible = re.sub(r'<!--.*?-->', lambda m: '\n' * m[0].count('\n'), visible, flags=re.S)
-    match = re.search(r'^## E03\b[^\n]*\n(.*?)(?=^## |\Z)', visible, re.M | re.S)
-    if not match:
+    raw_visible = validator.unfenced(source)
+    start, end = _find_e03_span(raw_visible)
+    if start is None:
         return set()
+    visible = re.sub(r'<!--.*?-->', lambda m: '\n' * m[0].count('\n'), raw_visible, flags=re.S)
+    lines = visible.splitlines()
+    e03_body = '\n'.join(lines[start + 1:end])
     _, all_explicit = validator.anchors(visible)
-    _, local_explicit = validator.anchors(match[1])
+    _, local_explicit = validator.anchors(e03_body)
     result = {'#' + validator.normalize_fragment(name) for name in local_explicit
               if all_explicit.count(name) == 1}
     # Compute slugs once over the whole document, so repeated headings outside
     # E03 cannot make a local slug accidentally bind to a different section.
-    lines = visible.splitlines()
-    start = next(i for i, line in enumerate(lines) if re.match(r'^## E03\b', line))
-    end = next((i for i in range(start + 1, len(lines)) if lines[i].startswith('## ')), len(lines))
     result.update('#' + slug for slug, _, line in validator.heading_anchors(source)
                   if start <= line < end)
     return result

@@ -59,6 +59,7 @@ Trước khi viết E08, đọc candidate Prototype/mockup đã có và tự kh�
 - [Danh mục nội dung và tiêu chí đặc tả Epic](../references/epic-specification-catalog.md)
 - [Mapping Epic với phép kiểm, mô hình và evidence](../references/catalog-check-model-mapping.md)
 - [Inventory, coverage, AC và truy vết](../references/coverage-inventories-and-traceability.md)
+- [Tự chủ Mức 1–4, Thin Epic và đồng bộ Metadata](../references/decision-driven-review.md)
 
 Chọn hình thức E01–E16 theo [CRM-VISUAL-REVIEW](../references/review-visualization-standard.md): diagram cho trình tự/quan hệ khó đọc; decision table, permission matrix và coverage matrix cho điều kiện/quyền/AC. Giữ source có thể tìm kiếm, locator và gap; không nhân bản shared model hoặc tự chọn kết quả để khép hình.
 

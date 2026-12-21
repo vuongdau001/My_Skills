@@ -1,4 +1,4 @@
-# Nâng cấp CRM Spec Kit 4.5.0 · CRM-UPGRADE-45
+# Nâng cấp CRM Spec Kit 4.5.1 · CRM-UPGRADE-45
 
 Giữ chín workflow, năm profile, schema và đường dẫn hiện có. Dự án chưa có Domain vẫn dùng được. Không cần chuyển dữ liệu hay cập nhật hàng loạt tài liệu.
 

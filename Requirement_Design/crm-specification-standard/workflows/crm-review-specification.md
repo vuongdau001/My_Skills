@@ -65,6 +65,7 @@ Khi review có actor, thẩm quyền hoặc Decision/Assumption/Constraint, đ�
 - [Quy trình review, evidence và điều kiện kết luận](../references/requirements-review-process-and-verdicts.md)
 - [Mapping Epic với phép kiểm, mô hình và evidence](../references/catalog-check-model-mapping.md)
 - [Inventory, coverage, AC và truy vết](../references/coverage-inventories-and-traceability.md)
+- [Decision View, kiểm tra leo thang trạng thái và chất lượng câu hỏi](../references/decision-driven-review.md)
 
 **Catalog theo target, chỉ đọc loại đang review:** [Capability C01–C08](../references/capability-specification-catalog.md), [Epic E01–E16](../references/epic-specification-catalog.md)  .
 

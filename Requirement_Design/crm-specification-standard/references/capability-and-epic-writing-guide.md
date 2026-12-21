@@ -51,3 +51,7 @@ Nếu thay đổi chỉ liên quan độ dài một trường của form, kiểm
 ## Kiểm tra nơi định nghĩa
 
 Áp dụng [ma trận phân cấp và bảo toàn](content-ownership.md). Xem [ví dụ Pipeline](../assets/examples/capability-to-epic/08-overlap.md).
+
+## Thin Epic và trình bày dễ đọc
+
+Chỉ mô tả hành vi đặc thù tại Epic, dẫn chiếu quy định chung và bảo toàn đủ bảy thuộc tính ngữ nghĩa (gồm cả nhãn đề xuất/điểm mở) theo [chuẩn Thin Epic](decision-driven-review.md#2-nguyên-tắc-thin-epic-và-bảy-thuộc-tính-bảo-toàn-ngữ-nghĩa). Ưu tiên bảng trạng thái ngắn gọn, không dồn đoạn văn dài và không dùng số dòng làm chỉ tiêu.
