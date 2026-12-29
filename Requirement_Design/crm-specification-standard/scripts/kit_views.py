@@ -2568,6 +2568,13 @@ def run(api, args):
     vkind = args.view
     fmt = getattr(args, 'format', 'markdown')
 
+    if vkind != 'test' and (getattr(args,'test_choices',None) or getattr(args,'test_restyle',False) or getattr(args, 'test_design', None) or getattr(args, 'test_run', None) or getattr(args, 'test_hub', None) or getattr(args, 'test_notes', False) or getattr(args, 'test_baseline', None)):
+        raise ValueError('--test-design and --test-run require --view test')
+    if vkind == 'test':
+        if args.file or not args.target or args.before or args.before_repo or args.ai_review or args.emit_review_packet:
+            raise ValueError('Use --target for test review, without other view inputs')
+        path = _resolve_doc_path(api, repo, ws, args.target, None)
+        return api['support']('test_review').run(api, args, repo, path, ws)
     if vkind == 'change':
         before_repo = args.before_repo.resolve() if getattr(args, 'before_repo', None) else None
         return render_change_review_view(api, repo, ws, before_repo=before_repo, fmt=fmt)

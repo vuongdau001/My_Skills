@@ -13,12 +13,12 @@ import kit
 
 def version(root):
     value = kit.read_json(root / 'reference-manifest.json')['version']
-    if not re.fullmatch(r'\d+\.\d+\.\d+', value):
+    if not re.fullmatch(r'\d+\.\d+\.\d+(?:-beta\.\d+)?', value):
         raise ValueError('Invalid version')
-    short = value.rsplit('.', 1)[0]
+    short = value.split('-')[0].rsplit('.', 1)[0]
     for name in ['CHANGELOG.md', 'START-HERE.md', 'INSTALL.md', 'UPGRADE-'+short+'.md']:
         heading = '\n'.join((root/name).read_text(encoding='utf-8').splitlines()[:3])
-        if re.findall(r'\b\d+\.\d+\.\d+\b', heading) != [value]:
+        if re.findall(r'\b\d+\.\d+\.\d+(?:-beta\.\d+)?\b', heading) != [value]:
             raise ValueError('Version mismatch: '+name)
     return value
 

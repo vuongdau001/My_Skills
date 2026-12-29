@@ -1,0 +1,237 @@
+{
+  "sha256": {
+    "467efe50d12187b55606d76c10d316a79251242e7dcf0e9eb39460ec157e830e": "3e78ef8cb4432c3a776e0eeac46b69f23629330d84a4f891f87ac3d78f5711da"
+  },
+  "display": {
+    "467efe50d12187b55606d76c10d316a79251242e7dcf0e9eb39460ec157e830e": {
+      "labels": {
+        "M01": [
+          "Quy tắc",
+          "Bảng quyết định",
+          "Phân vùng tương đương · so khớp đơn và nhiều mã"
+        ],
+        "M02": [
+          "Quy tắc",
+          "Bảng quyết định",
+          "Tổ hợp bộ lọc · phụ thuộc cha con"
+        ],
+        "M03": [
+          "Quy tắc",
+          "Bảng bàn giao",
+          "Kiểm tra hợp đồng điều hướng"
+        ],
+        "M04": [
+          "Phân quyền",
+          "Hai ma trận phạm vi",
+          "Phân hoạch vai trò × quan hệ phân công"
+        ],
+        "M05": [
+          "Phân quyền",
+          "Bảng quyết định truy cập",
+          "Kiểm thử âm · cô lập quyền đọc"
+        ],
+        "M06": [
+          "Phân quyền",
+          "Ma trận thao tác",
+          "Vai trò × trạng thái × hành động"
+        ],
+        "M07": [
+          "Trạng thái",
+          "Chuyển trạng thái",
+          "Chuỗi sự kiện · bất biến ngữ cảnh"
+        ],
+        "M08": [
+          "Trạng thái",
+          "Chuyển trạng thái",
+          "Phân hoạch lỗi toàn phần và cục bộ"
+        ],
+        "M09": [
+          "Dữ liệu",
+          "Biên phân trang",
+          "Giá trị biên · đối chiếu tập mã"
+        ],
+        "M10": [
+          "Dữ liệu",
+          "Tập hợp và nhóm",
+          "Đối soát tập mã duy nhất"
+        ],
+        "M11": [
+          "Dữ liệu",
+          "Bảng tính đối chứng",
+          "Tính độc lập · thay đổi một đầu vào"
+        ],
+        "M12": [
+          "Thời gian",
+          "Dòng thời gian",
+          "Đảo thứ tự phản hồi"
+        ],
+        "M13": [
+          "Thời gian",
+          "Dòng thời gian",
+          "Thay đổi xen kẽ giữa hai lần đọc"
+        ],
+        "M14": [
+          "Quan hệ",
+          "Đồ thị liên kết",
+          "Toàn vẹn tham chiếu · cô lập dữ liệu"
+        ],
+        "M15": [
+          "Quan hệ",
+          "Lịch sử phiên bản",
+          "Truy vết hiệu lực sau chuyển chặng"
+        ],
+        "M16": [
+          "Quan hệ",
+          "Ánh xạ dữ liệu",
+          "Đối soát trước và sau chuyển đổi"
+        ],
+        "M17": [
+          "Tác vụ",
+          "Kịch bản người dùng",
+          "Kiểm thử xuyên suốt theo vai trò"
+        ],
+        "M18": [
+          "Hiệu năng",
+          "Ma trận tải",
+          "Đo độ trễ và lỗi theo mức tải"
+        ],
+        "CL": [
+          "Rà trực tiếp",
+          "Checklist bổ trợ",
+          "Đối chiếu từng quy ước"
+        ]
+      },
+      "context": [
+        [
+          "E01-MAIN-C03",
+          "TC-026-087"
+        ],
+        [
+          "E05-BR244-C01",
+          "TC-026-085"
+        ],
+        [
+          "E08-PORT-C04",
+          "TC-026-085"
+        ],
+        [
+          "E14-AC324-C02",
+          "TC-026-085"
+        ],
+        [
+          "E08-PORT-C05",
+          "TC-026-033"
+        ]
+      ],
+      "examples": {
+        "M09": [
+          {
+            "tc": "TC-026-040",
+            "title": "Đối chứng · cỡ trang 20 · dấu — nghĩa là không có trang",
+            "headers": [
+              "N",
+              "Trang 1",
+              "Trang 2",
+              "Trang 3",
+              "Số trang",
+              "Số mã riêng biệt"
+            ],
+            "rows": [
+              [
+                19,
+                19,
+                "—",
+                "—",
+                1,
+                19
+              ],
+              [
+                20,
+                20,
+                "—",
+                "—",
+                1,
+                20
+              ],
+              [
+                21,
+                20,
+                1,
+                "—",
+                2,
+                21
+              ],
+              [
+                25,
+                20,
+                5,
+                "—",
+                2,
+                25
+              ],
+              [
+                40,
+                20,
+                20,
+                "—",
+                2,
+                40
+              ],
+              [
+                41,
+                20,
+                20,
+                1,
+                3,
+                41
+              ]
+            ]
+          }
+        ],
+        "M11": [
+          {
+            "tc": "TC-026-051",
+            "title": "Ví dụ tính độc lập · cùng tiền tệ",
+            "headers": [
+              "Hồ sơ",
+              "Amount",
+              "Win %",
+              "Tổng mở",
+              "Expected Value"
+            ],
+            "rows": [
+              [
+                "A · mở",
+                100,
+                "60%",
+                100,
+                60
+              ],
+              [
+                "B · mở",
+                200,
+                "25%",
+                200,
+                50
+              ],
+              [
+                "C · Cancel",
+                300,
+                "80%",
+                "Loại",
+                "Loại"
+              ],
+              [
+                "Tổng",
+                "—",
+                "—",
+                300,
+                110
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

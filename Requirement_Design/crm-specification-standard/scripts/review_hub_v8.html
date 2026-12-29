@@ -1,0 +1,2556 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM · Review Hub v8</title>
+  <style>
+    :root {
+      --background: #0b0f17;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --card: #131a26;
+      --card-border: #263245;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-4: #a855f7;
+    }
+    html.light {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --card: #ffffff;
+      --card-border: #cbd5e1;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-4: #7e22ce;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 24px;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; background: transparent; }
+    button, select, label { cursor: pointer; }
+    p, h1, h2, h3, ul, pre { margin: 0; }
+    ul { list-style: none; padding: 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    dialog { box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55); }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    .fmt-p { line-height: 1.55; }
+    .fmt-steps { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+    .fmt-step { display: flex; gap: 7px; align-items: flex-start; line-height: 1.55; }
+    .fmt-step-n { flex: 0 0 auto; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 999px; border: 1px solid var(--card-border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; color: var(--foreground); margin-top: 1px; }
+    .fmt-blocks { display: flex; flex-direction: column; gap: 6px; margin-top: 3px; }
+    .fmt-kv { display: flex; flex-wrap: wrap; gap: 3px 8px; align-items: flex-start; line-height: 1.55; }
+    .fmt-tag { flex: 0 0 auto; padding: 1px 6px; border-radius: 4px; border: 1px solid var(--card-border); font-size: 11px; font-weight: 700; color: var(--foreground); background: rgba(148, 163, 184, 0.08); }
+    .fmt-val { flex: 1 1 220px; min-width: 0; }
+    .fmt-substeps { margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .fmt-code { padding: 0 4px; border-radius: 4px; border: 1px solid var(--card-border); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--foreground); }
+    .max-w-\[1460px\] { max-width: 1460px; }
+    .max-w-\[144px\] { max-width: 144px; }
+    .max-w-\[95vw\] { max-width: 95vw; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+    .max-h-\[80vh\] { max-height: 80vh; }
+    .max-w-full { max-width: 100%; }
+    .max-w-4xl { max-width: 940px; }
+    .max-w-5xl { max-width: 1120px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mx-1 { margin-left: 4px; margin-right: 4px; }
+    .mx-3\.5 { margin-left: 14px; margin-right: 14px; }
+    .my-2 { margin-top: 8px; margin-bottom: 8px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-2\.5 { margin-bottom: 10px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mr-1 { margin-right: 4px; }
+    .ml-1 { margin-left: 4px; }
+    .mt-0\.5 { margin-top: 3px; }
+    .mt-1 { margin-top: 4px; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[165px\] { min-width: 165px; }
+    .min-w-\[170px\] { min-width: 170px; }
+    .min-w-\[920px\] { min-width: 940px; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .w-28 { width: 112px; }
+    .w-36 { width: 144px; }
+    .w-44 { width: 176px; }
+    .w-52 { width: 220px; }
+    .w-56 { width: 235px; }
+    .w-60 { width: 245px; }
+    .w-64 { width: 256px; }
+    .w-72 { width: 288px; }
+    .h-20 { height: 80px; }
+    .w-1\.5 { width: 6px; } .h-1\.5 { height: 6px; }
+    .w-2 { width: 8px; } .h-2 { height: 8px; }
+    .p-2 { padding: 8px; }
+    .p-2\.5 { padding: 10px; }
+    .p-3 { padding: 12px; }
+    .p-3\.5 { padding: 14px; }
+    .p-4 { padding: 16px; }
+    .p-6 { padding: 24px; }
+    .p-8 { padding: 32px; }
+    .px-1 { padding-left: 4px; padding-right: 4px; }
+    .px-1\.5 { padding-left: 6px; padding-right: 6px; }
+    .px-2 { padding-left: 8px; padding-right: 8px; }
+    .px-2\.5 { padding-left: 10px; padding-right: 10px; }
+    .px-3 { padding-left: 12px; padding-right: 12px; }
+    .px-3\.5 { padding-left: 14px; padding-right: 14px; }
+    .px-4 { padding-left: 16px; padding-right: 16px; }
+    .py-0\.5 { padding-top: 2px; padding-bottom: 2px; }
+    .py-1 { padding-top: 4px; padding-bottom: 4px; }
+    .py-1\.5 { padding-top: 6px; padding-bottom: 6px; }
+    .py-2 { padding-top: 8px; padding-bottom: 8px; }
+    .py-2\.5 { padding-top: 10px; padding-bottom: 10px; }
+    .pb-1 { padding-bottom: 4px; }
+    .pb-1\.5 { padding-bottom: 6px; }
+    .pb-2 { padding-bottom: 8px; }
+    .pb-2\.5 { padding-bottom: 10px; }
+    .pt-0\.5 { padding-top: 2px; }
+    .pt-1 { padding-top: 4px; }
+    .pt-1\.5 { padding-top: 6px; }
+    .pt-2 { padding-top: 8px; }
+    .pt-3 { padding-top: 12px; }
+    .pt-4 { padding-top: 16px; }
+    .pl-3 { padding-left: 12px; }
+    .space-y-1 > * + * { margin-top: 4px; }
+    .space-y-1\.5 > * + * { margin-top: 6px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-3\.5 > * + * { margin-top: 14px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .inline-block { display: inline-block; }
+    .block { display: block; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: 4px; }
+    .gap-1\.5 { gap: 6px; }
+    .gap-2 { gap: 8px; }
+    .gap-2\.5 { gap: 10px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .gap-x-4 { column-gap: 16px; }
+    .gap-y-1 { row-gap: 4px; }
+    .gap-x-12 { column-gap: 48px; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: minmax(0, 1fr); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .hidden { display: none; }
+    @media (min-width: 680px) {
+      .sm\:p-4 { padding: 16px; }
+      .sm\:p-5 { padding: 20px; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .sm\:col-span-2 { grid-column: span 2 / span 2; }
+      .sm\:col-span-3 { grid-column: span 3 / span 3; }
+      .sm\:col-span-4 { grid-column: span 4 / span 4; }
+      .sm\:justify-end { justify-content: flex-end; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:sticky { position: sticky; }
+      .lg\:top-3 { top: 12px; }
+    }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-0 { z-index: 0; }
+    .z-10 { z-index: 10; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .select-none { user-select: none; }
+    .shrink-0 { flex-shrink: 0; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .overflow-hidden { overflow: hidden; }
+    .object-cover { object-fit: cover; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .text-xs { font-size: 12.5px; }
+    .text-sm { font-size: 13.5px; }
+    .text-base { font-size: 16px; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wide { letter-spacing: 0.03em; }
+    .leading-snug { line-height: 1.4; }
+    .leading-relaxed { line-height: 1.55; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .align-top { vertical-align: top; }
+    .rounded { border-radius: 5px; }
+    .rounded-md { border-radius: 6px; }
+    .rounded-lg { border-radius: 9px; }
+    .rounded-xl { border-radius: 12px; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--card-border); }
+    .border-dashed { border-style: dashed; }
+    .border-b { border-bottom: 1px solid var(--card-border); }
+    .border-t { border-top: 1px solid var(--card-border); }
+    .border-l-4 { border-left: 4px solid var(--primary); }
+    .border-collapse { border-collapse: collapse; }
+    .divide-y > * + * { border-top: 1px solid var(--card-border); }
+    .bg-transparent { background: transparent; }
+    .bg-\[var\(--card\)\] { background: var(--card); }
+    .bg-\[var\(--primary\)\] { background: var(--primary); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .border-\[var\(--card-border\)\] { border-color: var(--card-border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .border-\[var\(--error\)\] { border-color: var(--error); }
+    .ring-1 { box-shadow: 0 0 0 1.5px var(--primary); }
+    .opacity-100 { opacity: 1; }
+    .opacity-25 { opacity: 0.24; }
+    .opacity-30 { opacity: 0.30; }
+    .opacity-35 { opacity: 0.35; }
+    .opacity-25:hover, .opacity-30:hover, .opacity-35:hover { opacity: 0.85; }
+    .transition-all, .transition-colors { transition: all 0.15s ease; }
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:bg-\[var\(--primary\)\]:hover { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    .hover\:text-\[var\(--primary-foreground\)\]:hover { color: var(--primary-foreground); }
+    .hover\:opacity-85:hover { opacity: 0.85; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:border-\[var\(--primary\)\]:focus { border-color: var(--primary); }
+    pre { white-space: pre; }
+    button.w-full { border: none; }
+  
+    .w-24 { width: 96px; }
+    .w-60 { width: 240px; }
+    .w-64 { width: 256px; }
+    .max-w-6xl { max-width: 1152px; }
+    .pl-5 { padding-left: 20px; }
+    .italic { font-style: italic; }
+    .space-y-0\.5 > * + * { margin-top: 2px; }
+    .mt-1\.5 { margin-top: 6px; }
+    .mr-1 { margin-right: 4px; }
+    .ml-1 { margin-left: 4px; }
+    .text-\[var\(--chart-2\,#06b6d4\)\] { color: var(--chart-2, #06b6d4); }
+    .border-\[var\(--chart-2\,#06b6d4\)\] { border-color: var(--chart-2, #06b6d4); }
+
+.mx{font-size:13px;line-height:1.55;background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:14px;margin:10px 0;overflow:hidden}
+.mx summary{cursor:pointer;font-weight:650}.mx small,.mxhint{color:var(--muted-foreground);font-size:12px}
+.mxnav{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.mxnav button,.mxlink{padding:4px 9px;border:1px solid var(--card-border);border-radius:7px;font-size:12px;cursor:pointer;color:var(--foreground)}
+.mxnav button:hover,.mxlink:hover,.mxnav .sel{background:var(--primary);color:var(--primary-foreground)}
+.mxtag{color:color-mix(in srgb,var(--primary) 64%,var(--foreground));font-weight:650;font-size:12px;line-height:1.5;display:block;margin:3px 0;white-space:normal}
+.mxscroll{overflow:auto;max-height:63vh;margin-top:8px}.mx table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;text-align:left}
+.mx td,.mx th{padding:9px 11px;border-bottom:1px solid var(--card-border);vertical-align:top;min-width:95px;max-width:360px;overflow-wrap:anywhere}
+.mx th{background:var(--background);position:sticky;top:0;z-index:1}
+.mx tr:hover td{background:color-mix(in srgb,var(--primary) 7%,transparent)}
+.mx .ask{color:var(--warning)}.mx b{font-weight:650}.mx .mxlink{white-space:nowrap;margin:2px}
+html{--pick:#79afff;--related:#45dbc6;--map-soft:#152947}
+html.light{--pick:#1e55c5;--related:#007865;--map-soft:#e7efff}
+#master-board [data-focus]{position:relative;transition:background-color .12s,border-color .12s,opacity .12s}
+#master-board [data-focus="picked"]{border-color:var(--pick);background:var(--map-soft);box-shadow:inset 4px 0 var(--pick),0 0 0 1px var(--pick);opacity:1}
+#master-board [data-focus="related"]{border-color:var(--related);box-shadow:inset 3px 0 var(--related);background:color-mix(in srgb,var(--related) 10%,var(--card));opacity:1}
+#master-board [data-focus="rest"]{opacity:.43;filter:saturate(.45)}
+#master-board [data-focus]:hover,#master-board [data-focus]:focus-visible{opacity:1;filter:none;outline:2px solid var(--pick);outline-offset:1px}
+#master-board [data-focus="picked"] button,#master-board [data-focus="related"] button{color:var(--foreground)}
+#master-board [data-focus="picked"] .mxtag{color:var(--pick)}
+#master-board [data-focus="related"] .mxtag{color:var(--related)}
+.maplegend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted-foreground);min-height:38px;margin-bottom:5px}
+.maplegend b{font-weight:650}.maplegend button{margin-left:auto;border:1px solid var(--pick);border-radius:6px;padding:4px 10px;color:var(--pick)}
+.maplegend .main{color:var(--pick)}.maplegend .rel{color:var(--related)}
+.maplegend i{display:inline-block;width:11px;height:11px;border:2px solid currentColor;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.maplegend .main i{background:var(--pick)}
+#master-board>div>div:first-child{min-height:34px;gap:6px}
+#master-board [data-focus]>div:first-child>span:first-child{white-space:normal;line-height:1.45}
+#master-board [data-focus="picked"]>div:first-child>span:first-child:before{content:'✓ ';color:var(--pick);font-weight:bold}
+#master-board [data-focus]>div:nth-child(2){flex-wrap:wrap}
+#master-board [data-focus] button{white-space:nowrap}
+#master-board [data-focus] .truncate.font-mono{min-width:0}
+#master-board [data-focus] .mxtag{font-weight:600}
+#master-board [data-focus="picked"] [class*="muted-foreground"],#master-board [data-focus="related"] [class*="muted-foreground"]{color:color-mix(in srgb,var(--foreground) 80%,var(--muted-foreground))}
+.mx th,.mx td{line-height:1.55}
+.mx .map-extra{border-top:1px solid var(--card-border);padding-top:12px;margin-top:12px}
+
+.trail{border:1px solid var(--card-border);border-radius:12px;padding:14px;font-size:13px;overflow-wrap:anywhere;line-height:1.55}
+.trail h3{font-size:15px;font-weight:700}.trail p,.trail details{margin:5px 0}.trail summary{cursor:pointer;color:var(--primary)}
+.trail-row{border-top:1px solid var(--card-border);margin-top:10px;padding-top:10px}
+.trail-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin:8px 0}
+.trail-pair>div{background:var(--background);padding:10px;border-radius:8px;min-width:0}
+[data-help]:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+</style>
+</head>
+<body>
+  <div class="max-w-[1460px] mx-auto" style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+    <button onclick="document.documentElement.classList.toggle('light')" class="px-2.5 py-1 rounded-md border text-xs">Đổi giao diện Sáng / Tối</button>
+  </div>
+  <div id="app" class="max-w-[1460px] mx-auto min-w-0"></div>
+  <dialog id="lightbox" class="p-3 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] max-w-[95vw] max-h-[92vh] overflow-y-auto">
+    <div class="flex items-center justify-between gap-4 pb-2 mb-2 border-b border-[var(--card-border)] text-xs">
+      <span id="lb-caption" class="font-mono font-semibold truncate"></span>
+      <button id="lb-close" class="px-2.5 py-1 rounded border border-[var(--card-border)] hover:border-[var(--primary)]">Đóng (Esc)</button>
+    </div>
+    <img id="lb-img" alt="Screenshot bằng chứng" class="max-w-full max-h-[80vh] rounded border border-[var(--card-border)] block mx-auto" />
+  </dialog>
+  <dialog id="journal" class="p-4 rounded-xl bg-[var(--card)] text-[var(--foreground)]" style="width:min(740px,95vw);max-height:88vh;border:1px solid var(--card-border)">
+    <div class="flex justify-between"><b>Sổ review · <span id="subject"></span></b><button id="close-notes">Đóng ×</button></div>
+    <p class="text-xs mt-2">Nhận xét và quyết định thử được xuất chung. Ý kiến nhập trùng chủ đề được giữ riêng để đối chiếu.</p>
+    <div class="space-y-2 mt-3"><input class="w-full p-2 rounded bg-[var(--background)]" placeholder="Người review" id="by">
+    <textarea rows="3" class="w-full p-2 rounded bg-[var(--background)]" id="message" placeholder="Căn cứ, phản ví dụ hoặc điều cần làm rõ"></textarea>
+    <div class="flex gap-2 flex-wrap"><button class="p-2 border rounded" id="add-note">Lưu nhận xét</button><button class="p-2 border rounded" id="export-book">Xuất JSON</button><button class="p-2 border rounded" id="import-book">Nhập JSON</button><input hidden type="file" accept=".json" id="read-book"></div>
+    <div id="book-status" role="status"></div><div id="notes" class="text-xs space-y-2"></div></div>
+  </dialog>
+  <dialog id="runs-dialog" class="p-4 sm:p-5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] max-w-5xl w-full max-h-[90vh] overflow-y-auto">
+    <div id="runs-dialog-body"></div>
+  </dialog>
+  <dialog id="ba-dialog" class="p-4 sm:p-5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)] max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+    <div id="ba-dialog-body"></div>
+  </dialog>
+  <script>
+const DATA = /*V8_DATA*/;
+    document.title = DATA.epicId + " · Review Hub v8";
+    const IMG_BASE = DATA.imageBase || "screenshots/";
+    const LS_DECISIONS = 'crm_v8_' + DATA.epicId + '_' + DATA.designHash;
+
+    const verdictGuide = {
+      ALL:'Tất cả ca trong phạm vi đã chọn, kể cả ca chưa chạy.',
+      PASS:'Đạt theo lượt đang xem. Tất cả phép kiểm đạt và không còn quyết định chi phối.',
+      FAIL:'Có ít nhất một phép kiểm trái với kỳ vọng đã xác định. Mở ca để xem bằng chứng.',
+      PARTIAL:'Đã đạt một phần, còn phép kiểm chưa kết luận và không có FAIL. Lượt cũ có thể chỉ gồm BLOCK và E16.',
+      PENDING_E16:'Chờ BA chốt điều kiện hoặc kết quả kỳ vọng. Chọn thử phương án không đồng nghĩa phê duyệt.',
+      BLOCKED:'Thiếu điều kiện thực hiện như quyền, dữ liệu hoặc môi trường. Xem lý do chặn từng phép kiểm.',
+      INSUFFICIENT_EVIDENCE:'Đã quan sát nhưng chưa đủ bằng chứng để xác nhận đúng hoặc sai.',
+      SPEC_OR_UI_DRIFT:'Cảnh báo chênh lệch cần xác minh, có thể trùng kết quả khác. Lượt cũ giữ nguyên nhãn DRIFT gốc.',
+      NOT_RUN:'Chưa thực hiện kịch bản theo thiết kế hoặc chưa có lượt chạy.',
+      UNTESTED:'Chưa ghi nhận lượt chạy.'
+    };
+    function matchesVerdict(tid,key,scope=state.resultScope){
+      if(key==='ALL')return true;
+      const r=getActiveResult(tid), subs=r.subChecks||[];
+      if(key==='SPEC_OR_UI_DRIFT' && subs.some(s=>s.drift))return true;
+      const match=v=>v===key || (key==='NOT_RUN' && v==='UNTESTED');
+      return scope==='check' && subs.length ? subs.some(s=>match(s.verdict)) : match(r.verdict);
+    }
+    function verificationBadge(s) {
+      const v = s && s.verification;
+      if (!v) return '';
+      if (v.needsHumanReview) {
+        return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs">👁 Chờ xác minh độc lập${v.structuredMatched ? ' · Khớp JSON' : ''}</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] font-mono text-xs">🔎 Khớp cấu trúc · Chờ duyệt</span>`;
+    }
+    function decisionTrail(tc,r){
+      const list=r.runId?r.subChecks||[]:tc.requiredSubChecks||[];
+      return `<section class="trail"><h3>Kiểm chứng kết luận · ${esc(r.runId||'Chưa chạy')}</h3>
+        ${r.stale?'<strong>Thiết kế cũ · chỉ đọc lịch sử, chưa xác nhận theo thiết kế hiện tại.</strong>':''}
+        <p><b>1 · Kiểm tra gì?</b> ${esc(r.originalScenario||tc.scenario)} · ${esc(r.plannedData||tc.setupShort)}</p>
+        <p><b>2 · Căn cứ</b> ${esc(DATA.epicId)} · nguồn ${esc((r.sourceHash||DATA.sourceHash||'').slice(0,12))} · thiết kế ${esc((r.designHash||DATA.designHash||'').slice(0,12))}</p>
+        ${list.map(s=>{
+          const ob=DATA.obligations[s.obligationId], old=r.originalChecks?.find(x=>x.id===s.id);
+          const refs=old?.lines||Object.fromEntries((ob?.clauseIds||[]).map(k=>[k,DATA.clauses[k]?.text]));
+          const expected=old?.expected||s.expected||ob?.expected||'Xem hồ sơ gốc';
+          const a=s.actual, v=s.verdict||'NOT_RUN';
+          const why=s.reason||s.reviewReason||(r.runId?'Lượt cũ chưa tách lý do. Đọc ghi chú và kiểm lại bằng chứng.':'Chưa có kết quả để đối chiếu.');
+          const next=s.nextStep||s.blocker||(ob?.pending?'Chốt '+ob.question+' trước khi kết luận.':'Thu thập bằng chứng '+(s.proof?.layers||[]).join(' + ')+' theo điều kiện của ca.');
+          return `<div class="trail-row"><b>${esc(s.id)} · ${esc(s.target)}</b> ${verdictPill(v,true)} ${verificationBadge(s)}
+            <details><summary>Điều khoản gốc · ${esc(Object.keys(refs).join(', '))}</summary>${Object.entries(refs).map(([k,x])=>`<p>${esc(k)} · ${esc(x)}</p>`).join('')}</details>
+            <div class="trail-pair"><div><b>3 · Kỳ vọng</b><p>${esc(expected)}</p></div>
+            <div><b>4 · Thực tế</b>${a?`<p>${esc(a.layers.join(' + '))} · ${esc(a.data)} · ${esc(a.steps)}</p><p>${esc(a.observed)}</p>${Object.entries(a.byLayer||{}).map(([k,x])=>`<p>${esc(k)} · ${esc(x)}</p>`).join('')}${['inputs','outputs'].map(k=>Object.entries(a[k]||{}).map(([n,x])=>`<p>${esc(n)} = ${esc(String(x))}</p>`).join('')).join('')}`:fmtRichText(s.note||'Chưa có quan sát.')}
+            ${s.evidence?`<details><summary>Nguồn bằng chứng</summary>${esc(s.evidence)} · ${esc(s.evidenceHash||'')}${(s.verification?.locator||s.locator||a?.locator)?` · vị trí <code>${esc(s.verification?.locator||s.locator||a?.locator)}</code>`:''} ${esc(s.image?.name||'')}</details>`:''}</div></div>
+            ${(s.comparison||[]).map(x=>`<p><b>${esc(x.key)}</b> · kỳ vọng ${esc(String(x.expected))} · đo được ${esc(String(x.observed))} · ${x.matches?'Khớp':'Khác'}</p>`).join('')}
+            <p><b>5 · Vì sao?</b> ${esc(why)}</p>
+            ${s.drift?`<p style="color:var(--warning)">⚑ DRIFT · ${esc(s.drift.expected)} ↔ ${esc(s.drift.observed)}</p>`:''}
+            <p><b>6 · Cần làm tiếp</b> ${esc(next)}</p></div>`;
+        }).join('')}</section>`;
+    }
+
+    const VERDICT_META = {
+      PASS:             { label: "PASS (Đạt)",         short: "PASS",    color: "var(--success)",          bg: "rgba(34,197,94,0.14)" },
+      PARTIAL:          { label: "PARTIAL (1 phần)",   short: "PARTIAL", color: "var(--chart-2, #06b6d4)", bg: "rgba(6,182,212,0.14)" },
+      FAIL:             { label: "FAIL (Bug)",         short: "FAIL",    color: "var(--error)",            bg: "rgba(239,68,68,0.14)" },
+      SPEC_OR_UI_DRIFT: { label: "DRIFT (Cần xác minh)",  short: "DRIFT",   color: "var(--chart-4, #a855f7)", bg: "rgba(168,85,247,0.14)" },
+      PENDING_E16:      { label: "E16 (Chờ chốt)",     short: "E16",     color: "var(--warning)",          bg: "rgba(245,158,11,0.14)" },
+      BLOCKED:          { label: "BLOCK (Thiếu ĐK)",   short: "BLOCK",   color: "var(--muted-foreground)", bg: "rgba(148,163,184,0.14)" },
+      NOT_RUN: {label:'Chưa chạy',short:'Chưa chạy',color:'var(--muted-foreground)',bg:'rgba(148,163,184,.15)'},
+      INSUFFICIENT_EVIDENCE: {label:'Thiếu bằng chứng',short:'Thiếu bằng chứng',color:'var(--warning)',bg:'rgba(245,158,11,.12)'},
+      UNTESTED:         { label: "CHƯA CHẠY",          short: "CHƯA",    color: "var(--card-border)",      bg: "transparent" }
+    };
+
+    const VERDICT_ORDER = ['FAIL', 'PARTIAL', 'SPEC_OR_UI_DRIFT', 'PENDING_E16', 'BLOCKED', 'INSUFFICIENT_EVIDENCE', 'NOT_RUN', 'PASS'];
+
+    const VIEW_LABELS = {
+      master: 'Sơ đồ 3 Tầng',
+      triage: 'Gom nhóm Vấn đề',
+      table:  'Bảng Danh sách'
+    };
+
+    const MODE_LABELS = { unknown:"Chưa phân loại",
+      read_ui_api: "Chỉ đọc UI/API",
+      cdp_fault: "Giả lập lỗi mạng (CDP)",
+      mutate_or_2sess: "Cần ghi / 2 phiên",
+      backend_or_gov: "Hạ tầng / Tài liệu"
+    };
+    const ACCOUNT_LABELS = { unknown:"Chưa phân loại",
+      any_reader: "1 tài khoản đọc",
+      scoped_pair: "Cặp tài khoản phân quyền",
+      specific_role: "Đúng Role nghiệp vụ"
+    };
+    const DATA_LABELS = { unknown:"Chưa phân loại",
+      live_query: "Tự dò trên DB sống",
+      seeded_fixture: "Cần Seed dữ liệu"
+    };
+
+    const CLUSTER_META = {
+      search: 'Tìm & Lọc',
+      auth:   'Quyền & Nút',
+      fin:    'Summary & Tiền',
+      link:   'Liên kết & Lịch sử',
+      async:  'Lỗi, Tải & NFR'
+    };
+    const CLUSTER_ORDER = [...new Set(Object.values(DATA.models).map(m=>m.cluster))]; CLUSTER_META.general='Chung';
+
+    function loadJson(key, fallback) {
+      try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+      catch (_) { return fallback; }
+    }
+
+    let state = {
+      baseView: 'master',
+      view: 'master',
+      showOverlay: true,
+      // Cross-cutting filters:
+      verdictFilter: 'ALL', resultScope:'case',
+      scopeFilter: 'ALL',
+      profileFilter: 'ALL',
+      runFilter: 'ALL',            // 'ALL' | 'LIVE_EXEC_DELTA_LATEST' | 'LIVE_EXEC_DELTA_ANY' | 'MULTI_LIVE_RUN' | 'EVIDENCE_REAUDIT' | 'DESIGN_CHANGED' | 'LINEAGE_CHANGED' | <runId>
+      runViewMode: 'snapshot',     // 'snapshot' | 'latest' (applies when runFilter starts with 'RUN-')
+      excludeReaudit: false,       // Exclude EVIDENCE_REAUDIT runs -> pure live CRM execution view!
+      query: '',
+      // Epic clause audit state:
+      clauseFilter: 'ALL',         // 'ALL' | 'DIRECT' | 'CONTEXT' | 'MISSING_NORMATIVE' | 'NON_NORMATIVE'
+      focusClauseId: null,
+      expandedClauseCtx: {},       // Expand +N NC chips per clause
+      expandAllClauseCtx: false,   // Expand all +N NC chips in current Epic section
+      // Interaction state:
+      selected: null,
+      expandedModels: {},
+      expandAllTcs: false,
+      detailId: null,
+      detailModelFilter: 'ALL',
+      focusObligationId: null,
+      focusQuestionId: null,
+      baDecisions: loadJson(LS_DECISIONS, { questions: {}, drifts: {} }),
+      toast: ''
+    };
+
+    const appEl = document.getElementById('app');
+
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function fmtTime(iso) { return iso ? String(iso).replace('T', ' ').slice(0, 19) : '—'; }
+    function showToast(msg) {
+      state.toast = msg; render();
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { state.toast = ''; render(); }, 3000);
+    }
+
+    function isSpecificRunSelected() {
+      return Boolean(Object.hasOwn(DATA.snapshotsByRun,state.runFilter));
+    }
+
+    function isSnapshotModeActive() {
+      return isSpecificRunSelected() && state.runViewMode === 'snapshot';
+    }
+
+    const EMPTY_REC = {
+      runId: null, executedAt: '', attemptNo: 0, liveAttemptNo: 0,
+      runSourceKind: 'NONE', evidenceLevel: 'none',
+      requiredSubCheckCount: 0, providedSubCheckCount: 0,
+      envLabel: '', runnerName: '', runnerMode: '', runnerType: '',
+      verdict: 'UNTESTED', caseRevision: '', caseSpecSha256: '',
+      transitionType: 'INITIAL', designChanged: false, verdictChanged: false,
+      previousVerdict: null, previousRevision: null, previousSpecSha256: null,
+      selectedData: '', observed: '', bugRef: '', evidenceRef: '', screenshots: [], subChecks: []
+    };
+
+    function getTcRunInfo(tid) {
+      return (DATA.tcRuns && DATA.tcRuns[tid]) || {
+        runCount: 0, liveRunCount: 0, reauditCount: 0,
+        latest: EMPTY_REC, latestLiveOnly: EMPTY_REC,
+        previousRuns: [], previousLiveRuns: [],
+        transitionType: 'INITIAL', liveTransitionType: 'INITIAL',
+        designChangedLatest: false, verdictChangedLatest: false,
+        hasAnyDesignChange: false, hasAnyVerdictChange: false,
+        hasLatestLiveExecDelta: false, hasAnyLiveExecDelta: false, hasEvidenceReaudit: false
+      };
+    }
+
+    // Active result respects BOTH Run Snapshot mode AND Exclude Log Re-Audit mode!
+    function getActiveResult(tid) {
+      if (isSnapshotModeActive()) {
+        const snap = DATA.snapshotsByRun && DATA.snapshotsByRun[state.runFilter];
+        if (snap && snap.results && snap.results[tid]) {
+          return snap.results[tid];
+        }
+        return EMPTY_REC;
+      }
+      const info = getTcRunInfo(tid);
+      if (state.excludeReaudit) {
+        return info.latestLiveOnly || EMPTY_REC;
+      }
+      return info.latest || EMPTY_REC;
+    }
+
+    function formatShortIdList(tcIds) {
+      if (!tcIds || tcIds.length === 0) return '—';
+      const nums = tcIds.map(t => t.replace(/^TC-\d+-/, ''));
+      if (nums.length <= 5) return nums.join(', ');
+      return nums.slice(0, 5).join(', ') + ` +${nums.length - 5}`;
+    }
+
+    function fmtInline(str) {
+      return esc(str == null ? '' : String(str)).replace(/`([^`\n]+)`/g, (_, code) => `<code class="fmt-code">${code}</code>`);
+    }
+
+    function fmtStepSequence(str) {
+      const s = String(str == null ? '' : str).trim();
+      if (!s) return '';
+      const parts = s.split(/\s*(?:→|\n)\s*(?=(?:\(\d+\)|\d+[.)])\s+)/).map(p => p.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        return `<ol class="fmt-substeps">${parts.map((p, idx) => {
+          const body = p.replace(/^(?:\(\d+\)|\d+[.)])\s*/, '');
+          return `<li class="fmt-step"><span class="fmt-step-n">${idx + 1}</span><span>${fmtInline(body)}</span></li>`;
+        }).join('')}</ol>`;
+      }
+      const lines = s.split(/\n+/).map(l => l.trim()).filter(Boolean);
+      return `<div class="fmt-p">${lines.map(fmtInline).join('<br>')}</div>`;
+    }
+
+    function fmtSteps(lines) {
+      const raw = Array.isArray(lines) ? lines : (lines == null ? [] : [String(lines)]);
+      const items = [];
+      for (const entry of raw) {
+        for (const sub of String(entry == null ? '' : entry).split(/\n+/)) {
+          const t = sub.trim();
+          if (!t) continue;
+          const inlineSplit = t.split(/\s*(?:→)\s*(?=(?:\(\d+\)|\d+[.)])\s+)/).map(p => p.trim()).filter(Boolean);
+          if (inlineSplit.length >= 2) items.push(...inlineSplit);
+          else items.push(t);
+        }
+      }
+      if (items.length === 0) return '—';
+      if (items.length === 1) return `<div class="fmt-p">${fmtInline(items[0])}</div>`;
+      return `<ol class="fmt-steps">${items.map((s, i) => {
+        const body = s.replace(/^(?:\(\d+\)|\d+[.)]|[-•])\s*/, '');
+        return `<li class="fmt-step"><span class="fmt-step-n">${i + 1}</span><span>${fmtInline(body)}</span></li>`;
+      }).join('')}</ol>`;
+    }
+
+    function fmtRichText(text) {
+      const s = String(text == null ? '' : text).trim();
+      if (!s) return '';
+      if (!/(?:^|\n|\s*\|\s*|\s*·\s*)\[[^\]\n]{1,32}\]\s*/.test(s)) {
+        return fmtStepSequence(s);
+      }
+      const segs = s.split(/(?:^|\n|\s*\|\s*|\s*·\s*)(?=\[[^\]\n]{1,32}\]\s*)/).map(x => x.trim()).filter(Boolean);
+      if (segs.length <= 1 && !/^\[[^\]\n]{1,32}\]\s*/.test(segs[0] || '')) {
+        return fmtStepSequence(s);
+      }
+      return `<div class="fmt-blocks">${segs.map(seg => {
+        const m = seg.match(/^\[([^\]\n]{1,32})\]\s*([\s\S]*)$/);
+        if (!m) return `<div class="fmt-p">${fmtStepSequence(seg)}</div>`;
+        return `<div class="fmt-kv"><span class="fmt-tag">${esc(m[1].trim())}</span><div class="fmt-val">${fmtStepSequence(m[2])}</div></div>`;
+      }).join('')}</div>`;
+    }
+
+    function saveBaDecisions() { try { localStorage.setItem(LS_DECISIONS, JSON.stringify(state.baDecisions)); } catch (_) {} }
+    function countBaEdits() {
+      const qCnt = Object.values(state.baDecisions.questions || {}).filter(x => x && x.choice).length;
+      const dCnt = Object.values(state.baDecisions.drifts || {}).filter(x => x && x.action).length;
+      return qCnt + dCnt;
+    }
+
+    // - retestTcs: TCs requiring re-verification
+    // - lockedExpectedByTc: exact expected changes per TC
+    // - newTcGaps: explicit missing-TC coverage gaps triggered by chosen options
+    function decisionLabel({questionId, optionId}) {
+      if (!questionId || optionId === questionId || optionId.startsWith(questionId + '-') ||
+          optionId.startsWith(questionId + '#')) return optionId;
+      return `${questionId} · ${optionId}`;
+    }
+    function computeBaImpactSummary(questionsMap) {
+      const qMap = questionsMap || (state.baDecisions.questions || {});
+      const retestSet = new Set();
+      const lockedExpectedByTc = {};
+      const newTcGaps = [];
+      const chosenCount = { total: 0 };
+
+      DATA.openQuestions.forEach(q => {
+        const dec = qMap[q.id];
+        if (!dec || !dec.choice) return;
+        const opt = (q.options || []).find(o => o.id === dec.choice);
+        if (!opt) return;
+        chosenCount.total += 1;
+        (q.retestTcs || []).forEach(tid => retestSet.add(tid));
+        (opt.expectedChanges || []).forEach(ec => {
+          retestSet.add(ec.tcId);
+          (lockedExpectedByTc[ec.tcId] = lockedExpectedByTc[ec.tcId] || []).push({
+            mode: ec.mode || 'check', questionId: q.id,
+            questionTitle: q.title,
+            optionId: opt.id,
+            optionLabel: opt.label,
+            lockedExpected: ec.lockedExpected
+          });
+        });
+        if (opt.newTcGap) {
+          newTcGaps.push({
+            questionId: q.id,
+            questionTitle: q.title,
+            optionId: opt.id,
+            optionLabel: opt.label,
+            gapText: opt.newTcGap
+          });
+        }
+      });
+
+      const skipped = [], added = [], replaced = [];
+      for(const [tid,changes] of Object.entries(lockedExpectedByTc)){
+        const skip=changes.filter(x=>x.mode==='skip');
+        if(skip.length){skipped.push(tid);retestSet.delete(tid);lockedExpectedByTc[tid]=skip;}
+        else if(changes.some(x=>x.mode==='add')) added.push(tid);
+        else if(changes.some(x=>x.mode==='replace')) replaced.push(tid);
+      }
+      const warnings=(DATA.audit?.incompatible||[]).filter(r=>Object.entries(r.when).every(([q,v])=>qMap[q]?.choice===v)).map(r=>r.message);
+      const retestTcs = Array.from(retestSet).sort((a, b) => Number(a.split('-')[2]) - Number(b.split('-')[2]));
+      return { skipped,added,replaced,warnings,chosenTotal: chosenCount.total, retestTcs, lockedExpectedByTc, newTcGaps };
+    }
+
+    function computeRetestRequiredTcs(questionsMap) {
+      return computeBaImpactSummary(questionsMap).retestTcs;
+    }
+
+    function hasActiveFilter() {
+      return state.verdictFilter !== 'ALL' ||
+        state.scopeFilter !== 'ALL' ||
+        state.profileFilter !== 'ALL' ||
+        state.runFilter !== 'ALL' ||
+        state.excludeReaudit ||
+        state.query.trim() !== '';
+    }
+
+    function clearAllFilters() {
+      state.verdictFilter = 'ALL';
+      state.resultScope='case';
+      state.scopeFilter = 'ALL';
+      state.profileFilter = 'ALL';
+      state.runFilter = 'ALL';
+      state.runViewMode = 'snapshot';
+      state.excludeReaudit = false;
+      state.query = '';
+      state.selected = null;
+    }
+
+    const CAT=Object.fromEntries(DATA.modelsOrder.map(k=>{const m=DATA.models[k];return [k,[m.category||m.kind,m.kind,m.technique||m.kind]]}));
+const groups=[...new Set(Object.values(CAT).map(r=>r[0]))];
+function grid(cols,rows){
+ return `<div class="mxscroll"><table><thead><tr>${cols.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
+}
+function assigned(m){return [...new Set(m.tcs.flatMap(t=>DATA.tcs[t].obligationIds))]}
+function catalog(){
+ if(!DATA.modelsOrder.length){const ac=acMap();return ac?`<section class="mx">${ac}</section>`:''}const mids=DATA.modelsOrder,items=g=>mids.filter(id=>CAT[id][0]===g);
+ const groupsList=groups.map(g=>`<button class="${state.scopeFilter==='CAT:'+g?'sel':''}" data-mx="${esc(g)}">${esc(g)} · ${items(g).length}</button>`).join('');
+ return `<section class="mx"><b>Chọn nhóm mô hình</b>　<small>${mids.filter(k=>!DATA.models[k].checklist).length} mô hình ${mids.some(k=>DATA.models[k].checklist)?' + '+mids.filter(k=>DATA.models[k].checklist).length+' checklist':''} · Bấm tên nhóm để lọc cả ba tầng</small>
+ <div class="mxnav"><button data-mx="" class="${state.scopeFilter==='ALL'?'sel':''}">Tất cả nhóm</button>${groupsList}</div>
+ <details id="mxindex"><summary>Tra cứu kỹ thuật, phạm vi và nghĩa vụ của toàn bộ mô hình</summary>
+ <small>Đếm nghĩa vụ duy nhất trong từng mô hình. Một nghĩa vụ có thể được kiểm ở nhiều nơi. Có ca liên kết chưa chứng minh đã chạy đạt.</small>
+ ${grid(['Nhóm','Mô hình › mở chi tiết','Loại','Kỹ thuật','Phần EPIC trực tiếp','Ca','Nghĩa vụ có ca','Chờ chốt'],groups.flatMap(g=>items(g).map(id=>{
+ const m=DATA.models[id],o=assigned(m);
+ return [esc(g),modelChip(id),esc(CAT[id][1]),esc(CAT[id][2]),[...new Set(m.tcs.flatMap(t=>DATA.tcs[t].directSections||[]))].sort().map(s=>`<button class="mxlink" data-jump-epic="${esc(s)}">${esc(s)}</button>`).join(''),m.tcs.length,o.length,o.filter(k=>DATA.obligations[k]?.pending).length]})))}</details>${acMap()}</section>`
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mx]');if(b){const el=document.getElementById('f-scope');el.value=b.dataset.mx?'CAT:'+b.dataset.mx:'ALL';el.dispatchEvent(new Event('change'))}});
+document.addEventListener('toggle',e=>{if(['mxindex','acindex'].includes(e.target.id)&&state.view==='master')requestAnimationFrame(drawMasterWires)},true);
+function modelViz(id,m){
+ const v=m.visual,rows=[];
+ const out=renderModelVisual(v);
+ const extra=(m.examples||[]).map(x=>`<div class="map-extra"><b>${esc(x.title)} · ${tcChip(x.tc,true)}</b>${grid(x.headers,x.rows.map(row=>row.map(val=>esc(String(val)))))}</div>`).join('');
+ function loc(c){const l=DATA.clauses[c];return l?`<button class="mxlink" data-jump-epic="${esc(l.section)}" data-jump-clause="${esc(c)}" title="${esc(l.text)}">${esc(l.section)} · ${esc(l.lineRef)}</button>`:''}
+ for(const t of m.tcs)for(const k of DATA.tcs[t].obligationIds){
+ const o=DATA.obligations[k];if(!o)continue;
+ rows.push([tcChip(t,true,k),esc(k)+'<br>'+esc(o.title),esc(o.expected),esc(o.faultToCatch||'—'),o.clauseIds.map(loc).join(' '),o.pending?'<span class="ask">Chờ chốt '+esc(o.question||'')+'</span>':'Có kỳ vọng'])
+ }
+ return `<section class="mx" style="border:0;margin:0"><div class="mxhint">Đọc theo từng nhánh. Bấm mã ca để kiểm tra điều kiện và kết quả. Liên kết đến ca chưa xác nhận ca đã đạt.</div>${out}${extra?'<div style="margin-top:16px">'+extra+'</div>':''}<details style="margin-top:14px"><summary>Đối chiếu ${assigned(m).length} nghĩa vụ · ${rows.length} liên kết với ca · lỗi cần phát hiện và nguồn</summary>${grid(['Ca','Nghĩa vụ','Kỳ vọng','Lỗi cần bắt','Dòng EPIC','Trạng thái thiết kế'],rows)}</details></section>`
+}
+function acMap(){
+ const map=new Map();let current='';
+ for(const c of Object.values(DATA.clauses)){
+  if(!/^E14$/.test(c.section))continue;
+  if(c.headingTag)current=/^AC\d+/.test(c.headingTag)?c.headingTag:'';
+  else if(/^#{3,6} /.test(c.text))current=c.text.match(/^#{3,6} AC-CRM-(\d+)/)?.[1]||'';
+  if(!current)continue;
+  if(!map.has(current))map.set(current,[]);
+  map.get(current).push(c)
+ }
+ const rows=[...map].map(([key,list])=>{
+ const ids=[...new Set(list.flatMap(c=>c.obligationIds))],ts=[...new Set(list.flatMap(c=>c.directTcs))],ms=[...new Set(ts.map(t=>DATA.tcs[t].model))].sort();
+ const head=list[0],title=head.text.replace(/^#{3,6} AC-CRM-\d+ /,'');
+ return [`<button class="mxlink" data-jump-epic="E14" data-jump-clause="${esc(head.id)}">AC-${esc(key.replace('AC',''))}</button><br>${esc(title.slice(0,115))}${title.length>115?'…':''}`,ms.map(m=>`<button class="mxlink" data-jump-model="${m}" title="${esc(DATA.models[m].title)}">${m}</button>`).join(''),ids.length,ids.filter(o=>DATA.obligations[o]?.pending).length,ts.map(t=>tcChip(t,true)).join(' ' )||'Chưa gắn trực tiếp']
+ });
+ if(!rows.length)return '';return `<details id="acindex" style="margin-top:6px"><summary>Đối chiếu ${rows.length} tiêu chí chấp nhận (E14) → mô hình → ca kiểm</summary><small>Chỉ tính liên kết trực tiếp tại E14. Bấm AC để đọc nguồn. Số ca liên kết không đo độ đầy đủ của yêu cầu.</small>${grid(['AC · mở nguồn','Mô hình','Nghĩa vụ','Chờ chốt','Ca liên kết'],rows)}</details>`
+}
+function mappingBar(hl){
+ const selected=state.selected;
+ const name=selected?({epic:'Mục',model:'Model',tcGroup:'Bộ ca',tc:'Ca'})[selected.kind]+' '+selected.id:'Đang chọn';
+ const count=hl?[...hl.tcItems].filter(t=>DATA.tcs[t]&&tcMatchesFilters(t)).length:0;
+ return `<div class="maplegend" aria-live="polite"><b class="main"><i></i>${esc(name)}</b><b class="rel"><i></i>Liên quan</b><span>${Object.values(DATA.clauses).filter(c=>c.kind==="normative"&&!c.obligationIds.length).length} dòng chưa gắn nghĩa vụ</span><span>${hl?count+' ca trong phạm vi đang xem':'Chọn một thẻ để xem liên kết giữa ba tầng'}</span>${hl?'<button id="clear-map">Bỏ chọn ×</button>':''}</div>`
+}
+function paintMapping(hl){
+ const root=document.getElementById('master-board');
+ for(const [attr,kind,set] of [['epic','epic','epics'],['model','model','models'],['tcgroup','tcGroup','tcItems'],['tc','tc','tcItems']]){
+  const key='data-'+attr+'-card';
+  for(const card of root.querySelectorAll('['+key+']')){
+   const id=card.getAttribute(key),picked=state.selected?.kind===kind&&state.selected.id===id;
+   card.dataset.focus=!hl?'idle':picked?'picked':hl[set].has((kind==='tcGroup'?'G:':'')+id)?'related':'rest';
+   card.tabIndex=0;
+   card.onkeydown=e=>{if(e.target===card&&['Enter',' '].includes(e.key)){e.preventDefault();card.click();document.querySelector('['+key+'="'+id+'"]')?.focus({preventScroll:true})}};
+  }
+ }
+ const clear=document.getElementById('clear-map');if(clear)clear.onclick=()=>{state.selected=null;render()}
+}
+
+    function scopeMatches(tc) { if(state.scopeFilter.startsWith('CAT:'))return CAT[tc.model][0]===state.scopeFilter.slice(4);
+      if (state.scopeFilter === 'ALL') return true;
+      if (state.scopeFilter.startsWith('CLUSTER:')) {
+        return DATA.models[tc.model] && DATA.models[tc.model].cluster === state.scopeFilter.slice(8);
+      }
+      if (state.scopeFilter.startsWith('MODEL:')) {
+        return tc.model === state.scopeFilter.slice(6);
+      }
+      return true;
+    }
+
+    function profileMatches(tc) {
+      if (state.profileFilter === 'ALL') return true;
+      const ep = tc.execProfile;
+      if (state.profileFilter === 'READY_1USER') return (ep.mode === 'read_ui_api' || ep.mode === 'cdp_fault') && ep.account === 'any_reader' && ep.data === 'live_query';
+      if (state.profileFilter === 'NEEDS_ROLE') return ep.account !== 'unknown' && ep.account !== 'any_reader';
+      if (state.profileFilter === 'NEEDS_SEED_MUTATE') return ep.data === 'seeded_fixture' || ep.mode === 'mutate_or_2sess' || ep.mode === 'backend_or_gov';
+      if (state.profileFilter === 'HAS_OPEN_Q') return !!tc.pending;
+      return true;
+    }
+
+    function runFilterMatches(tid) {
+      const rf = state.runFilter;
+      if (rf === 'ALL') return true;
+      const info = getTcRunInfo(tid);
+      if (rf === 'MULTI_LIVE_RUN') return info.liveRunCount >= 2;
+      if (rf === 'LIVE_EXEC_DELTA_LATEST') {
+        if (state.excludeReaudit) return info.liveTransitionType === 'LIVE_EXEC_DELTA';
+        return !!info.hasLatestLiveExecDelta;
+      }
+      if (rf === 'LIVE_EXEC_DELTA_ANY') return !!info.hasAnyLiveExecDelta;
+      if (rf === 'EVIDENCE_REAUDIT') return !state.excludeReaudit && !!info.hasEvidenceReaudit;
+      if (rf === 'DESIGN_CHANGED') return !state.excludeReaudit && !!info.hasAnyDesignChange;
+      if (rf === 'LINEAGE_CHANGED') return !!info.hasAnyDesignChange || !!(DATA.tcs[tid] && DATA.tcs[tid].lineage);
+      const snap = DATA.snapshotsByRun && DATA.snapshotsByRun[rf];
+      return !!(snap && snap.results && snap.results[tid]);
+    }
+
+    function queryMatches(tid) {
+      const raw = state.query.trim();
+      if (!raw) return true;
+      const qUp = raw.toUpperCase();
+      const qLow = raw.toLowerCase().replace(/^#/, '');
+      if (Object.hasOwn(DATA.tcs,qUp)) {
+        return tid === qUp;
+      }
+      if (Object.hasOwn(DATA.obligations,raw) || Object.hasOwn(DATA.obligations,qLow)) {
+        return (DATA.tcs[tid].obligationIds || []).includes(Object.hasOwn(DATA.obligations,raw)?raw:qLow);
+      }
+      if (DATA.models[qUp]) {
+        return DATA.tcs[tid].model === qUp;
+      }
+      if (DATA.snapshotsByRun && DATA.snapshotsByRun[qUp]) {
+        return !!DATA.snapshotsByRun[qUp].results[tid];
+      }
+      const tc = DATA.tcs[tid];
+      const res = getActiveResult(tid);
+      return tid.toLowerCase().includes(qLow) ||
+        tc.name.toLowerCase().includes(qLow) ||
+        tc.model.toLowerCase().includes(qLow) ||
+        tc.scenario.toLowerCase().includes(qLow) ||
+        (tc.obligationIds || []).some(oid => oid.toLowerCase().includes(qLow)) ||
+        (tc.questions || []).some(qid => qid.toLowerCase().includes(qLow)) ||
+        (res.runId || '').toLowerCase().includes(qLow) ||
+        (res.bugRef || '').toLowerCase().includes(qLow) ||
+        (res.observed || '').toLowerCase().includes(qLow) ||
+        (res.selectedData || '').toLowerCase().includes(qLow) ||
+        (res.evidenceRef || '').toLowerCase().includes(qLow) ||
+        (tc.directClauses || []).some(cid => cid.toLowerCase().includes(qLow));
+    }
+
+    function tcMatchesBaseFacets(tid) {
+      const tc = DATA.tcs[tid];
+      if (!tc) return false;
+      return scopeMatches(tc) && profileMatches(tc) && runFilterMatches(tid) && queryMatches(tid);
+    }
+
+    function tcMatchesFilters(tid) {
+      if (!tcMatchesBaseFacets(tid)) return false;
+      if (!matchesVerdict(tid,state.verdictFilter)) return false;
+      return true;
+    }
+
+    function sortedAllTcIds() {
+      return Object.keys(DATA.tcs).sort((a, b) => Number(a.split('-')[2]) - Number(b.split('-')[2]));
+    }
+    function getBaseFacetIds() { return sortedAllTcIds().filter(tcMatchesBaseFacets); }
+    function getMatchedIds() { return sortedAllTcIds().filter(tcMatchesFilters); }
+
+    function getCounts(tcIds) {
+      const c = { PASS: 0, PARTIAL: 0, FAIL: 0, SPEC_OR_UI_DRIFT: 0, PENDING_E16: 0, BLOCKED: 0, UNTESTED: 0 };
+      tcIds.forEach(id => { const v = getActiveResult(id).verdict || 'UNTESTED'; c[v] = (c[v] || 0) + 1; });
+      return c;
+    }
+
+    function getEvidenceLevelBreakdown(tcIds) {
+      const out = { obligation_level: 0, case_level: 0 };
+      tcIds.forEach(id => {
+        const lvl = getActiveResult(id).evidenceLevel;
+        if (lvl === 'obligation_level') out.obligation_level += 1;
+        else if (lvl === 'case_level') out.case_level += 1;
+      });
+      return out;
+    }
+
+    function partitionTriage(matchedIds) {
+      const failByBug = {};
+      const partialIds = [];
+      const driftIds = [];
+      const e16ByQ = {};
+      const blockedBuckets = {
+        role:  { id: 'B1', title: 'Cần cấp cặp tài khoản phân quyền (Role / Scope)', desc: 'Cần tài khoản giới hạn phạm vi (AM/AML/BUL/GL/BOD/Marketing/FC) hoặc cặp User có/không quyền liên kết.', tcs: [] },
+        seed:  { id: 'B2', title: 'Cần môi trường QA ghi tạm / 2 phiên / Seed biên', desc: 'Cần quyền tạo/sửa/cancel dữ liệu tạm, 2 phiên đồng thời, hoặc bộ dữ liệu biên/tỷ giá chuẩn.', tcs: [] },
+        infra: { id: 'B3', title: 'Cần kiểm thử hạ tầng / Fault-injection / Cutover', desc: 'Cần ngắt ECQS, đối soát Migration Jira, đo tải hiệu năng hoặc review kiến trúc tích hợp.', tcs: [] }
+      };
+      const passByCluster = {};
+      const passIds = [];
+      const insufficientIds = [], untestedIds = [];
+
+      matchedIds.forEach(tid => {
+        const tc = DATA.tcs[tid];
+        const res = getActiveResult(tid);
+        const v = res.verdict || 'UNTESTED';
+        if (v === 'FAIL') {
+          const key = res.bugRef || 'UNASSIGNED_BUG';
+          (failByBug[key] = failByBug[key] || []).push(tid);
+        } else if (v === 'PARTIAL') {
+          partialIds.push(tid);
+        } else if (v === 'SPEC_OR_UI_DRIFT') {
+          driftIds.push(tid);
+        } else if (v === 'PENDING_E16') {
+          const qk = (tc.questions && tc.questions[0]) || 'E16-OTHER';
+          (e16ByQ[qk] = e16ByQ[qk] || []).push(tid);
+        } else if (v === 'BLOCKED') {
+          const ep = tc.execProfile;
+          if (ep.account !== 'unknown' && ep.account !== 'any_reader') blockedBuckets.role.tcs.push(tid);
+          else if (ep.mode === 'backend_or_gov') blockedBuckets.infra.tcs.push(tid);
+          else blockedBuckets.seed.tcs.push(tid);
+        } else if (v === 'PASS') {
+          passIds.push(tid);
+          const cl = (DATA.models[tc.model] && DATA.models[tc.model].cluster) || 'search';
+          (passByCluster[cl] = passByCluster[cl] || []).push(tid);
+        } else {
+          if(v==='INSUFFICIENT_EVIDENCE') insufficientIds.push(tid);
+          else untestedIds.push(tid);
+        }
+      });
+
+      const driftSet = new Set(driftIds);
+      const driftAssigned = new Set();
+      const driftGroups = DATA.driftGroups.map(g => {
+        const tcs = g.tcs.filter(tid => driftSet.has(tid) && !driftAssigned.has(tid));
+        tcs.forEach(tid => driftAssigned.add(tid));
+        return { id: g.id, title: g.title, impact: g.impact, tcs };
+      }).filter(g => g.tcs.length > 0);
+      const driftRem = driftIds.filter(tid => !driftAssigned.has(tid));
+      if (driftRem.length > 0) {
+        driftGroups.push({ id: 'DRIFT-OTHER', title: 'Các TC lệch Spec ↔ Dev chưa phân nhóm', impact: 'Phát sinh mới, cần gán vào nhóm DRIFT phù hợp.', tcs: driftRem });
+      }
+
+      return {
+        failByBug,
+        failCount: Object.values(failByBug).reduce((a, b) => a + b.length, 0),
+        partialIds,
+        partialCount: partialIds.length,
+        driftGroups,
+        driftCount: driftGroups.reduce((a, g) => a + g.tcs.length, 0),
+        e16ByQ,
+        e16Count: Object.values(e16ByQ).reduce((a, b) => a + b.length, 0),
+        blockedBuckets: [blockedBuckets.role, blockedBuckets.seed, blockedBuckets.infra].filter(b => b.tcs.length > 0),
+        blockedCount: blockedBuckets.role.tcs.length + blockedBuckets.seed.tcs.length + blockedBuckets.infra.tcs.length,
+        passByCluster,
+        passIds,
+        passCount: passIds.length,
+        passEvidence: getEvidenceLevelBreakdown(passIds),
+        insufficientIds, untestedIds
+      };
+    }
+
+    function simulated(){
+      return isSnapshotModeActive() && DATA.snapshotsByRun[state.runFilter]?.runSourceKind==='SIMULATION';
+    }
+    function verdictPill(v, compact, record) {
+      const prefix = (record ? record.runSourceKind==='SIMULATION' : simulated()) ? 'MÔ PHỎNG · ' : '';
+      const m = VERDICT_META[v] || VERDICT_META.UNTESTED;
+      return `${prefix}<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono font-semibold whitespace-nowrap shrink-0" style="color:${m.color};background:${m.bg};border:1px solid ${m.color}">${compact ? m.short : m.label}</span>`;
+    }
+
+    function evidenceLevelBadge(res, compact) {
+      if (!res || !res.runId) return '';
+      const reqN = res.requiredSubCheckCount || 1;
+      if (res.evidenceLevel === 'obligation_level') {
+        return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap shrink-0 border border-[var(--success)]" style="color:var(--success)" title="Đã kiểm tra đủ danh sách subCheck bắt buộc theo manifest v8 (${res.providedSubCheckCount}/${reqN})">${compact ? `🔬 subCheck ${res.providedSubCheckCount}/${reqN}` : `🔬 Đủ subCheck nghĩa vụ (${res.providedSubCheckCount}/${reqN})`}</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap shrink-0 border border-[var(--card-border)] text-[var(--muted-foreground)]" title="Kết quả đợt cũ ở mức ca gộp — chưa tách subCheck riêng cho từng nghĩa vụ thành phần">${compact ? '📦 Mức ca gộp' : `📦 Mức ca gộp (v4 · 0/${reqN} subCheck)`}</span>`;
+    }
+
+    // Orthogonal transition badges: separate LIVE_RUN vs EVIDENCE_REAUDIT, and designChanged vs verdictChanged!
+    function changeKindBadge(res) {
+      if(res.stale)return '<b style="color:var(--warning)">Thiết kế cũ</b>';
+      if(res.runSourceKind==='SIMULATION')return '<b style="color:var(--warning)">Mô phỏng</b>';
+      if (!res || !res.previousVerdict) return '';
+      const pm = VERDICT_META[res.previousVerdict] || VERDICT_META.UNTESTED;
+      const lm = VERDICT_META[res.verdict] || VERDICT_META.UNTESTED;
+      const parts = [];
+
+      if (res.runSourceKind === 'EVIDENCE_REAUDIT') {
+        const vTxt = res.verdictChanged ? `: ${pm.short} → ${lm.short}` : '';
+        parts.push(`<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap shrink-0 border border-[var(--chart-2,#06b6d4)]" style="color:var(--chart-2,#06b6d4)" title="Đợt rà soát lại log bằng chứng (EVIDENCE_REAUDIT — không chạy lại CRM)">🔍 Rà log${vTxt}</span>`);
+        if (res.designChanged) {
+          parts.push(`<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap shrink-0 border border-[var(--warning)] text-[var(--warning)]" title="Có thay đổi thiết kế/căn cứ ca (${esc(res.previousRevision)} → ${esc(res.caseRevision)})">⇄ Đổi thiết kế</span>`);
+        }
+        return parts.join('');
+      }
+
+      if (res.designChanged) {
+        parts.push(`<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap shrink-0 border border-[var(--warning)] text-[var(--warning)]" title="Thay đổi thiết kế ca (${esc(res.previousRevision)} → ${esc(res.caseRevision)})">⇄ Đổi thiết kế</span>`);
+      }
+      if (res.verdictChanged) {
+        parts.push(`<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap shrink-0 border border-[var(--primary)]" title="Biến động kết quả thực thi giữa hai đợt chạy CRM thật"><span style="color:${pm.color}">Δ Chạy thật: ${pm.short}</span><span class="text-[var(--muted-foreground)]">→</span><span class="font-semibold" style="color:${lm.color}">${lm.short}</span></span>`);
+      }
+      return parts.join('');
+    }
+
+    function miniVerdictStrip(tcIds) {
+      if (!state.showOverlay) return '';
+      const c = getCounts(tcIds);
+      const parts = [];
+      if(c.INSUFFICIENT_EVIDENCE)parts.push(esc(String(c.INSUFFICIENT_EVIDENCE))+' thiếu bằng chứng');
+      if(c.NOT_RUN)parts.push(esc(String(c.NOT_RUN))+' chưa chạy');
+      if(c.UNTESTED)parts.push(`<span class="font-mono text-[var(--muted-foreground)]">${c.UNTESTED} chưa chạy</span>`);
+      if (c.FAIL) parts.push(`<span style="color:${VERDICT_META.FAIL.color}" class="font-mono font-semibold">${c.FAIL}F</span>`);
+      if (c.PARTIAL) parts.push(`<span style="color:${VERDICT_META.PARTIAL.color}" class="font-mono font-semibold">${c.PARTIAL}PT</span>`);
+      if (c.SPEC_OR_UI_DRIFT) parts.push(`<span style="color:${VERDICT_META.SPEC_OR_UI_DRIFT.color}" class="font-mono font-semibold">${c.SPEC_OR_UI_DRIFT}D</span>`);
+      if (c.PASS) parts.push(`<span style="color:${VERDICT_META.PASS.color}" class="font-mono">${c.PASS}P</span>`);
+      if (c.PENDING_E16) parts.push(`<span style="color:${VERDICT_META.PENDING_E16.color}" class="font-mono">${c.PENDING_E16}Q</span>`);
+      if (c.BLOCKED) parts.push(`<span class="text-[var(--muted-foreground)] font-mono">${c.BLOCKED}B</span>`);
+      return parts.length ? `<span class="inline-flex items-center gap-1.5 text-xs shrink-0">${parts.join('')}</span>` : '';
+    }
+
+    function renderCountsBadges(countsObj) {
+      return VERDICT_ORDER.filter(k => countsObj && countsObj[k]).map(k => {
+        const m = VERDICT_META[k];
+        return `<span class="px-1.5 py-0.5 rounded font-mono text-xs" style="color:${m.color};background:${m.bg};border:1px solid ${m.color}">${m.short} ${countsObj[k]}</span>`;
+      }).join('');
+    }
+
+    function downloadJson(filename, obj) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    const journal = document.getElementById('journal');
+    const el = id => document.getElementById(id);
+    function entries(){ return state.baDecisions.notes ||= []; }
+    function listNotes(){
+      el('notes').innerHTML = entries().map(n=>`<div class="p-2 rounded border border-[var(--card-border)]"><b>${esc(n.key)} · ${esc(n.by)}</b><p>${esc(n.text)}</p><small>${esc(n.at)}</small></div>`).join('') || 'Chưa có nhận xét.';
+    }
+    function openNotes(key){
+      el('subject').textContent=key || DATA.epicId;
+      el('by').value=state.baDecisions.author || '';
+      el('message').value=''; el('book-status').textContent='';
+      listNotes(); journal.showModal();
+    }
+    el('close-notes').onclick=()=>journal.close();
+    el('by').oninput=()=>{state.baDecisions.author=el('by').value.trim();saveBaDecisions()};
+    el('add-note').onclick=()=>{
+      const text=el('message').value.trim(), by=el('by').value.trim();
+      if(!text||!by){el('book-status').textContent='Cần tên và nhận xét.';return}
+      entries().unshift({key:el('subject').textContent,by,text,at:new Date().toISOString()});
+      el('message').value='';state.baDecisions.author=by;saveBaDecisions();listNotes();render();
+    };
+    el('export-book').onclick=()=>exportBaReviewsJson();
+    el('import-book').onclick=()=>el('read-book').click();
+    function mergeBook(a){
+      if(!['notes-1','2.2','review-book-2'].includes(a.schema||a.schemaVersion)||
+          (a.epicId||a.target)!==DATA.epicId || a.sourceHash!==DATA.sourceHash || a.designHash!==DATA.designHash)
+        throw Error('Khác nguồn hoặc phiên bản. Giữ file để đối chiếu lại.');
+      const by=String(a.author||'Người review'),more=[...(a.notes||[])];
+      if(!more.every(n=>n&&['by','text','at','key'].every(k=>typeof n[k]==='string')))throw Error('Nhận xét không hợp lệ');
+      const qs=a.questions||Object.fromEntries(Object.entries(a.choices||{}).map(([id,choice])=>[id,{choice}]));
+      const merged={...state.baDecisions.questions};
+      for(const [id,v] of Object.entries(qs)){
+        const q=DATA.openQuestions.find(x=>x.id===id);
+        if(!q||!v||typeof v!=='object'||(v.choice&&!q.options.some(x=>x.id===v.choice)))throw Error('Không khớp câu hỏi '+id);
+        if(!merged[id])merged[id]={by:String(v.by||by),choice:v.choice||'',note:String(v.note||'')};
+        more.push({key:id,by:String(v.by||by),text:[v.choice,v.note].filter(Boolean).join(' · '),at:a.exportedAt||'Nhập JSON'});
+      }
+      const drifts={...state.baDecisions.drifts};
+      for(const [id,v] of Object.entries(a.drifts||{})){
+        if(!DATA.driftGroups.some(g=>g.id===id))throw Error('Không khớp nhóm '+id);
+        if(!drifts[id])drifts[id]={...v,by:String(v.by||by)};
+        more.push({key:id,by:String(v.by||by),text:[v.action,v.note].filter(Boolean).join(' · '),at:a.exportedAt||'Nhập JSON'});
+      }
+      state.baDecisions.questions=merged;state.baDecisions.drifts=drifts;
+      const noteKey=n=>JSON.stringify([n.key,n.by,n.text.trim()]);
+      const seen=new Set(entries().map(noteKey));
+      for(const n of more){if(!n.text.trim())continue;const k=noteKey(n);if(!seen.has(k)){entries().push(n);seen.add(k)}}
+      saveBaDecisions();listNotes();render()
+    }
+    el('read-book').onchange=async e=>{
+      try{mergeBook(JSON.parse(await e.target.files[0].text()));el('book-status').textContent='Đã nhập. Kiểm tra các ý kiến khác nhau trong sổ.'}
+      catch(err){el('book-status').textContent=err.message}finally{e.target.value=''}
+    };
+    document.addEventListener('click',e=>{
+      const b=e.target.closest('[data-note-key],[data-ba-source]');
+      if(!b)return;
+      if(b.dataset.noteKey)openNotes(b.dataset.noteKey);
+      if(b.dataset.baSource){const id=b.dataset.baSource;el('ba-dialog').close();openEpicDetail(DATA.clauses[id].section,id)}
+    });
+    function exportBaReviewsJson() {
+      const impact = computeBaImpactSummary();
+      downloadJson(DATA.epicId+".reviews.json", {
+        epicId: DATA.epicId, designHash: DATA.designHash, sourceHash: DATA.sourceHash,
+        schemaVersion:"review-book-2", author:state.baDecisions.author||"", notes:entries(),
+        exportedAt: new Date().toISOString(),
+        questions: state.baDecisions.questions || {},
+        drifts: state.baDecisions.drifts || {},
+        retestRequiredTcs: impact.retestTcs,
+        lockedExpectedByTc: impact.lockedExpectedByTc,
+        newTcGapsRequired: impact.newTcGaps
+      });
+      showToast(`Đã xuất ${esc(DATA.epicId)}.reviews.json (${impact.retestTcs.length} TC kiểm lại · ${impact.newTcGaps.length} khoảng trống TC mới)`);
+    }
+
+    function openLightbox(fname) {
+      const dlg = document.getElementById('lightbox');
+      document.getElementById('lb-img').src = IMG_BASE + fname;
+      document.getElementById('lb-caption').textContent = fname;
+      if (dlg.showModal) dlg.showModal();
+    }
+
+    // ---------- MODAL 1: RUN CATALOG (run-1 + Evidence Levels + Source Kind) ----------
+    function renderRunsDialog() {
+      const runs = DATA.runCatalog || [];
+      const liveCnt = runs.filter(r => r.runSourceKind === 'LIVE_RUN').length;
+      const reauditCnt = runs.filter(r => r.runSourceKind === 'EVIDENCE_REAUDIT').length;
+      const body = document.getElementById('runs-dialog-body');
+      body.innerHTML = `
+        <div class="space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+            <div>
+              <h2 class="text-sm font-bold">📜 Nguồn dữ liệu: ${runs.length} đợt ghi nhận (${liveCnt} đợt chạy CRM thật + ${reauditCnt} đợt rà lại log · run-1)</h2>
+              <p class="text-[var(--muted-foreground)] mt-0.5">Đối chiếu danh sách <code>requiredSubChecks</code> bắt buộc theo <code>Danh sách phép kiểm</code>. Các ca đợt cũ chưa tách subCheck được giữ nguyên và ghi rõ <b>📦 Mức ca gộp</b>.</p>
+            </div>
+            <button id="runs-dlg-close" class="px-2.5 py-1 rounded border border-[var(--card-border)] hover:border-[var(--primary)]">Đóng (Esc)</button>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--card-border)] space-y-1">
+            <div class="font-semibold">Đối chiếu từng phép kiểm với thiết kế hiện hành trước khi nhập.</div>
+            <code>kit.py view --view test --test-design design.json --test-run run.json</code>
+          </div>
+          <div class="rounded-lg border border-[var(--card-border)] overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[var(--card-border)]">
+                  <th class="p-2.5 font-semibold">Run ID &amp; Thời gian</th>
+                  <th class="p-2.5 font-semibold">Bản chất đợt &amp; Runner</th>
+                  <th class="p-2.5 font-semibold">Mức bằng chứng</th>
+                  <th class="p-2.5 font-semibold">Số liệu tại đúng đợt này</th>
+                  <th class="p-2.5 font-semibold text-right">Xem trên giao diện</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                ${runs.map((r, idx) => {
+                  const evc = r.evidenceLevelCounts || {};
+                  const isRa = r.runSourceKind === 'EVIDENCE_REAUDIT';
+                  return `
+                  <tr>
+                    <td class="p-2.5 align-top space-y-1">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="font-mono font-bold">${esc(r.runId)}</span>
+                        ${idx === 0 ? `<span class="px-1.5 py-0.5 rounded border border-[var(--primary)] text-xs font-medium">Mới nhất</span>` : ''}
+                      </div>
+                      <div class="font-mono text-[var(--muted-foreground)]">${esc(fmtTime(r.executedAt))}</div>
+                      <div class="font-mono text-[var(--muted-foreground)]">${esc(r.file)}</div>
+                    </td>
+                    <td class="p-2.5 align-top space-y-1">
+                      <span class="inline-block px-1.5 py-0.5 rounded border font-mono ${isRa ? 'border-[var(--chart-2,#06b6d4)]' : 'border-[var(--success)]'}" style="color:${isRa ? 'var(--chart-2,#06b6d4)' : 'var(--success)'}">${isRa ? '🔍 EVIDENCE_REAUDIT (Rà log)' : r.runSourceKind==='SIMULATION' ? 'Mô phỏng' : '▶ LIVE_RUN (Chạy CRM thật)'}</span>
+                      <div class="text-[var(--muted-foreground)]">${esc(r.runner.name)}</div>
+                    </td>
+                    <td class="p-2.5 align-top space-y-1 font-mono">
+                      <div class="font-bold">${r.recordCount ?? r.executedCount} hồ sơ</div>
+                      ${r.recordCount!=null?`<div class="text-xs">${r.runSourceKind==='LIVE_RUN'?esc(r.executedCount)+' ca có PASS, FAIL hoặc DRIFT thành phần':'Không tính là lần chạy thật'} · ${r.warningCount} ca cần rà bằng chứng</div>`:''}
+                      ${evc.obligation_level ? `<div style="color:var(--success)">🔬 ${evc.obligation_level} đủ subCheck</div>` : ''}
+                      ${evc.case_level ? `<div class="text-[var(--muted-foreground)]">📦 ${evc.case_level} mức ca gộp</div>` : ''}
+                    </td>
+                    <td class="p-2.5 align-top space-y-1">
+                      <div class="flex flex-wrap gap-1">${renderCountsBadges(r.counts)}</div>
+                      ${r.runner.notes ? `<div class="text-[var(--muted-foreground)] leading-snug">${esc(r.runner.notes)}</div>` : ''}
+                    </td>
+                    <td class="p-2.5 align-top text-right space-y-1">
+                      <button data-pick-run="${esc(r.runId)}" data-pick-mode="snapshot" class="px-2.5 py-1 rounded border border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] whitespace-nowrap">Snapshot đợt này</button>
+                      <button data-pick-run="${esc(r.runId)}" data-pick-mode="latest" class="px-2.5 py-1 rounded border border-[var(--card-border)] hover:border-[var(--primary)] whitespace-nowrap">Xem Latest</button>
+                    </td>
+                  </tr>
+                `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      body.querySelector('#runs-dlg-close').addEventListener('click', () => document.getElementById('runs-dialog').close());
+      body.querySelectorAll('[data-pick-run]').forEach(b => b.addEventListener('click', () => {
+        state.runFilter = b.getAttribute('data-pick-run');
+        state.runViewMode = b.getAttribute('data-pick-mode');
+        state.excludeReaudit = false;
+        state.verdictFilter = 'ALL';
+        document.getElementById('runs-dialog').close();
+        enforceDetailInFilter();
+        render();
+        showToast(`Đang xem ${state.runFilter} (chế độ ${state.runViewMode === 'snapshot' ? 'Tại đợt chạy' : 'Mới nhất'})`);
+      }));
+    }
+    function openRunsDialog() { renderRunsDialog(); const d = document.getElementById('runs-dialog'); if (d.showModal) d.showModal(); }
+
+    function renderOptionImpactPreview(opt, isSelected) {
+      const changes = opt.expectedChanges || [];
+      const gap = opt.newTcGap;
+      return `
+        <div class="mt-1.5 pl-5 space-y-1 text-xs">
+          ${changes.length > 0 ? changes.map(ec => `
+            <div class="p-1.5 rounded border ${isSelected ? 'border-[var(--primary)]' : 'border-[var(--card-border)]'}">
+              <span class="font-mono font-semibold">${esc(ec.tcId)}</span> →
+              <span class="${isSelected ? 'text-[var(--foreground)] font-medium' : 'text-[var(--muted-foreground)]'}">${esc(ec.lockedExpected)}</span>
+            </div>
+          `).join('') : `<div class="text-[var(--muted-foreground)] italic">Không làm đổi kỳ vọng của các TC hiện tại.</div>`}
+          ${gap ? `
+            <div class="p-2 rounded border border-[var(--warning)] text-[var(--warning)]">
+              <b>⚠ Khoảng trống cần bổ sung TC mới:</b> <span class="text-[var(--foreground)]">${esc(gap)}</span>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderBaDialog() {
+      const qDec = state.baDecisions.questions || {};
+      const dDec = state.baDecisions.drifts || {};
+      const baEdits = countBaEdits();
+      const impact = computeBaImpactSummary();
+      const lockedTids = Object.keys(impact.lockedExpectedByTc).sort((a, b) => Number(a.split('-')[2]) - Number(b.split('-')[2]));
+      const pendingDesignCnt = sortedAllTcIds().filter(t => DATA.tcs[t].pending).length;
+      const pendingVerdictCnt = sortedAllTcIds().filter(t => getActiveResult(t).verdict === 'PENDING_E16').length;
+      const body = document.getElementById('ba-dialog-body');
+
+      body.innerHTML = `
+        <div class="space-y-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+            <div>
+              <h2 class="text-sm font-bold">🧭 Phiếu chốt BA / PO — ${DATA.openQuestions.length} mục cần xem &amp; ${DATA.driftGroups.length} Nhóm lệch</h2>
+              <p class="text-[var(--muted-foreground)] mt-0.5"><b>${pendingDesignCnt} TC</b> gắn câu hỏi thiết kế · <b>${pendingVerdictCnt} TC</b> có verdict chạy <code>PENDING_E16</code> · Đã thử chọn: <b>${impact.chosenTotal}/${DATA.openQuestions.length}</b> câu hỏi con.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="ba-dlg-export" class="px-2.5 py-1 rounded border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">📝 Xuất QĐ BA (v2.2)</button>
+              ${baEdits > 0 ? `<button id="ba-dlg-reset" class="px-2.5 py-1 rounded border border-[var(--warning)] text-[var(--warning)]">↺ Xóa nháp (${baEdits})</button>` : ''}
+              <button id="ba-dlg-close" class="px-2.5 py-1 rounded border border-[var(--card-border)] hover:border-[var(--primary)]">Đóng (Esc)</button>
+            </div>
+          </div>
+
+          ${auditPanel(impact)}
+          ${impact.chosenTotal > 0 ? `
+            <div class="p-3.5 rounded-lg border border-[var(--primary)] space-y-2.5">
+              <div class="font-bold">⚡ Tác động tức thời từ ${impact.chosenTotal} lựa chọn BA đang bật:</div>
+              <div class="flex flex-wrap items-center gap-1">
+                <b>🔄 TC cần kiểm lại (${impact.retestTcs.length}):</b>
+                ${impact.retestTcs.length ? impact.retestTcs.map(tid => tcChip(tid, true)).join('') : '<span class="text-[var(--muted-foreground)]">0 TC hiện hữu (xem cảnh báo bổ sung TC mới bên dưới)</span>'}
+              </div>
+              ${lockedTids.length > 0 ? `
+                <div class="space-y-1">
+                  <div class="font-semibold">📌 Kỳ vọng (Expected Result) thay đổi / khóa cứng trên ${lockedTids.length} TC:</div>
+                  <div class="grid grid-cols-1 lg:grid-cols-2 gap-1.5">
+                    ${lockedTids.map(tid => impact.lockedExpectedByTc[tid].map(item => `
+                      <div class="p-2 rounded border border-[var(--card-border)]">
+                        <div class="flex items-center justify-between gap-2">
+                          <button data-jump-tc="${esc(tid)}" class="font-mono font-bold hover:underline">${esc(tid)} ↗</button>
+                          <span class="font-mono text-[var(--warning)]">${esc(decisionLabel(item))}</span>
+                        </div>
+                        <div class="mt-0.5 text-[var(--muted-foreground)]">${esc(item.lockedExpected)}</div>
+                      </div>
+                    `).join('')).join('')}
+                  </div>
+                </div>
+              ` : ''}
+              ${impact.newTcGaps.length > 0 ? `
+                <div class="p-2.5 rounded-lg border border-[var(--warning)] space-y-1">
+                  <div class="font-bold text-[var(--warning)]">⚠ Phát sinh ${impact.newTcGaps.length} khoảng trống độ phủ cần viết bổ sung Test Case mới:</div>
+                  ${impact.newTcGaps.map(g => `<div><span class="font-mono font-semibold">${esc(decisionLabel(g))}</span>: ${esc(g.gapText)}</div>`).join('')}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <section class="space-y-2.5">
+            <h3 class="font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Phần A · ${DATA.openQuestions.length} Câu hỏi con độc lập (chỉ rõ Expected nào thay đổi &amp; khoảng trống TC mới)</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+              ${DATA.openQuestions.map(q => {
+                const cur = qDec[q.id] || {};
+                const isFocus = state.focusQuestionId === q.id;
+                return `
+                  <div data-q-card="${esc(q.id)}" class="p-3.5 rounded-lg border ${isFocus ? 'border-[var(--primary)] ring-1' : 'border-[var(--card-border)]'} space-y-2">
+                    <div class="flex flex-wrap items-start justify-between gap-2 pb-1.5 border-b border-[var(--card-border)]">
+                      <div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--muted-foreground)]">${esc(q.parentQ)}</span>
+                          <span class="font-mono font-bold text-[var(--warning)]">${esc(q.id)}</span>
+                        </div>
+                        <div class="font-bold mt-1">${esc(q.title)}</div>
+                        ${DATA.audit?.shared?.[q.id]?`<p style="color:var(--warning)">${esc(DATA.audit.shared[q.id].id)} · ${esc(DATA.audit.shared[q.id].reason)}</p>`:''}
+                        <div class="text-[var(--muted-foreground)]">Người chốt: ${esc(q.owner)}</div>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        ${cur.choice ? `<button data-clear-ba-q="${esc(q.id)}" class="px-1.5 py-0.5 rounded border border-[var(--card-border)] hover:border-[var(--warning)] text-[var(--muted-foreground)]">Bỏ chọn</button><span class="px-2 py-0.5 rounded-full border border-[var(--success)]" style="color:var(--success)">Đã chọn</span>` : `<span class="px-2 py-0.5 rounded-full border border-[var(--warning)] text-[var(--warning)]">Chờ chốt</span>`}
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2">${(q.sources||[]).map(k=>`<button class="border p-1 rounded" data-ba-source="${esc(k)}">Nguồn ${esc(k)} ↗</button>`).join('')}<button class="border p-1 rounded" data-note-key="${esc(q.id)}">Ghi nhận xét</button></div>
+                    <div><b>Nội dung cần xem:</b> <span class="text-[var(--muted-foreground)]">${esc(q.specAsks)}</span></div>
+                    <div class="p-2 rounded border border-[var(--card-border)]"><b>Căn cứ bổ sung:</b> <span class="text-[var(--muted-foreground)]">${esc(q.devObserved)}</span></div>
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-1"><b>🔄 TC hiện hữu chịu tác động:</b> ${(q.retestTcs || []).length ? q.retestTcs.map(tid => tcChip(tid, true)).join('') : '<span class="text-[var(--warning)] font-medium">Chưa có TC riêng (sẽ báo bổ sung TC mới nếu bật tính năng)</span>'}</div>
+                      ${(q.referenceTcs || []).length ? `<div class="flex flex-wrap items-center gap-1"><b>📎 TC tham khảo:</b> ${q.referenceTcs.map(tid => tcChip(tid, true)).join('')}</div>` : ''}
+                    </div>
+                    <div class="space-y-1.5">
+                      ${q.options.map(opt => {
+                        const picked = cur.choice === opt.id;
+                        return `
+                          <div class="p-2 rounded border ${picked ? 'border-[var(--primary)]' : 'border-[var(--card-border)]'}">
+                            <label class="flex items-start justify-between gap-2 cursor-pointer">
+                              <span class="flex items-start gap-2">
+                                <input type="radio" name="dlg-ba-${esc(q.id)}" data-ba-q="${esc(q.id)}" value="${esc(opt.id)}" ${picked ? 'checked' : ''} class="mt-0.5"/>
+                                <span><b class="font-mono">${esc(opt.id)}</b> — ${esc(opt.label)}</span>
+                              </span>
+                              ${opt.devObserved ? `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--muted-foreground)] shrink-0">môi trường thử hiện tại</span>` : ''}
+                            </label>
+                            ${renderOptionImpactPreview(opt, picked)}
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                    <input type="text" data-ba-qnote="${esc(q.id)}" value="${esc(cur.note || '')}" placeholder="Ghi quyết định hoặc hướng làm rõ, căn cứ và người xác nhận..." class="w-full px-2 py-1 rounded border border-[var(--card-border)] bg-transparent text-xs"/>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="space-y-2.5">
+            <h3 class="font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Phần B · ${DATA.driftGroups.length} Nhóm lệch Spec ↔ Bản Dev</h3>
+            <div class="rounded-lg border border-[var(--card-border)] overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead><tr class="border-b border-[var(--card-border)]"><th class="p-2.5 font-semibold">Nhóm lệch &amp; Hiện trạng</th><th class="p-2.5 font-semibold w-64">TC liên quan</th><th class="p-2.5 font-semibold w-56">Hướng xử lý</th><th class="p-2.5 font-semibold w-44">Ghi chú</th></tr></thead>
+                <tbody class="divide-y divide-[var(--card-border)]">
+                  ${DATA.driftGroups.map(g => {
+                    const cur = dDec[g.id] || {};
+                    return `
+                      <tr>
+                        <td class="p-2.5 align-top"><div class="font-bold"><span class="font-mono">${esc(g.id)}</span> · ${esc(g.title)}</div><div class="text-[var(--muted-foreground)] mt-0.5">${esc(g.impact)}</div></td>
+                        <td class="p-2.5 align-top"><div class="flex flex-wrap gap-1">${g.tcs.map(tid => tcChip(tid, true)).join('')}</div></td>
+                        <td class="p-2.5 align-top"><select data-ba-drift="${esc(g.id)}" class="w-full px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--card)] text-xs"><option value="" ${!cur.action?'selected':''}>— Chưa chốt —</option><option value="OPEN_DEV_TICKET" ${cur.action==='OPEN_DEV_TICKET'?'selected':''}>Giữ Spec · Mở ticket Dev bổ sung</option><option value="UPDATE_SPEC_DEFER" ${cur.action==='UPDATE_SPEC_DEFER'?'selected':''}>Cập nhật Spec · Hoãn đợt sau</option></select></td>
+                        <td class="p-2.5 align-top"><input type="text" data-ba-dnote="${esc(g.id)}" value="${esc(cur.note || '')}" placeholder="Ticket / lý do..." class="w-full px-2 py-1 rounded border border-[var(--card-border)] bg-transparent text-xs"/></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      `;
+      body.querySelector('#ba-dlg-close').addEventListener('click', () => { state.focusQuestionId = null; document.getElementById('ba-dialog').close(); });
+      body.querySelector('#ba-dlg-export').addEventListener('click', exportBaReviewsJson);
+      const rst = body.querySelector('#ba-dlg-reset');
+      if (rst) rst.addEventListener('click', () => {
+        state.baDecisions.questions={};state.baDecisions.drifts={};
+        saveBaDecisions();
+        renderBaDialog(); render();
+        showToast("Đã xóa nháp quyết định BA/PO.");
+      });
+      body.querySelectorAll('[data-clear-ba-q]').forEach(btn => btn.addEventListener('click', () => {
+        const qid = btn.getAttribute('data-clear-ba-q');
+        delete state.baDecisions.questions[qid];
+        saveBaDecisions(); renderBaDialog(); render();
+      }));
+      bindBaInputs(body, () => { renderBaDialog(); render(); });
+      body.querySelectorAll('[data-jump-tc]').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('ba-dialog').close();
+        const tid = b.getAttribute('data-jump-tc');
+        openTcDetail(DATA.tcs[tid].model, tid);
+      }));
+    }
+
+    function openBaDialog(focusQid) {
+      state.focusQuestionId = focusQid || null;
+      renderBaDialog();
+      const d = document.getElementById('ba-dialog');
+      if (d.showModal) d.showModal();
+      if (focusQid) {
+        requestAnimationFrame(() => {
+          const el = d.querySelector(`[data-q-card="${focusQid}"]`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      }
+    }
+
+    function bindBaInputs(root, onAfterChange) {
+      root.querySelectorAll('[data-ba-q]').forEach(el => el.addEventListener('change', () => {
+        const qid = el.getAttribute('data-ba-q');
+        state.baDecisions.questions[qid] = Object.assign({}, state.baDecisions.questions[qid], { by:state.baDecisions.author||"", choice: el.value });
+        saveBaDecisions(); if (onAfterChange) onAfterChange();
+      }));
+      root.querySelectorAll('[data-ba-qnote]').forEach(el => el.addEventListener('change', () => {
+        const qid = el.getAttribute('data-ba-qnote');
+        state.baDecisions.questions[qid] = Object.assign({}, state.baDecisions.questions[qid], { by:state.baDecisions.author||"", note: el.value.trim() });
+        saveBaDecisions();
+      }));
+      root.querySelectorAll('[data-ba-drift]').forEach(el => el.addEventListener('change', () => {
+        const id = el.getAttribute('data-ba-drift');
+        state.baDecisions.drifts[id] = Object.assign({}, state.baDecisions.drifts[id], { by:state.baDecisions.author||"", action: el.value });
+        saveBaDecisions(); if (onAfterChange) onAfterChange();
+      }));
+      root.querySelectorAll('[data-ba-dnote]').forEach(el => el.addEventListener('change', () => {
+        const id = el.getAttribute('data-ba-dnote');
+        state.baDecisions.drifts[id] = Object.assign({}, state.baDecisions.drifts[id], { by:state.baDecisions.author||"", note: el.value.trim() });
+        saveBaDecisions();
+      }));
+    }
+
+    // ---------- NAVIGATION HELPERS ----------
+    function setBaseView(v) {
+      state.baseView = v; state.view = v; state.detailId = null; state.detailModelFilter = 'ALL';
+      state.focusClauseId = null; state.focusObligationId = null;
+      window.scrollTo(0, 0); render();
+    }
+    function enforceDetailInFilter() {
+      if (state.view === 'tc' && state.detailModelFilter !== 'ALL' && !tcMatchesFilters(state.detailModelFilter)) {
+        state.view = state.baseView; state.detailId = null; state.detailModelFilter = 'ALL';
+      }
+    }
+    function openEpicDetail(sid, clauseId) {
+      if (VIEW_LABELS[state.view]) state.baseView = state.view;
+      state.view = 'epic'; state.detailId = sid; state.focusClauseId = clauseId || null;
+      state.selected = { kind: 'epic', id: sid };
+      if (clauseId) state.clauseFilter = 'ALL';
+      render();
+      if (clauseId) {
+        requestAnimationFrame(() => {
+          const el = document.querySelector(`[data-clause-anchor="${clauseId}"]`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      } else { window.scrollTo(0, 0); }
+    }
+    function openModelDetail(mid) {
+      if (VIEW_LABELS[state.view]) state.baseView = state.view;
+      state.view = 'model'; state.detailId = mid; state.focusClauseId = null; state.selected = { kind: 'model', id: mid };
+      window.scrollTo(0, 0); render();
+    }
+    function openTcDetail(mid, tcId, obligationId) {
+      if (VIEW_LABELS[state.view]) state.baseView = state.view;
+      state.view = 'tc'; state.detailId = mid; state.detailModelFilter = tcId || 'ALL';
+      state.focusClauseId = null; state.focusObligationId = obligationId || null;
+      state.selected = (tcId && tcId !== 'ALL') ? { kind: 'tc', id: tcId } : { kind: 'tcGroup', id: mid };
+      render();
+      if (obligationId) {
+        requestAnimationFrame(() => {
+          const el = document.querySelector(`[data-ob-anchor="${obligationId}"]`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      } else { window.scrollTo(0, 0); }
+    }
+
+    function epicChip(sid) {
+      const sec = DATA.sections[sid]; if (!sec) return '';
+      return `<button data-jump-epic="${sid}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-medium">${esc(sid)} · ${esc(sec.short)} ↗</button>`;
+    }
+    function modelChip(mid) {
+      const mod = DATA.models[mid]; if (!mod) return '';
+      return `<button data-jump-model="${mid}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-medium">${esc(mid)} · ${esc(mod.title)} ↗</button>`;
+    }
+    function tcChip(tid, ignoreDim, obligationId) {
+      const tc = DATA.tcs[tid]; if (!tc) return '';
+      const v = getActiveResult(tid).verdict;
+      const dotColor = state.showOverlay ? VERDICT_META[v].color : (tc.pending ? 'var(--warning)' : 'var(--success)');
+      const dim = (!ignoreDim && hasActiveFilter() && !tcMatchesFilters(tid)) ? 'opacity-30' : '';
+      const obAttr = obligationId ? ` data-jump-ob="${esc(obligationId)}"` : '';
+      return `<button data-jump-tc="${tid}"${obAttr} class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded border border-[var(--card-border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-mono font-semibold whitespace-nowrap ${dim}"><span class="w-2 h-2 rounded-full shrink-0" style="background:${dotColor}"></span>${esc(tid)} ↗</button>`;
+    }
+    function refChip(ref) {
+      const tid = typeof ref === 'string' ? ref : ref.id;
+      const mode = typeof ref === 'string' ? 'primary' : (ref.mode || 'primary');
+      const lbl = typeof ref === 'string' ? tid : (ref.label || tid);
+      const tc = DATA.tcs[tid]; if (!tc) return '';
+      const v = getActiveResult(tid).verdict;
+      const dotColor = state.showOverlay ? VERDICT_META[v].color : (tc.pending ? 'var(--warning)' : 'var(--success)');
+      const dim = (hasActiveFilter() && !tcMatchesFilters(tid)) ? 'opacity-30' : '';
+      if (mode === 'merged') return `<button data-jump-tc="${tid}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-dashed border-[var(--card-border)] hover:border-[var(--primary)] text-xs font-mono text-[var(--muted-foreground)] whitespace-nowrap ${dim}"><span class="w-1.5 h-1.5 rounded-full" style="background:${dotColor}"></span>Gộp: ${esc(tid)} ↗</button>`;
+      if (mode === 'cross') return `<button data-jump-tc="${tid}" class="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] text-xs font-mono font-medium whitespace-nowrap ${dim}">${esc(lbl)} ↗</button>`;
+      return tcChip(tid);
+    }
+
+    // ---------- PERSISTENT HEADER (Title + Modals | Xem theo | Lọc + Chỉ chạy thật) ----------
+    function renderTopBar() {
+      const baseIds = getBaseFacetIds();
+      const baseCounts = getCounts(baseIds);
+      const matchedIds = getMatchedIds();
+      const allCount = Object.keys(DATA.tcs).length;
+      const runs = DATA.runCatalog || [];
+      const liveRunCnt = runs.filter(r => r.runSourceKind === 'LIVE_RUN').length;
+      const reauditRunCnt = runs.filter(r => r.runSourceKind === 'EVIDENCE_REAUDIT').length;
+      const baEdits = countBaEdits();
+      const impact = computeBaImpactSummary();
+      const inDetail = !VIEW_LABELS[state.view];
+      const activeDim1 = inDetail ? state.baseView : state.view;
+      const snapOn = isSnapshotModeActive();
+
+      const tabCls = active => active
+        ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold'
+        : 'border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)]';
+
+      const detailCrumb = inDetail
+        ? `<span class="text-[var(--muted-foreground)] text-xs">› Chi tiết ${esc(state.view === 'tc' && state.detailModelFilter !== 'ALL' ? state.detailModelFilter : state.detailId)}</span>`
+        : '';
+
+      return `
+        ${runs.some(r=>r.runSourceKind==='SIMULATION')?`<div style="background:#fff0cb;color:#754400;font-size:13px;padding:10px;border-radius:8px;margin:6px 0"><b>${simulated()?'MÔ PHỎNG · Không dùng để kết luận về sản phẩm':'Có dữ liệu mô phỏng, đã tách khỏi kết quả sản phẩm'}</b>　${runs.filter(r=>r.runSourceKind==='SIMULATION').map(r=>`<button style="text-decoration:underline" data-sim="${esc(r.runId)}">Xem mô phỏng ${esc(r.runId)}</button>`).join(' ')}</div>`:''}
+        <header class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] mb-3 overflow-hidden">
+          <div class="px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)]">
+            <div class="flex flex-wrap items-center gap-2 min-w-0">
+              <span class="text-sm font-bold">${esc(DATA.epicId)} — ${esc(DATA.epicTitle)}</span>
+              <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--card-border)] text-[var(--muted-foreground)]">${esc(DATA.revision)}</span>
+              ${snapOn ? `<span class="text-xs px-2 py-0.5 rounded-full border border-[var(--warning)] text-[var(--warning)] font-mono">Snapshot: ${esc(state.runFilter)}</span>` : ''}
+              ${state.excludeReaudit && !snapOn ? `<span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] font-mono" style="color:var(--success)">Chỉ tính ${liveRunCnt} đợt chạy CRM thật (đã loại lần rà log)</span>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <button id="btn-open-runs" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] inline-flex items-center gap-1">📜 Nguồn: ${liveRunCnt} Chạy thật + ${reauditRunCnt} Rà log · ${runs.filter(r=>r.runSourceKind==='SIMULATION').length} Mô phỏng</button>
+              <button class="px-2.5 py-1 rounded border border-[var(--card-border)]" data-note-key="${esc(DATA.epicId)}">Sổ review · ${entries().length}</button>
+              <button id="btn-open-ba" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] inline-flex items-center gap-1">🧭 Phiếu chốt BA/PO (${DATA.openQuestions.length} Q · ${DATA.driftGroups.length} Drift)${baEdits ? ` · <span style="color:var(--warning)">${baEdits} đã chọn${impact.newTcGaps.length ? ` · ${impact.newTcGaps.length} thiếu TC` : ''}</span>` : ''}</button>
+            </div>
+          </div>
+
+          <div class="px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold uppercase tracking-wide text-[var(--muted-foreground)] whitespace-nowrap">Xem theo</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button data-dim1="master" class="px-3 py-1 rounded-md border transition-colors ${tabCls(activeDim1 === 'master')}">🗺️ Sơ đồ 3 Tầng</button>
+                <button data-dim1="triage" class="px-3 py-1 rounded-md border transition-colors ${tabCls(activeDim1 === 'triage')}">🗂️ Gom nhóm Vấn đề</button>
+                <button data-dim1="table" class="px-3 py-1 rounded-md border transition-colors ${tabCls(activeDim1 === 'table')}">📋 Bảng Danh sách</button>
+              </div>
+              ${detailCrumb}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              ${activeDim1 === 'master' && !inDetail ? `<label class="inline-flex items-center gap-1.5 cursor-pointer text-[var(--muted-foreground)]"><input id="chk-overlay" type="checkbox" ${state.showOverlay ? 'checked' : ''} /> Hiện màu kết quả</label>` : ''}
+              <span class="font-mono text-[var(--muted-foreground)]">Hiển thị: <b class="text-[var(--foreground)]">${matchedIds.length}</b> / ${allCount} TC</span>
+              ${hasActiveFilter() ? `<button id="btn-clear-filters" class="px-2 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] hover:opacity-85">↺ Xóa lọc</button>` : ''}
+            </div>
+          </div>
+
+          <div class="px-3.5 py-2.5 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-bold uppercase tracking-wide text-[var(--muted-foreground)] whitespace-nowrap mr-1">Lọc</span>
+              <select id="verdict-scope" aria-label="Phạm vi kết quả" class="px-2 py-1 border rounded bg-[var(--card)]"><option value="case" ${state.resultScope==='case'?'selected':''}>Toàn testcase</option><option value="check" ${state.resultScope==='check'?'selected':''}>Có phép kiểm tương ứng</option></select>
+              <button data-help="${esc(verdictGuide.ALL)}" aria-label="Tất cả · ${esc(verdictGuide.ALL)}" data-vfilter="ALL"  class="px-2.5 py-1 rounded-md border font-mono transition-colors ${state.verdictFilter === 'ALL' ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'border-[var(--card-border)] hover:border-[var(--primary)]'}">Tất cả · ${baseIds.length}</button>
+              ${VERDICT_ORDER.filter(k=>k!=='PARTIAL'||state.resultScope==='case').map(vk => {
+                const m = VERDICT_META[vk];
+                const cnt = baseIds.filter(id=>matchesVerdict(id,vk)).length;
+                const active = state.verdictFilter === vk;
+                return `<button data-help="${esc(verdictGuide[vk])}" aria-label="${esc(m.short)} · ${cnt} · ${esc(verdictGuide[vk])}" data-vfilter="${vk}" class="px-2.5 py-1 rounded-md border font-mono transition-colors ${active ? 'font-semibold' : 'hover:border-[var(--primary)]'}" style="color:${active ? 'var(--foreground)' : m.color};background:${active ? m.bg : 'transparent'};border-color:${active ? m.color : 'var(--card-border)'};${active ? `box-shadow:0 0 0 1px ${m.color}` : ''}">${simulated()?'MP · ':''}${m.short} · ${cnt}</button>`;
+              }).join('')}
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <p class="w-full" id="filter-guide" aria-live="polite">${esc(verdictGuide[state.verdictFilter])} ${state.resultScope==='check'?'Đếm mỗi ca một lần trong từng nhóm. Một ca có thể thuộc nhiều nhóm.':''}
+              ${baseIds.some(t=>getActiveResult(t).stale)?'<b>Đang xem lịch sử có thiết kế cũ. Số liệu chỉ áp dụng cho lượt này.</b>':''}</p>
+              <select id="f-scope"  class="px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)]">
+                <option value="ALL" ${state.scopeFilter === 'ALL' ? 'selected' : ''}>Tất cả nhóm và mô hình</option>
+                <optgroup label="Theo nhóm mô hình">${groups.map(g=>`<option value="CAT:${esc(g)}" ${state.scopeFilter==='CAT:'+g?'selected':''}>${esc(g)}</option>`).join('')}</optgroup>
+                <optgroup label="Theo cụm nghiệp vụ">${CLUSTER_ORDER.map(ck => `<option value="CLUSTER:${ck}" ${state.scopeFilter === 'CLUSTER:' + ck ? 'selected' : ''}>Cụm: ${esc(CLUSTER_META[ck])}</option>`).join('')}</optgroup>
+                <optgroup label="Theo mô hình hoặc checklist">${DATA.modelsOrder.map(mid => `<option value="MODEL:${mid}" ${state.scopeFilter === 'MODEL:' + mid ? 'selected' : ''}>${mid} · ${esc(DATA.models[mid].title)}</option>`).join('')}</optgroup>
+              </select>
+              <select id="f-profile" class="px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)]">
+                <option value="ALL" ${state.profileFilter === 'ALL' ? 'selected' : ''}>Mọi điều kiện chạy</option>
+                <option value="READY_1USER" ${state.profileFilter === 'READY_1USER' ? 'selected' : ''}>Chạy ngay (1 user đọc)</option>
+                <option value="NEEDS_ROLE" ${state.profileFilter === 'NEEDS_ROLE' ? 'selected' : ''}>Cần Role / Scope khác</option>
+                <option value="NEEDS_SEED_MUTATE" ${state.profileFilter === 'NEEDS_SEED_MUTATE' ? 'selected' : ''}>Cần Seed / Ghi / Hạ tầng</option>
+                <option value="HAS_OPEN_Q" ${state.profileFilter === 'HAS_OPEN_Q' ? 'selected' : ''}>Vướng câu hỏi thiết kế</option>
+              </select>
+              <select id="f-run" class="px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--card)] text-[var(--foreground)]">
+                <option value="ALL" ${state.runFilter === 'ALL' ? 'selected' : ''}>Mọi ca theo trạng thái đang chọn</option>
+                <option value="LIVE_EXEC_DELTA_LATEST" ${state.runFilter === 'LIVE_EXEC_DELTA_LATEST' ? 'selected' : ''}>Δ Biến động chạy thật ở lần mới nhất (${sortedAllTcIds().filter(t=>state.excludeReaudit ? getTcRunInfo(t).liveTransitionType==='LIVE_EXEC_DELTA':getTcRunInfo(t).hasLatestLiveExecDelta).length + ' TC'})</option>
+                <option value="LIVE_EXEC_DELTA_ANY" ${state.runFilter === 'LIVE_EXEC_DELTA_ANY' ? 'selected' : ''}>Δ Từng đổi kết quả giữa các đợt chạy thật</option>
+                <option value="MULTI_LIVE_RUN" ${state.runFilter === 'MULTI_LIVE_RUN' ? 'selected' : ''}>Chạy lại CRM thật ≥ 2 lần</option>
+                <option value="EVIDENCE_REAUDIT" ${state.runFilter === 'EVIDENCE_REAUDIT' ? 'selected' : ''}>🔍 Đợt rà lại log bằng chứng</option>
+                <option value="DESIGN_CHANGED" ${state.runFilter === 'DESIGN_CHANGED' ? 'selected' : ''}>⇄ Đổi thiết kế ca giữa các đợt ghi nhận</option>
+                <option value="LINEAGE_CHANGED" ${state.runFilter === 'LINEAGE_CHANGED' ? 'selected' : ''}>⇄ Toàn bộ ca có phả hệ tách/gộp/chuẩn hóa</option>
+                <optgroup label="Theo từng đợt ghi nhận cụ thể">
+                  ${runs.map(r => `<option value="${esc(r.runId)}" ${state.runFilter === r.runId ? 'selected' : ''}>${r.runSourceKind === 'EVIDENCE_REAUDIT' ? '🔍 Rà log' : r.runSourceKind==='SIMULATION' ? 'Mô phỏng' : '▶ Chạy thật'} ${esc(r.runId)} (${r.executedCount} TC)</option>`).join('')}
+                </optgroup>
+              </select>
+              ${!isSpecificRunSelected() ? `
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border ${state.excludeReaudit ? 'border-[var(--success)] font-semibold' : 'border-[var(--card-border)]'} cursor-pointer select-none" title="Chỉ hiện lần chạy sản phẩm thật">
+                  <input id="chk-exclude-reaudit" type="checkbox" ${state.excludeReaudit ? 'checked' : ''} />
+                  <span>Chỉ chạy thật</span>
+                </label>
+              ` : `
+                <div class="inline-flex rounded border border-[var(--card-border)] overflow-hidden" role="group">
+                  <button data-run-mode="snapshot" class="px-2 py-1 ${state.runViewMode==='snapshot'?'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold':'text-[var(--muted-foreground)]'}">Tại đợt này</button>
+                  <button data-run-mode="latest" class="px-2 py-1 ${state.runViewMode==='latest'?'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold':'text-[var(--muted-foreground)]'}">Mới nhất</button>
+                </div>
+              `}
+              <input id="q-input" type="text" value="${esc(state.query)}" placeholder="Mã TC, ID nghĩa vụ (vd multi-04), mệnh đề..." class="px-2.5 py-1 rounded border border-[var(--card-border)] bg-transparent text-xs w-64 focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+          </div>
+
+          ${state.toast ? `<div class="mx-3.5 mb-2.5 px-3 py-1.5 rounded-md border border-[var(--success)] text-xs font-medium" style="color:var(--success);background:rgba(34,197,94,0.1)">${esc(state.toast)}</div>` : ''}
+        </header>
+      `;
+    }
+
+    function bindTopBar() {
+      document.getElementById('verdict-scope').onchange=e=>{
+        state.resultScope=e.target.value;
+        if(state.verdictFilter==='PARTIAL') state.verdictFilter='ALL';
+        enforceDetailInFilter();render();
+      };
+      appEl.querySelectorAll('[data-help]').forEach(b=>{
+        const show=()=>{document.getElementById('filter-guide').textContent=b.dataset.help};
+        const restore=()=>{document.getElementById('filter-guide').innerHTML=guide};
+        const guide=document.getElementById('filter-guide').innerHTML;
+        b.setAttribute('aria-describedby','filter-guide');
+        b.onmouseenter=b.onfocus=show;b.onmouseleave=b.onblur=restore;
+      });
+      appEl.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>{clearAllFilters();state.runFilter=b.dataset.sim;state.runViewMode='snapshot';render()});
+      document.getElementById('btn-open-runs').addEventListener('click', openRunsDialog);
+      document.getElementById('btn-open-ba').addEventListener('click', () => openBaDialog());
+      appEl.querySelectorAll('[data-dim1]').forEach(b => b.addEventListener('click', () => setBaseView(b.getAttribute('data-dim1'))));
+      appEl.querySelectorAll('[data-vfilter]').forEach(b => b.addEventListener('click', () => {
+        const vk = b.getAttribute('data-vfilter');
+        state.verdictFilter = (vk !== 'ALL' && state.verdictFilter === vk) ? 'ALL' : vk;
+        enforceDetailInFilter(); render();
+      }));
+      appEl.querySelectorAll('[data-run-mode]').forEach(b => b.addEventListener('click', () => {
+        state.runViewMode = b.getAttribute('data-run-mode');
+        render();
+      }));
+      const exRa = document.getElementById('chk-exclude-reaudit');
+      if (exRa) exRa.addEventListener('change', e => {
+        state.excludeReaudit = e.target.checked;
+        if (state.excludeReaudit && isSpecificRunSelected()) state.runFilter='ALL';
+        if (state.excludeReaudit && (state.runFilter === 'EVIDENCE_REAUDIT' || state.runFilter === 'DESIGN_CHANGED')) {
+          state.runFilter = 'LIVE_EXEC_DELTA_LATEST';
+        }
+        enforceDetailInFilter(); render();
+      });
+      const clr = document.getElementById('btn-clear-filters');
+      if (clr) clr.addEventListener('click', () => { clearAllFilters(); render(); });
+      const ov = document.getElementById('chk-overlay');
+      if (ov) ov.addEventListener('change', e => { state.showOverlay = e.target.checked; render(); });
+      document.getElementById('f-scope').addEventListener('change', e => { state.scopeFilter = e.target.value; state.selected = null; enforceDetailInFilter(); render(); });
+      document.getElementById('f-profile').addEventListener('change', e => { state.profileFilter = e.target.value; enforceDetailInFilter(); render(); });
+      document.getElementById('f-run').addEventListener('change', e => {
+        const prevSpecific = isSpecificRunSelected();
+        state.runFilter = e.target.value;
+        if (isSpecificRunSelected()) {
+          state.excludeReaudit = false;
+          if (!prevSpecific) state.runViewMode = 'snapshot';
+        } else if (state.runFilter === 'EVIDENCE_REAUDIT' || state.runFilter === 'DESIGN_CHANGED') {
+          state.excludeReaudit = false;
+        }
+        enforceDetailInFilter(); render();
+      });
+      const qi = document.getElementById('q-input');
+      qi.addEventListener('input', e => {
+        state.query = e.target.value;
+        const pos = e.target.selectionStart;
+        enforceDetailInFilter(); render();
+        const ni = document.getElementById('q-input'); if (ni) { ni.focus(); ni.setSelectionRange(pos, pos); }
+      });
+    }
+
+    function bindCommonNav() {
+      bindTopBar();
+      appEl.querySelectorAll('[data-jump-epic]').forEach(b => b.addEventListener('click', () => openEpicDetail(b.getAttribute('data-jump-epic'), b.getAttribute('data-jump-clause'))));
+      appEl.querySelectorAll('[data-jump-model]').forEach(b => b.addEventListener('click', () => openModelDetail(b.getAttribute('data-jump-model'))));
+      appEl.querySelectorAll('[data-jump-tc]').forEach(b => b.addEventListener('click', () => {
+        const tid = b.getAttribute('data-jump-tc');
+        const oid = b.getAttribute('data-jump-ob');
+        openTcDetail(DATA.tcs[tid].model, tid, oid);
+      }));
+      appEl.querySelectorAll('[data-open-q]').forEach(b => b.addEventListener('click', () => openBaDialog(b.getAttribute('data-open-q'))));
+      appEl.querySelectorAll('[data-open-shot]').forEach(b => b.addEventListener('click', () => openLightbox(b.getAttribute('data-open-shot'))));
+      const backBtn = document.getElementById('btn-back-base');
+      if (backBtn) backBtn.addEventListener('click', () => setBaseView(state.baseView));
+    }
+
+    // ---------- XEM THEO A: SƠ ĐỒ 3 TẦNG ----------
+    function getVisibleGraph() {
+      const visModels = DATA.modelsOrder.filter(mid => !hasActiveFilter() || DATA.models[mid].tcs.some(tcMatchesFilters));
+      const visSet = new Set(visModels);
+      const visSections = DATA.sectionsOrder.filter(sid => {
+        if (!hasActiveFilter()) return true;
+        return DATA.sections[sid].models.some(m => visSet.has(m));
+      });
+      return { visSections, visModels };
+    }
+
+    function getHighlightSet() {
+      if (!state.selected) return null;
+      const s = state.selected;
+      const epics = new Set(), models = new Set(), tcItems = new Set();
+      if (s.kind === 'epic') {
+        epics.add(s.id);
+        DATA.sections[s.id].tcs.filter(tcMatchesFilters).forEach(t => { tcItems.add(t); models.add(DATA.tcs[t].model); tcItems.add('G:' + DATA.tcs[t].model); });
+      } else if (s.kind === 'model' || s.kind === 'tcGroup') {
+        models.add(s.id); tcItems.add('G:' + s.id);
+        DATA.models[s.id].tcs.filter(tcMatchesFilters).forEach(t => { tcItems.add(t); DATA.tcs[t].sections.forEach(e => epics.add(e)); });
+      } else if (s.kind === 'tc') {
+        const tc = DATA.tcs[s.id];
+        if (tc) { tcItems.add(tc.id); tcItems.add('G:' + tc.model); models.add(tc.model); tc.sections.forEach(e => epics.add(e)); }
+      }
+      return { epics, models, tcItems };
+    }
+
+    function shouldAutoExpandTcs(visTcCount) {
+      return state.expandAllTcs || (hasActiveFilter() && visTcCount > 0 && visTcCount <= 15);
+    }
+
+    function drawMasterWires() {
+      const board = document.getElementById('master-board');
+      const svg = document.getElementById('wires-svg');
+      if (!board || !svg) return;
+      const br = board.getBoundingClientRect(); if (!br.width || !br.height) return;
+      svg.setAttribute('viewBox', `0 0 ${br.width} ${br.height}`);
+      const { visSections, visModels } = getVisibleGraph();
+      const visTcCount = visModels.reduce((acc, m) => acc + DATA.models[m].tcs.filter(tcMatchesFilters).length, 0);
+      const autoExp = shouldAutoExpandTcs(visTcCount);
+      const hl = getHighlightSet();
+      const paths = [];
+      visSections.forEach(sid => {
+        const sEl = board.querySelector(`[data-epic-card="${sid}"]`); if (!sEl) return;
+        const r1 = sEl.getBoundingClientRect(); const x1 = r1.right - br.left; const y1 = r1.top + r1.height/2 - br.top;
+        DATA.sections[sid].models.forEach(mid => {
+          const mEl = board.querySelector(`[data-model-card="${mid}"]`); if (!mEl) return;
+          const r2 = mEl.getBoundingClientRect(); const x2 = r2.left - br.left; const y2 = r2.top + r2.height/2 - br.top; const cx = (x1+x2)/2;
+          const linked=DATA.sections[sid].tcs.filter(t=>DATA.tcs[t].model===mid&&tcMatchesFilters(t)); if(!linked.length)return; const hasDirect = linked.some(t => DATA.sections[sid].directTcs.includes(t)&&(state.selected?.kind!=='tc'||t===state.selected.id));
+          const act = hl ? (hl.epics.has(sid) && hl.models.has(mid)) : true;
+          const stroke = hl && act ? 'var(--related)' : sid === 'E16' ? 'var(--warning)' : 'var(--primary)';
+          const op = hl ? (act ? '0.92' : '0.05') : (hasDirect ? (visModels.length <= 6 ? '0.52' : '0.24') : '0.12');
+          paths.push(`<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${cx.toFixed(1)} ${y1.toFixed(1)}, ${cx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${stroke}" stroke-width="${hl && act ? 2.8 : 1.2}" stroke-opacity="${op}" ${!hasDirect?'stroke-dasharray="4 3"':''}/>`);
+        });
+      });
+      visModels.forEach(mid => {
+        const mEl = board.querySelector(`[data-model-card="${mid}"]`); if (!mEl) return;
+        const r1 = mEl.getBoundingClientRect(); const x1 = r1.right - br.left; const y1 = r1.top + r1.height/2 - br.top;
+        const exp = autoExp || state.expandedModels[mid];
+        const targets = exp
+          ? DATA.models[mid].tcs.filter(tcMatchesFilters).map(t => ({ key: t, el: board.querySelector(`[data-tc-card="${t}"]`) }))
+          : [{ key: 'G:'+mid, el: board.querySelector(`[data-tcgroup-card="${mid}"]`) }];
+        targets.forEach(t => {
+          if (!t.el) return;
+          const r2 = t.el.getBoundingClientRect(); const x2 = r2.left - br.left; const y2 = r2.top + r2.height/2 - br.top; const cx = (x1+x2)/2;
+          const act = hl ? (hl.models.has(mid) && hl.tcItems.has(t.key)) : true;
+          paths.push(`<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${cx.toFixed(1)} ${y1.toFixed(1)}, ${cx.toFixed(1)} ${y2.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${hl && act?'var(--related)':'var(--primary)'}" stroke-width="${hl && act ? 2.8 : 1.3}" stroke-opacity="${hl ? (act ? '0.95' : '0.06') : '0.45'}"/>`);
+        });
+      });
+      svg.innerHTML = paths.join('');
+    }
+
+    function auditPanel(impact){
+      const a=DATA.audit;
+      if(!a?.inventory) return '';
+      if(a.inventory!=='matched')return '<div class="text-xs p-2">Chưa có danh mục đối chiếu độc lập cho thiết kế này.</div>';
+      const shared=Object.entries(a.shared);
+      const conflicts=shared.filter(([,v])=>v.state==='conflict');
+      return `<div class="border rounded-lg p-3 mb-2 text-xs space-y-2" style="border-color:var(--card-border);background:var(--card)">
+        <div class="flex flex-wrap gap-2"><b>Đối chiếu yêu cầu</b> · ${Object.keys(a.dependencies).length} nguồn khớp · ${DATA.openQuestions.length} câu hỏi trong danh mục · ${a.gaps.length} câu chưa có ca
+        <span style="color:var(--warning)">${conflicts.length} xung đột nguồn cần chốt</span></div>
+        ${shared.map(([q,x])=>`<details><summary class="cursor-pointer"><b>${esc(x.id)}</b> · ${esc(q)} · ${esc(Object.keys(x.members).join(' / '))}</summary><p class="py-1">${esc(x.reason)}</p><div class="break-all">${x.sources.map(esc).join('<br>')}</div></details>`).join('')}
+        ${DATA.runCatalog?.[0]?.recordCount!=null?`<div class="mt-2"><b>${esc(DATA.runCatalog[0].runId)}</b> · ${DATA.runCatalog[0].runSourceKind==='EVIDENCE_REAUDIT'?'Rà bằng chứng, không chạy lại CRM':'Kết quả theo hồ sơ'} · ${DATA.runCatalog[0].warningCount} ca cần rà bằng chứng</div>`:''}
+        ${a.lineReview?`<details><summary>Dòng chưa gắn nghĩa vụ · ${Object.keys(a.lineReview).length} · còn mở ${Object.values(a.lineReview).filter(x=>x.state==='open').length}</summary>${Object.entries(a.lineReview).map(([k,x])=>`<p class="my-2"><b>${esc(k)} · ${esc(x.state)}</b> ${esc(x.reason)} · ${esc(DATA.clauses[k]?.text)}</p>`).join('')}</details>`:''}
+        ${a.gaps.length?`<div>Đang thiếu ca · ${a.gaps.map(esc).join(' · ')}</div>`:''}
+        ${impact.warnings.map(x=>`<p role="alert" style="color:var(--error)"><b>Kiểm lại tổ hợp</b> · ${esc(x)}</p>`).join('')}
+        ${[['Không áp dụng',impact.skipped],['Bổ sung',impact.added],['Thay kịch bản',impact.replaced]].map(([title,ids])=>ids.length?`<div>${title} · ${ids.map(t=>tcChip(t,true)).join(' ')}</div>`:'').join('')}
+        <details><summary class="cursor-pointer">Nguồn đối chiếu · ${a.untraced.length} dòng cần rà vì chưa gắn trực tiếp nghĩa vụ</summary><div class="break-all">${a.untraced.map(esc).join(' · ')}</div>Kiểm tra theo danh mục đã khai báo. Chọn thử chỉ tác động file này, chưa phê duyệt nghiệp vụ.<div class="break-all">${Object.keys(a.dependencies).map(esc).join('<br>')}</div></details></div>`;
+    }
+
+    function renderMaster() {
+      const { visSections, visModels } = getVisibleGraph();
+      const visTcCount = visModels.reduce((acc, m) => acc + DATA.models[m].tcs.filter(tcMatchesFilters).length, 0);
+      const autoExp = shouldAutoExpandTcs(visTcCount);
+      if (state.selected && !(state.selected.kind==='epic'?visSections.includes(state.selected.id):state.selected.kind==='tc'?tcMatchesFilters(state.selected.id):visModels.includes(state.selected.id))) state.selected=null;
+      const hl = getHighlightSet();
+      const filtering = hasActiveFilter();
+
+      if (visTcCount === 0 && filtering) {
+        appEl.innerHTML = renderTopBar() + `<div class="p-8 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-center text-xs text-[var(--muted-foreground)]">Không có Test Case nào khớp bộ lọc hiện tại.</div>`;
+        bindCommonNav(); return;
+      }
+
+      appEl.innerHTML = renderTopBar() + `
+        ${auditPanel(computeBaImpactSummary())}${catalog()}${mappingBar(hl)}<div class="w-full overflow-x-auto select-none">
+          <div id="master-board" class="relative min-w-[920px] grid grid-cols-3 gap-x-12 py-1 items-start">
+            <svg id="wires-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+
+            <div class="relative z-10 space-y-2 min-w-0">
+              <div class="flex items-center justify-between pb-1.5 border-b border-[var(--card-border)] text-xs font-semibold text-[var(--muted-foreground)]">
+                <span>① EPIC (${visSections.length}/${DATA.sectionsOrder.length})</span>
+                <span>Liền · trực tiếp　Đứt · ngữ cảnh</span>
+              </div>
+              <div class="space-y-2">
+                ${visSections.map(sid => {
+                  const sec = DATA.sections[sid];
+                  const matchedInSec = sec.tcs.filter(tcMatchesFilters);
+                  const act = !hl || hl.epics.has(sid);
+                  const picked = state.selected?.kind === 'epic' && state.selected.id === sid;
+                  const metaNote = sec.unlinkedClauseCount > 0
+                    ? ` · ${sec.unlinkedClauseCount} chưa gắn NV`
+                    : (sec.nonNormativeUnlinkedCount ? ` · ${sec.nonNormativeUnlinkedCount} chú dẫn` : '');
+                  return `
+                    <div data-epic-card="${sid}" class="rounded-lg border bg-[var(--card)] px-3 py-2 cursor-pointer transition-all min-w-0 ${picked?'border-[var(--primary)] ring-1':'border-[var(--card-border)] hover:border-[var(--primary)]'} ${act?'opacity-100':'opacity-25'}">
+                      <div class="flex items-center justify-between gap-2 min-w-0">
+                        <span class="text-xs font-bold truncate">${esc(sid)} · ${esc(sec.short)}</span>
+                        <button data-open-epic="${sid}" class="shrink-0 px-2 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]">Chi tiết ↗</button>
+                      </div>
+                      <div class="flex items-center justify-between gap-2 mt-0.5 text-xs text-[var(--muted-foreground)]">
+                        <span style="white-space:normal">${filtering ? `${matchedInSec.length}/${sec.tcs.length} TC khớp` : `${sec.directTcs.length} TT · ${sec.contextTcs.length} NC${metaNote}`}</span>
+                        ${miniVerdictStrip(filtering ? matchedInSec : sec.tcs)}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="relative z-10 space-y-2 min-w-0">
+              <div class="flex items-center justify-between pb-1.5 border-b border-[var(--card-border)] text-xs font-semibold text-[var(--muted-foreground)]">
+                <span>② MODEL (${visModels.filter(k=>!DATA.models[k].checklist).length}/${DATA.modelsOrder.filter(k=>!DATA.models[k].checklist).length})${visModels.some(k=>DATA.models[k].checklist)?" + CL":""}</span>
+                <span>${Object.keys(DATA.obligations).length} Nghĩa vụ</span>
+              </div>
+              <div class="space-y-2">
+                ${visModels.map(mid => {
+                  const mod = DATA.models[mid];
+                  const matchedInMod = mod.tcs.filter(tcMatchesFilters);
+                  const act = !hl || hl.models.has(mid);
+                  const picked = state.selected?.kind === 'model' && state.selected.id === mid;
+                  return `
+                    <div data-model-card="${mid}" class="rounded-lg border bg-[var(--card)] px-3 py-2 cursor-pointer transition-all min-w-0 ${picked?'border-[var(--primary)] ring-1':'border-[var(--card-border)] hover:border-[var(--primary)]'} ${act?'opacity-100':'opacity-25'}">
+                      <div class="flex items-center justify-between gap-2 min-w-0">
+                        <span class="text-xs font-bold truncate">${esc(mid)} · ${esc(mod.title)}</span>
+                        <button data-open-model="${mid}" class="shrink-0 px-2 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]">Chi tiết ↗</button>
+                      </div><span class="mxtag">${esc(CAT[mid][0])} · ${esc(CAT[mid][1])}</span>
+                      <div class="flex items-center justify-between gap-2 mt-0.5 text-xs text-[var(--muted-foreground)]">
+                        <span style="white-space:normal">${filtering ? `${matchedInMod.length}/${mod.tcs.length} TC khớp` : esc(CAT[mid][2])}</span>
+                        ${miniVerdictStrip(filtering ? matchedInMod : mod.tcs)}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="relative z-10 space-y-2 min-w-0">
+              <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)] text-xs font-semibold text-[var(--muted-foreground)]">
+                <span>③ TEST CASE (${visTcCount}/${Object.keys(DATA.tcs).length})</span>
+                ${autoExp && !state.expandAllTcs ? `<span class="text-xs font-normal">Tự bung (≤ 15 TC)</span>` : `<button id="toggle-all-tcs" class="px-2 py-0.5 rounded border border-[var(--card-border)] text-[var(--foreground)] hover:border-[var(--primary)]">${state.expandAllTcs?'Gom lại ▴':'Bung TC ▾'}</button>`}
+              </div>
+              <div class="space-y-2">
+                ${visModels.map(mid => {
+                  const mod = DATA.models[mid];
+                  const shown = mod.tcs.filter(tcMatchesFilters);
+                  const isExp = autoExp || state.expandedModels[mid];
+                  if (!isExp) {
+                    const act = !hl || hl.tcItems.has('G:'+mid);
+                    const picked = state.selected?.kind === 'tcGroup' && state.selected.id === mid;
+                    const realIdLabel = formatShortIdList(shown);
+                    return `
+                      <div data-tcgroup-card="${mid}" class="rounded-lg border bg-[var(--card)] px-3 py-2 cursor-pointer transition-all min-w-0 ${picked?'border-[var(--primary)] ring-1':'border-[var(--card-border)] hover:border-[var(--primary)]'} ${act?'opacity-100':'opacity-25'}">
+                        <div class="flex items-center justify-between gap-1.5 min-w-0">
+                          <span class="text-xs font-bold truncate">Bộ TC ${esc(mid)} (${shown.length} ca)</span>
+                          <div class="flex items-center gap-1 shrink-0">
+                            <button data-exp-model="${mid}" class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">▾</button>
+                            <button data-open-tcgroup="${mid}" class="px-2 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]">Chi tiết ↗</button>
+                          </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mt-0.5 text-xs text-[var(--muted-foreground)]">
+                          <span class="truncate font-mono" title="${esc(shown.join(', '))}">${esc(realIdLabel)}</span>
+                          ${miniVerdictStrip(shown)}
+                        </div>
+                      </div>
+                    `;
+                  }
+                  return `
+                    <div class="p-2 rounded-lg border border-[var(--card-border)] space-y-1.5">
+                      <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-1">
+                        <span class="font-semibold">Nhóm ${esc(mid)} (${shown.length})</span>
+                        ${!autoExp ? `<button data-exp-model="${mid}">Thu gọn ▴</button>` : ''}
+                      </div>
+                      ${shown.map(tid => {
+                        const tc = DATA.tcs[tid]; const info = getTcRunInfo(tid); const res = getActiveResult(tid);
+                        const runCntShown = state.excludeReaudit ? info.liveRunCount : info.runCount;
+                        const act = !hl || hl.tcItems.has(tid);
+                        return `
+                          <div data-tc-card="${tid}" class="rounded-md border bg-[var(--card)] px-2.5 py-1.5 cursor-pointer min-w-0 ${state.selected?.id===tid?'border-[var(--primary)] ring-1':'border-[var(--card-border)] hover:border-[var(--primary)]'} ${act?'opacity-100':'opacity-25'}">
+                            <div class="flex items-center justify-between gap-1.5 min-w-0">
+                              <span class="text-xs font-mono font-semibold truncate">${esc(tid)}${runCntShown>1?` <span class="text-[var(--muted-foreground)] font-normal">(${runCntShown}x)</span>`:''}</span>
+                              <div class="flex items-center gap-1 shrink-0">
+                                ${state.showOverlay ? verdictPill(res.verdict, true, res) : ''}
+                                <button data-open-tc="${tid}" data-tc-mod="${mid}" class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]">↗</button>
+                              </div>
+                            </div>
+                            <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${esc(tc.name)}</div>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      bindCommonNav();
+      const tgl = document.getElementById('toggle-all-tcs');
+      if (tgl) tgl.addEventListener('click', () => { state.expandAllTcs = !state.expandAllTcs; render(); });
+      appEl.querySelectorAll('[data-epic-card]').forEach(el => { const id = el.getAttribute('data-epic-card'); el.addEventListener('click', () => { state.selected = state.selected?.kind==='epic'&&state.selected.id===id?null:{kind:'epic',id}; render(); }); });
+      appEl.querySelectorAll('[data-model-card]').forEach(el => { const id = el.getAttribute('data-model-card'); el.addEventListener('click', () => { state.selected = state.selected?.kind==='model'&&state.selected.id===id?null:{kind:'model',id}; render(); }); });
+      appEl.querySelectorAll('[data-tcgroup-card]').forEach(el => { const id = el.getAttribute('data-tcgroup-card'); el.addEventListener('click', () => { state.selected = state.selected?.kind==='tcGroup'&&state.selected.id===id?null:{kind:'tcGroup',id}; render(); }); });
+      appEl.querySelectorAll('[data-tc-card]').forEach(el => { const id = el.getAttribute('data-tc-card'); el.addEventListener('click', () => { state.selected = state.selected?.kind==='tc'&&state.selected.id===id?null:{kind:'tc',id}; render(); }); });
+      appEl.querySelectorAll('[data-exp-model]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const m = b.getAttribute('data-exp-model'); state.expandedModels[m] = !state.expandedModels[m]; if(state.selected?.kind==='tcGroup'&&state.selected.id===m)state.selected={kind:'model',id:m}; render(); }));
+      appEl.querySelectorAll('[data-open-epic]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openEpicDetail(b.getAttribute('data-open-epic')); }));
+      appEl.querySelectorAll('[data-open-model]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openModelDetail(b.getAttribute('data-open-model')); }));
+      appEl.querySelectorAll('[data-open-tcgroup]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openTcDetail(b.getAttribute('data-open-tcgroup'), 'ALL'); }));
+      appEl.querySelectorAll('[data-open-tc]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openTcDetail(b.getAttribute('data-tc-mod'), b.getAttribute('data-open-tc')); }));
+
+      paintMapping(hl); const boardEl = document.getElementById('master-board');
+      if (boardEl && window.ResizeObserver) {
+        if (window._v8RO) window._v8RO.disconnect();
+        window._v8RO = new ResizeObserver(() => requestAnimationFrame(drawMasterWires));
+        window._v8RO.observe(boardEl);
+      }
+      requestAnimationFrame(drawMasterWires);
+    }
+
+    // ---------- XEM THEO B: GOM NHÓM VẤN ĐỀ ----------
+    function renderTriageMode() {
+      const matchedIds = getMatchedIds();
+      const pt = partitionTriage(matchedIds);
+      const qDec = state.baDecisions.questions || {};
+      const dDec = state.baDecisions.drifts || {};
+      const openPassByDefault = state.verdictFilter === 'PASS';
+
+      if (matchedIds.length === 0) {
+        appEl.innerHTML = renderTopBar() + `<div class="p-8 rounded-xl border border-[var(--card-border)] bg-[var(--card)] text-center text-xs text-[var(--muted-foreground)]">Không có Test Case nào khớp bộ lọc hiện tại.</div>`;
+        bindCommonNav(); return;
+      }
+
+      const failHtml = pt.failCount > 0 ? `
+        <section class="rounded-xl border border-[var(--error)] bg-[var(--card)] overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold uppercase tracking-wide" style="color:var(--error)">FAIL · Cần kiểm tra lỗi (${pt.failCount} TC · ${Object.keys(pt.failByBug).length} mã Bug)</span>
+            <span class="text-[var(--muted-foreground)]">Gom theo mã Bug</span>
+          </div>
+          <div class="p-3 grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+            ${Object.keys(pt.failByBug).sort().map(bugKey => `
+              <div class="p-3 rounded-lg border border-[var(--card-border)] space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono font-bold px-2 py-0.5 rounded border border-[var(--error)]" style="color:var(--error)">${esc(bugKey)}</span>
+                  <span class="text-[var(--muted-foreground)]">${pt.failByBug[bugKey].length} TC</span>
+                </div>
+                ${pt.failByBug[bugKey].map(tid => {
+                  const tc = DATA.tcs[tid]; const res = getActiveResult(tid);
+                  return `<div class="p-2.5 rounded border border-[var(--card-border)] space-y-1"><div class="flex flex-wrap items-center justify-between gap-1"><button data-jump-tc="${tid}" class="font-mono font-bold hover:underline">${esc(tid)} · ${esc(tc.name)} ↗</button>${evidenceLevelBadge(res, true)}</div><div><b style="color:var(--error)">Hard FAIL:</b> <span class="text-[var(--muted-foreground)]">${esc(tc.mustNot)}</span></div><div><b>Thực tế:</b><div class="mt-0.5 text-[var(--muted-foreground)]">${fmtRichText(res.observed)}</div></div></div>`;
+                }).join('')}
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      ` : '';
+
+      const partialHtml = pt.partialCount > 0 ? `
+        <section class="rounded-xl border bg-[var(--card)] overflow-hidden" style="border-color:var(--chart-2, #06b6d4)">
+          <div class="px-4 py-2.5 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold uppercase tracking-wide" style="color:var(--chart-2, #06b6d4)">PARTIAL · Đã kiểm một phần theo nghĩa vụ (${pt.partialCount} TC · đủ danh sách subCheck bắt buộc)</span>
+            <span class="text-[var(--muted-foreground)]">Không tính PASS toàn ca khi còn subCheck chưa đạt</span>
+          </div>
+          <div class="p-3 grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+            ${pt.partialIds.map(tid => {
+              const tc = DATA.tcs[tid]; const res = getActiveResult(tid);
+              return `
+                <div class="p-3 rounded-lg border border-[var(--card-border)] space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <button data-jump-tc="${tid}" class="font-mono font-bold hover:underline">${esc(tid)} · ${esc(tc.name)} ↗</button>
+                    <div class="flex items-center gap-1">${evidenceLevelBadge(res, true)}${verdictPill('PARTIAL', true)}</div>
+                  </div>
+                  <div class="space-y-1">
+                    ${(res.subChecks || []).map(sc => `<div class="p-2 rounded border border-[var(--card-border)] flex items-start justify-between gap-2"><div class="flex-1 min-w-0"><div class="font-medium"><span class="font-mono text-[var(--muted-foreground)]">#${esc(sc.obligationId || sc.id)}</span> · ${esc(sc.target)}</div><div class="text-[var(--muted-foreground)] mt-1">${sc.actual?`<div class="mb-1 font-mono">${esc(sc.actual.layers.join(' · '))} · ${esc((sc.basis||[]).join(', '))}</div>`:''}${fmtRichText(sc.note)}</div></div>${verdictPill(sc.verdict, true, res)}</div>`).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      ` : '';
+
+      const driftHtml = pt.driftCount > 0 ? `
+        <section class="rounded-xl border bg-[var(--card)] overflow-hidden" style="border-color:var(--chart-4, #a855f7)">
+          <div class="px-4 py-2.5 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold uppercase tracking-wide" style="color:var(--chart-4, #a855f7)">DRIFT · Lệch Spec ↔ Bản Dev (${pt.driftCount} TC · ${pt.driftGroups.length} nhóm)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="border-b border-[var(--card-border)]"><th class="p-2.5 font-semibold">Nhóm lệch</th><th class="p-2.5 font-semibold w-72">TC đang khớp (${pt.driftCount})</th><th class="p-2.5 font-semibold w-60">Hướng xử lý BA/PO</th></tr></thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                ${pt.driftGroups.map(g => {
+                  const cur = dDec[g.id] || {};
+                  return `<tr><td class="p-2.5 align-top"><div class="font-bold"><span class="font-mono">${esc(g.id)}</span> · ${esc(g.title)}</div><div class="text-[var(--muted-foreground)] mt-0.5">${esc(g.impact)}</div></td><td class="p-2.5 align-top"><div class="flex flex-wrap gap-1">${g.tcs.map(tid => tcChip(tid, true)).join('')}</div></td><td class="p-2.5 align-top">${g.id==='DRIFT-OTHER'?'—':`<select data-ba-drift="${esc(g.id)}" class="w-full px-2 py-1 rounded border border-[var(--card-border)] bg-[var(--card)] text-xs"><option value="" ${!cur.action?'selected':''}>— Chưa chốt —</option><option value="OPEN_DEV_TICKET" ${cur.action==='OPEN_DEV_TICKET'?'selected':''}>Giữ Spec · Mở ticket Dev</option><option value="UPDATE_SPEC_DEFER" ${cur.action==='UPDATE_SPEC_DEFER'?'selected':''}>Cập nhật Spec · Hoãn đợt sau</option></select>`}</td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ` : '';
+
+      const e16Html = pt.e16Count > 0 ? `
+        <section class="rounded-xl border border-[var(--warning)] bg-[var(--card)] overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-[var(--card-border)] text-xs font-bold uppercase tracking-wide text-[var(--warning)]">E16 · Chờ chốt nghiệp vụ khi chạy (${pt.e16Count} TC)</div>
+          <div class="p-3 space-y-3 text-xs">
+            ${Object.keys(pt.e16ByQ).sort().map(qid => {
+              const qObj = DATA.openQuestions.find(q => q.id === qid);
+              const cur = qDec[qid] || {};
+              return `<div class="p-3 rounded-lg border border-[var(--card-border)] space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-bold"><span class="font-mono text-[var(--warning)]">${esc(qid)}</span>${qObj ? ` · ${esc(qObj.title)}` : ''}</span><div class="flex flex-wrap gap-1">${pt.e16ByQ[qid].map(tid => tcChip(tid, true)).join('')}</div></div>${qObj ? `<div class="text-[var(--muted-foreground)]">${esc(qObj.specAsks)}</div><div class="space-y-1.5">${qObj.options.map(opt => `<div class="p-2 rounded border ${cur.choice===opt.id?'border-[var(--primary)]':'border-[var(--card-border)]'}"><label class="flex items-start gap-2 cursor-pointer"><input type="radio" name="tri-ba-${esc(qid)}" data-ba-q="${esc(qid)}" value="${esc(opt.id)}" ${cur.choice===opt.id?'checked':''} class="mt-0.5"/><span><b class="font-mono">${esc(opt.id)}</b> — ${esc(opt.label)}</span></label>${renderOptionImpactPreview(opt, cur.choice===opt.id)}</div>`).join('')}</div>` : ''}</div>`;
+            }).join('')}
+          </div>
+        </section>
+      ` : '';
+
+      const blockedHtml = pt.blockedCount > 0 ? `
+        <section class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-[var(--card-border)] text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">BLOCK · Thiếu điều kiện thực thi (${pt.blockedCount} TC · ${pt.blockedBuckets.length} nhóm mở khóa)</div>
+          <div class="p-3 grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs">
+            ${pt.blockedBuckets.map(bk => `<div class="p-3 rounded-lg border border-[var(--card-border)] space-y-2"><div class="flex items-center justify-between"><span class="font-mono font-bold px-1.5 py-0.5 rounded border border-[var(--card-border)]">${bk.id}</span><span class="font-mono font-bold">${bk.tcs.length} TC</span></div><div class="font-bold">${esc(bk.title)}</div><p class="text-[var(--muted-foreground)]">${esc(bk.desc)}</p><div class="flex flex-wrap gap-1 pt-1">${bk.tcs.map(tid => tcChip(tid, true)).join('')}</div></div>`).join('')}
+          </div>
+        </section>
+      ` : '';
+
+      const passHtml = pt.passCount > 0 ? `
+        <details class="rounded-xl border border-[var(--success)] bg-[var(--card)] overflow-hidden" ${openPassByDefault ? 'open' : ''}>
+          <summary class="px-4 py-2.5 cursor-pointer flex flex-wrap items-center justify-between gap-2 text-xs font-bold select-none">
+            <span class="uppercase tracking-wide" style="color:var(--success)">PASS · Đạt mức ca kiểm (${pt.passCount} TC · 📦 ${pt.passEvidence.case_level} mức ca gộp v4, 🔬 ${pt.passEvidence.obligation_level} đủ subCheck nghĩa vụ)</span>
+            <span class="font-normal text-[var(--muted-foreground)]">${openPassByDefault ? 'Đang mở' : 'Bấm để mở rộng'}</span>
+          </summary>
+          <div class="p-3 pt-2 border-t border-[var(--card-border)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            ${CLUSTER_ORDER.filter(ck => pt.passByCluster[ck]).map(ck => `<div class="p-3 rounded-lg border border-[var(--card-border)] space-y-2"><div class="flex items-center justify-between"><span class="font-bold">${esc(CLUSTER_META[ck])}</span><span class="font-mono font-bold" style="color:var(--success)">${pt.passByCluster[ck].length} TC</span></div><div class="flex flex-wrap gap-1">${pt.passByCluster[ck].map(tid => tcChip(tid, true)).join('')}</div></div>`).join('')}
+          </div>
+        </details>
+      ` : '';
+
+      appEl.innerHTML = renderTopBar() + `<div class="space-y-3.5">${[['Thiếu bằng chứng',pt.insufficientIds],['Chưa chạy',pt.untestedIds],['Cờ DRIFT',matchedIds.filter(t=>getActiveResult(t).subChecks?.some(x=>x.drift))]].map(([title,ids])=>ids?.length?`<details open class="p-3 border rounded-lg"><summary>${title} · ${ids.length}</summary><div class="flex flex-wrap gap-2">${ids.map(t=>tcChip(t,true)).join('')}</div></details>`:'').join('')}${failHtml}${partialHtml}${driftHtml}${e16Html}${blockedHtml}${passHtml}</div>`;
+      bindCommonNav();
+      bindBaInputs(appEl, () => render());
+    }
+
+    // ---------- XEM THEO C: BẢNG DANH SÁCH ----------
+    function renderTableMode() {
+      const ids = getMatchedIds();
+      const snapOn = isSnapshotModeActive();
+      const modeDesc = snapOn
+        ? `Số liệu Snapshot tại ${esc(state.runFilter)}`
+        : (state.excludeReaudit ? 'Số liệu chạy CRM thật mới nhất (đã loại đợt rà log)' : 'Số liệu ghi nhận mới nhất (Latest)');
+      appEl.innerHTML = renderTopBar() + `
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-x-auto">
+          <div class="px-4 py-2 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-bold">Bảng chi tiết ${ids.length} Test Case — ${modeDesc}</span>
+            <span class="text-[var(--muted-foreground)]">🔒 Chỉ đọc · Nạp kết quả mới qua <code>runs/*.run.json</code> + <code>Danh sách phép kiểm</code> + <code>kit.py view --view test</code></span>
+          </div>
+          ${ids.length === 0 ? `<div class="p-8 text-center text-xs text-[var(--muted-foreground)]">Không có Test Case nào khớp bộ lọc hiện tại.</div>` : `
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="border-b border-[var(--card-border)]"><th class="p-2.5 font-semibold w-56">Test Case &amp; Nghĩa vụ</th><th class="p-2.5 font-semibold w-44">Điều kiện chạy</th><th class="p-2.5 font-semibold w-60">${snapOn ? 'Kết quả tại đợt này' : 'Kết quả &amp; Mức bằng chứng'}</th><th class="p-2.5 font-semibold">Dữ liệu thực &amp; Quan sát</th><th class="p-2.5 font-semibold w-36 text-right">Truy vết &amp; Lịch sử</th></tr></thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                ${ids.map(tid => {
+                  const tc = DATA.tcs[tid]; const info = getTcRunInfo(tid); const res = getActiveResult(tid);
+                  const prevList = state.excludeReaudit ? (info.previousLiveRuns || []) : (info.previousRuns || []);
+                  const oldCnt = prevList.length;
+                  return `
+                    <tr>
+                      <td class="p-2.5 align-top space-y-1">
+                        <div>
+                          <button data-jump-tc="${tid}" class="font-mono font-bold text-[var(--foreground)] hover:underline">${esc(tid)} ↗</button>
+                          <span class="text-[var(--muted-foreground)] ml-1">(${esc(tc.model)})</span>
+                        </div>
+                        <div class="text-[var(--muted-foreground)] leading-snug">${esc(tc.name)}</div>
+                        <div class="flex flex-wrap gap-1">${(tc.obligationIds || []).map(oid => `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--muted-foreground)]">#${esc(oid)}</span>`).join('')}</div>
+                        ${res.bugRef ? `<span class="inline-block px-1.5 py-0.5 rounded font-mono text-xs border border-[var(--error)]" style="color:var(--error)">${esc(res.bugRef)}</span>` : ''}
+                      </td>
+                      <td class="p-2.5 align-top space-y-1 text-[var(--muted-foreground)]"><div>${esc(MODE_LABELS[tc.execProfile.mode])}</div><div>${esc(ACCOUNT_LABELS[tc.execProfile.account])}</div><div>${esc(DATA_LABELS[tc.execProfile.data])}</div></td>
+                      <td class="p-2.5 align-top space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-1">${verdictPill(res.verdict, false, res)}${changeKindBadge(res)}</div>
+                        <div>${evidenceLevelBadge(res, true)}</div>
+                        <div class="font-mono text-xs text-[var(--foreground)]">${esc(res.runId || '—')}</div>
+                        <div class="font-mono text-[var(--muted-foreground)]">${esc(fmtTime(res.executedAt))}</div>
+                        <div class="font-mono text-[var(--muted-foreground)]">Chạy thật: ${info.liveRunCount}x${info.reauditCount ? ` · Rà log: ${info.reauditCount}x` : ''}</div>
+                      </td>
+                      <td class="p-2.5 align-top space-y-1">
+                        ${res.selectedData ? `<div><b>Dữ liệu:</b> <span class="text-[var(--muted-foreground)]">${esc(res.selectedData)}</span></div>` : ''}
+                        <div><b>Quan sát:</b><div class="mt-0.5 text-[var(--muted-foreground)]">${fmtRichText(res.observed || 'Chưa có dữ liệu chạy.')}</div></div>
+                        ${(res.subChecks || []).length ? `<div class="flex flex-wrap gap-1 pt-0.5">${res.subChecks.map(sc => `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[var(--card-border)]">${verdictPill(sc.verdict, true, res)} <span class="font-mono">${esc(sc.id)}</span></span>`).join('')}</div>` : ''}
+                        ${res.evidenceRef ? `<div class="text-[var(--muted-foreground)]"><b>Bằng chứng:</b> <span class="font-mono">${esc(res.evidenceRef)}</span></div>` : ''}
+                      </td>
+                      <td class="p-2.5 align-top text-right"><button data-jump-tc="${tid}" class="px-2 py-1 rounded border border-[var(--card-border)] hover:border-[var(--primary)] whitespace-nowrap">${oldCnt > 0 ? `Xem (${oldCnt} cũ) ↗` : 'Chi tiết ↗'}</button></td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          `}
+        </div>
+      `;
+      bindCommonNav();
+    }
+
+    function getClauseAuditCategory(cl) {
+      if (cl.kind === 'normative' && !cl.obligationIds.length) return 'MISSING_NORMATIVE';
+      if (cl.directTcs.length > 0) return 'DIRECT';
+      if (cl.obligationIds.length) return 'ATO_ONLY';
+      if (cl.contextTcs.length > 0) return 'CONTEXT';
+      if (cl.kind === 'normative') return 'MISSING_NORMATIVE';
+      return 'NON_NORMATIVE';
+    }
+
+    function renderObligationEvidenceRow(oid, link, impact) {
+      const tid = link.tcId;
+      const res = getActiveResult(tid);
+      const matchingSubs = (res.subChecks || []).filter(sc => (link.subCheckIds || []).includes(sc.id) || sc.obligationId === oid);
+      const baLocked = (impact.lockedExpectedByTc[tid] || []).filter(x=>!DATA.obligations[oid]?.question||DATA.obligations[oid].question===x.questionId);
+      const expText = [link.expectedBinding,...baLocked.map(x=>`[Dự kiến ${decisionLabel(x)}] ${x.lockedExpected}`)].join(' · ');
+
+      return `
+        <div class="p-2 rounded border border-[var(--card-border)] space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${tcChip(tid, true, oid)}
+              <span class="font-mono text-[var(--muted-foreground)]">subCheck bắt buộc: ${esc((link.subCheckIds || []).join(', '))}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1">${evidenceLevelBadge(res, true)}${verdictPill(res.verdict, true, res)}</div>
+          </div>
+          <div><b>Kỳ vọng ca kiểm:</b> <span class="${baLocked ? 'text-[var(--foreground)] font-medium' : 'text-[var(--muted-foreground)]'}">${esc(expText)}</span></div>
+          ${matchingSubs.length > 0 ? `
+            <div class="space-y-1">
+              ${matchingSubs.map(sc => `<div class="px-2 py-1.5 rounded border border-[var(--card-border)] flex flex-wrap items-start justify-between gap-2"><div class="flex-1 min-w-0"><div class="font-mono font-bold">${esc(sc.id)}</div><div class="text-[var(--muted-foreground)] mt-0.5">${fmtRichText(sc.note)}</div></div>${verdictPill(sc.verdict, true, res)}</div>`).join('')}
+            </div>
+          ` : `
+            <div class="text-[var(--muted-foreground)]"><b>Bằng chứng (${esc(res.runId || '—')}):</b> ${esc((res.observed || '').slice(0, 180))}${(res.observed || '').length > 180 ? '…' : ''}${res.evidenceRef ? ` · <span class="font-mono">${esc(res.evidenceRef)}</span>` : ''}</div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderClauseCard(cid, impact) {
+      const cl = DATA.clauses[cid]; if (!cl) return '';
+      const hasDirect = cl.directTcs.length > 0;
+      const hasCtx = cl.contextTcs.length > 0;
+      const cat = getClauseAuditCategory(cl);
+      if (state.clauseFilter !== 'ALL' && state.clauseFilter !== cat) return '';
+
+      const isFocus = state.focusClauseId === cid;
+      const badge = cat==='ATO_ONLY' ? '<span style="color:var(--warning)">Đã gắn nghĩa vụ · Chưa có TC</span>' : hasDirect
+        ? `<span class="px-1.5 py-0.5 rounded border border-[var(--primary)] font-mono text-xs">Trực tiếp (${cl.directTcs.length})</span>`
+        : hasCtx
+          ? `<span class="px-1.5 py-0.5 rounded border border-dashed border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)]">Ngữ cảnh (${cl.contextTcs.length})</span>`
+          : cl.kind === 'meta_identity'
+            ? `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">Định danh Use Case</span>`
+            : cl.kind === 'diagram'
+            ? '<span>Luồng · đối chiếu với mô tả</span>'
+            : cl.kind === 'editorial'
+              ? `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">Chú dẫn / Nguồn</span>`
+              : `<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-xs text-[var(--warning)]">⚠ Chưa gắn nghĩa vụ</span>`;
+
+      const obIds = cl.obligationIds || [];
+      const ctxAllShown = cl.contextTcs.length <= 6 || state.expandAllClauseCtx || Boolean(state.expandedClauseCtx[cid]);
+      const shownCtxTcs = ctxAllShown ? cl.contextTcs : cl.contextTcs.slice(0, 6);
+      const hiddenCtxCount = cl.contextTcs.length - shownCtxTcs.length;
+
+      return `
+        <div data-clause-anchor="${esc(cid)}" class="p-2.5 rounded-lg border space-y-1.5 ${isFocus ? 'border-[var(--primary)] ring-1' : 'border-[var(--card-border)]'}">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-mono font-bold">${esc(cid)}</span>
+              <span class="font-mono text-[var(--muted-foreground)]">#${esc(cl.contentSha256.slice(0, 8))}</span>
+              ${badge}
+              <button class="p-1 rounded border border-[var(--card-border)]" data-note-key="${esc(cid)}">Ghi nhận xét</button>
+              ${(cl.questionIds||[]).map(q=>`<button class="p-1 rounded border border-[var(--warning)]" data-open-q="${esc(q)}">${esc(q)}</button>`).join('')}
+              ${obIds.map(oid => `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--foreground)]">#${esc(oid)}</span>`).join('')}
+            </div>
+            <span class="font-mono text-[var(--muted-foreground)]">${esc(cl.lineRef)}</span>
+          </div>
+          <p class="text-sm leading-relaxed">${esc(cl.text)}</p>
+          ${obIds.length ? `
+            <details class="rounded border border-[var(--card-border)] p-2 text-xs" ${isFocus ? 'open' : ''}>
+              <summary class="cursor-pointer font-semibold text-[var(--muted-foreground)]">Nghĩa vụ kiểm chứng &amp; Bằng chứng thực tế (${obIds.length} nghĩa vụ: ${obIds.map(o => '#' + esc(o)).join(', ')})</summary>
+              <div class="mt-2 space-y-2">
+                ${obIds.map(oid => {
+                  const ob = DATA.obligations[oid]; if (!ob) return '';
+                  return `
+                    <div class="p-2.5 rounded border border-[var(--card-border)] space-y-1.5">
+                      <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <span class="font-bold"><span class="font-mono px-1.5 py-0.5 rounded border border-[var(--primary)] mr-1">#${esc(ob.id)}</span>${esc(ob.title)}</span>
+                        <div class="flex items-center gap-1">
+                          ${ob.question ? `<button data-open-q="${esc(ob.question)}" class="px-1.5 py-0.5 rounded border border-[var(--warning)] font-mono text-[var(--warning)] hover:opacity-85">${esc(ob.question)} ↗</button>` : ''}
+                          <span class="font-mono text-[var(--muted-foreground)]">${esc(ob.branch)}</span>
+                        </div>
+                      </div>
+                      <div><b>Điều kiện:</b> <span class="text-[var(--muted-foreground)]">${esc(ob.condition)}</span></div>
+                      <div><b>Kỳ vọng nghĩa vụ:</b> <span class="text-[var(--muted-foreground)]">${esc(ob.expected)}</span></div>
+                      <div><b style="color:var(--error)">Bẫy cần bắt:</b> <span class="text-[var(--muted-foreground)]">${esc(ob.faultToCatch)}</span></div>
+                      <div class="space-y-1 pt-1">
+                        <div class="font-semibold">Đường nối tới Kỳ vọng ca kiểm &amp; Bằng chứng (${ob.tcLinks.length} TC):</div>
+                        ${ob.tcLinks.map(lk => renderObligationEvidenceRow(oid, lk, impact)).join('')}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </details>
+          ` : ''}
+          ${(hasDirect || hasCtx) ? `
+            <div class="flex flex-wrap items-center gap-1 pt-0.5 text-xs">
+              ${cl.directTcs.map(tid => tcChip(tid, true)).join('')}
+              ${shownCtxTcs.map(tid => `<button data-jump-tc="${tid}" class="px-1.5 py-0.5 rounded border border-dashed border-[var(--card-border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--muted-foreground)]">${esc(tid)} (NC) ↗</button>`).join('')}
+              ${hiddenCtxCount > 0 ? `<button data-toggle-clause-ctx="${esc(cid)}" class="px-2 py-0.5 rounded border border-[var(--primary)] font-mono text-xs hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]">+${hiddenCtxCount} NC ▾ (Mở đủ ${cl.contextTcs.length})</button>` : ''}
+              ${cl.contextTcs.length > 6 && ctxAllShown && !state.expandAllClauseCtx ? `<button data-toggle-clause-ctx="${esc(cid)}" class="px-2 py-0.5 rounded border border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)] hover:border-[var(--primary)]">Thu gọn NC ▴</button>` : ''}
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderEpicDetail() {
+      const sid = state.detailId; const sec = DATA.sections[sid]; if (!sec) return;
+      const idx = DATA.sectionsOrder.indexOf(sid);
+      const prev = idx > 0 ? DATA.sectionsOrder[idx-1] : null;
+      const next = idx < DATA.sectionsOrder.length-1 ? DATA.sectionsOrder[idx+1] : null;
+      const impact = computeBaImpactSummary();
+
+      const cAll = sec.clauseIds.length;
+      const cDir = sec.clauseIds.filter(c => getClauseAuditCategory(DATA.clauses[c]) === 'DIRECT').length;
+      const cCtx = sec.clauseIds.filter(c => getClauseAuditCategory(DATA.clauses[c]) === 'CONTEXT').length;
+      const cMissingNorm = sec.clauseIds.filter(c => getClauseAuditCategory(DATA.clauses[c]) === 'MISSING_NORMATIVE').length;
+      const cNonNorm = sec.clauseIds.filter(c => getClauseAuditCategory(DATA.clauses[c]) === 'NON_NORMATIVE').length;
+      const hasCollapsedCtx = sec.clauseIds.some(c => DATA.clauses[c].contextTcs.length > 6);
+
+      const blocksHtml = sec.blocks.map(b => {
+        if (b.type === 'subheading') return b.level === 3 ? `<h2 class="text-sm font-bold pt-4 pb-1 border-b border-[var(--card-border)]">${esc(b.text)}</h2>` : `<h3 class="text-xs font-bold uppercase tracking-wide pt-3 text-[var(--muted-foreground)]">${esc(b.text)}</h3>`;
+        if (b.type === 'flow') return `<div class="my-2 rounded-lg border border-[var(--card-border)] overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-[var(--card-border)]"><th class="p-2 font-semibold">Từ bước</th><th class="p-2 font-semibold">Điều kiện</th><th class="p-2 font-semibold">Sang bước / Kết quả</th></tr></thead><tbody class="divide-y divide-[var(--card-border)]">${b.edges.map(e=>`<tr><td class="p-2 font-medium">${esc(e[0])}</td><td class="p-2 text-[var(--muted-foreground)]">${esc(e[1])}</td><td class="p-2">${esc(e[2])}</td></tr>`).join('')}</tbody></table></div>`;
+        if (b.type === 'table') return `<div class="space-y-1.5 my-2">${b.rows.map(r => renderClauseCard(r.clauseId, impact)).join('')}</div>`;
+        return renderClauseCard(b.clauseId, impact);
+      }).join('');
+
+      appEl.innerHTML = renderTopBar() + `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <button id="btn-back-base" class="px-3 py-1 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">← Quay lại ${esc(VIEW_LABELS[state.baseView])}</button>
+            <div class="flex items-center gap-1.5">${prev?`<button data-jump-epic="${prev}" class="px-2.5 py-1 rounded border border-[var(--card-border)]">← ${prev}</button>`:''}${next?`<button data-jump-epic="${next}" class="px-2.5 py-1 rounded border border-[var(--card-border)]">${next} →</button>`:''}</div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-7 p-4 sm:p-5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-2.5 min-w-0">
+              <div class="pb-2.5 border-b border-[var(--card-border)] space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Mệnh đề nguyên văn (neo ID &amp; SHA-256 · tách rõ Chưa gắn nghĩa vụ vs Chú dẫn)</span>
+                  ${hasCollapsedCtx ? `<button id="btn-toggle-all-ctx" class="px-2 py-0.5 rounded border border-[var(--card-border)] hover:border-[var(--primary)] text-xs font-mono">${state.expandAllClauseCtx ? 'Thu gọn mọi +NC ▴' : 'Bung đủ mọi +NC ▾'}</button>` : ''}
+                </div>
+                <h1 class="text-base font-bold">${esc(sid)} — ${esc(sec.heading)}</h1>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                  ${[
+                    ['ALL', `Tất cả (${cAll})`],
+                    ['DIRECT', `Trực tiếp (${cDir})`],
+                    ['CONTEXT', `Chỉ ngữ cảnh (${cCtx})`],
+                    ['ATO_ONLY', `Có nghĩa vụ, chưa có TC (${sec.clauseIds.filter(c=>getClauseAuditCategory(DATA.clauses[c])==='ATO_ONLY').length})`],
+                    ['MISSING_NORMATIVE', `Chưa gắn nghĩa vụ (${cMissingNorm})`],
+                    ['NON_NORMATIVE', `Chú dẫn, sơ đồ và định danh (${cNonNorm})`]
+                  ].map(([k, lbl]) => `<button data-cfilter="${k}" class="px-2 py-0.5 rounded border ${state.clauseFilter===k?'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold':'border-[var(--card-border)] hover:border-[var(--primary)]'}">${esc(lbl)}</button>`).join('')}
+                </div>
+              </div>
+              <div class="space-y-2">${blocksHtml || `<div class="p-4 text-xs text-[var(--muted-foreground)]">Không có mệnh đề khớp bộ lọc.</div>`}</div>
+            </div>
+            <div class="lg:col-span-5 space-y-3 min-w-0 lg:sticky lg:top-3">
+              <div class="rounded-lg border border-[var(--primary)] bg-[var(--card)] overflow-hidden">
+                <div class="p-2.5 border-b border-[var(--card-border)] text-xs font-bold">TC kiểm trực tiếp mục ${esc(sid)} (${sec.directTcs.length} TC)</div>
+                <div class="p-2.5 flex flex-wrap gap-1.5">${sec.directTcs.length ? sec.directTcs.map(tid => tcChip(tid, true)).join('') : '<span class="text-xs text-[var(--muted-foreground)]">Không có TC kiểm trực tiếp mục này.</span>'}</div>
+              </div>
+              <div class="rounded-lg border border-dashed border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
+                <div class="p-2.5 border-b border-[var(--card-border)] text-xs font-bold text-[var(--muted-foreground)]">TC dùng mục ${esc(sid)} làm ngữ cảnh nền (${sec.contextTcs.length} TC)</div>
+                <div class="p-2.5 flex flex-wrap gap-1.5">${sec.contextTcs.length ? sec.contextTcs.map(tid => tcChip(tid, true)).join('') : '<span class="text-xs text-[var(--muted-foreground)]">Không có TC ngữ cảnh nền.</span>'}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      bindCommonNav();
+      appEl.querySelectorAll('[data-cfilter]').forEach(b => b.addEventListener('click', () => {
+        state.clauseFilter = b.getAttribute('data-cfilter'); state.focusClauseId = null; render();
+      }));
+      appEl.querySelectorAll('[data-toggle-clause-ctx]').forEach(b => b.addEventListener('click', () => {
+        const cid = b.getAttribute('data-toggle-clause-ctx');
+        state.expandedClauseCtx[cid] = !state.expandedClauseCtx[cid];
+        render();
+      }));
+      const tglAllCtx = document.getElementById('btn-toggle-all-ctx');
+      if (tglAllCtx) tglAllCtx.addEventListener('click', () => {
+        state.expandAllClauseCtx = !state.expandAllClauseCtx;
+        render();
+      });
+    }
+
+    // ---------- DETAIL ②: TEST MODEL ----------
+    function toneStyle(t) { return t==='ok'?'border-[var(--success)]':t==='err'?'border-[var(--error)]':t==='warn'?'border-[var(--warning)]':'border-[var(--card-border)]'; }
+    function toneDot(t) { return t==='ok'?'var(--success)':t==='err'?'var(--error)':t==='warn'?'var(--warning)':'var(--muted-foreground)'; }
+    function renderSingleMatrix(tbl) {
+      return `<div class="overflow-x-auto">${tbl.title?`<div class="px-4 py-2 text-xs font-bold border-b border-[var(--card-border)]">${esc(tbl.title)}</div>`:''}<table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-[var(--card-border)]"><th class="p-2.5 font-semibold min-w-[170px]">${esc(tbl.rowHeader)}</th>${tbl.colHeaders.map(h=>`<th class="p-2.5 font-semibold min-w-[165px] text-[var(--muted-foreground)]">${esc(h)}</th>`).join('')}</tr></thead><tbody class="divide-y divide-[var(--card-border)]">${tbl.rows.map(r=>`<tr><td class="p-2.5 align-top font-semibold">${esc(r.label)}</td>${r.cells.map(c=>`<td class="p-2 align-top"><div class="p-2 rounded-lg border space-y-1.5 ${toneStyle(c.tone)}"><div class="flex items-start gap-1.5"><span class="w-2 h-2 rounded-full mt-1 shrink-0" style="background:${toneDot(c.tone)}"></span><span>${esc(c.badge)}</span></div><div class="flex flex-wrap gap-1">${c.tcs.map(refChip).join('')}</div></div></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    }
+    function renderModelVisual(vis) {
+      if (vis.type === 'multi_matrix') return `<div class="divide-y divide-[var(--card-border)]">${vis.tables.map(renderSingleMatrix).join('')}${vis.crossNote?`<div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]"><span>${esc(vis.crossNote)}</span>${vis.crossRef?refChip(vis.crossRef):''}</div>`:''}</div>`;
+      if (vis.type === 'matrix_2d') return renderSingleMatrix(vis);
+      if (vis.type === 'decision_table') return `<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-[var(--card-border)]">${vis.columns.map(c=>`<th class="p-2.5 font-semibold text-[var(--muted-foreground)] whitespace-nowrap">${esc(c)}</th>`).join('')}</tr></thead><tbody class="divide-y divide-[var(--card-border)]">${vis.rows.map((r,i)=>`<tr>${r.cells.map((c,ci)=>`<td class="p-2.5 align-top ${ci===0?'font-semibold':'text-[var(--muted-foreground)]'}">${ci===0?`<span class="font-mono text-[var(--muted-foreground)] mr-1">#${i+1}</span>`:''}${esc(c)}</td>`).join('')}<td class="p-2.5 align-top"><div class="flex flex-wrap gap-1">${r.tcs.map(refChip).join('')}</div></td></tr>`).join('')}</tbody></table></div>`;
+      if (vis.type === 'state_flow') return `<div class="p-3 sm:p-4 space-y-2.5">${vis.transitions.map(tr=>`<div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-lg border border-[var(--card-border)] text-xs"><div class="sm:col-span-3 font-medium">${esc(tr.from)}</div><div class="sm:col-span-3 text-center"><span class="px-2 py-0.5 rounded-full border border-[var(--primary)]">${esc(tr.event)}</span></div><div class="sm:col-span-4">${esc(tr.to)}</div><div class="sm:col-span-2 flex sm:justify-end flex-wrap gap-1">${tr.tcs.map(refChip).join('')}</div></div>`).join('')}</div>`;
+      if (vis.type === 'boundary_set') return `<div class="p-4 space-y-3 text-xs"><div class="font-semibold">${esc(vis.rulerTitle)}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${vis.pages.map(pg=>`<div class="p-3 rounded-lg border border-[var(--card-border)] space-y-2"><div class="font-semibold">${esc(pg.label)}</div><div class="flex flex-wrap gap-2">${pg.pins.map(pin=>`<button data-jump-tc="${pin.tc}" class="px-2.5 py-1.5 rounded-lg border border-[var(--primary)] text-left"><div class="font-bold text-sm">${esc(pin.n)}</div><div class="font-mono text-xs">${esc(pin.tc)} ↗</div></button>`).join('')}</div></div>`).join('')}</div><div class="p-2.5 rounded-lg border border-[var(--card-border)] text-[var(--muted-foreground)]"><b class="text-[var(--foreground)]">Bất biến:</b> ${esc(vis.invariant)}</div></div>`;
+      if (vis.type === 'timeline') return `<div class="p-3 sm:p-4 space-y-2">${vis.lanes.map(ln=>`<div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-lg border border-[var(--card-border)] text-xs"><div class="sm:col-span-3 p-2 rounded border border-[var(--card-border)]">${esc(ln.t1)}</div><div class="sm:col-span-4 p-2 rounded border border-[var(--warning)]">⚡ ${esc(ln.t2)}</div><div class="sm:col-span-3 p-2 rounded border border-[var(--success)]">${esc(ln.t3)}</div><div class="sm:col-span-2 flex sm:justify-end flex-wrap gap-1">${ln.tcs.map(refChip).join('')}</div></div>`).join('')}</div>`;
+      if (vis.type === 'entity_tree') return `<div class="p-4 space-y-2.5 text-xs">${vis.nodes.map(nd=>`<div class="p-3 rounded-lg border border-[var(--card-border)] space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-sm">${esc(nd.title)}</span><div class="flex flex-wrap gap-1">${nd.tcs.map(refChip).join('')}</div></div><pre class="p-2.5 rounded border border-[var(--card-border)] font-mono text-xs overflow-x-auto">${esc(nd.branch)}</pre><div class="text-[var(--muted-foreground)]">${esc(nd.note)}</div></div>`).join('')}</div>`;
+      return `<div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">${vis.cards.map(cd=>`<div class="p-3 rounded-lg border ${cd.status==='warn'?'border-[var(--warning)]':'border-[var(--card-border)]'} flex flex-col justify-between gap-2"><div class="space-y-1"><div class="font-bold">${esc(cd.title)}</div><p class="text-[var(--muted-foreground)]">${esc(cd.rule)}</p></div><div class="flex flex-wrap gap-1">${cd.tcs.map(refChip).join('')}</div></div>`).join('')}</div>`;
+    }
+    function renderModelDetail() {
+      const mid = state.detailId; const mod = DATA.models[mid]; if (!mod) return;
+      const idx = DATA.modelsOrder.indexOf(mid);
+      const prev = idx > 0 ? DATA.modelsOrder[idx-1] : null;
+      const next = idx < DATA.modelsOrder.length-1 ? DATA.modelsOrder[idx+1] : null;
+      appEl.innerHTML = renderTopBar() + `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <button id="btn-back-base" class="px-3 py-1 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">← Quay lại ${esc(VIEW_LABELS[state.baseView])}</button>
+            <div class="flex items-center gap-1.5">${prev?`<button data-jump-model="${prev}" class="px-2.5 py-1 rounded border border-[var(--card-border)]">← ${prev}</button>`:''}<button id="btn-open-all-tc" class="px-2.5 py-1 rounded border border-[var(--primary)]">Mở bộ ${mod.tcs.length} TC ↗</button>${next?`<button data-jump-model="${next}" class="px-2.5 py-1 rounded border border-[var(--card-border)]">${next} →</button>`:''}</div>
+          </div>
+          <div class="p-4 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2"><h1 class="text-base font-bold">${esc(mid)} — ${esc(mod.title)}</h1><div class="flex items-center gap-2">${miniVerdictStrip(mod.tcs)}<span class="px-2 py-0.5 rounded-full border border-[var(--primary)] text-xs">${esc(CAT[mid][0])} · ${esc(CAT[mid][1])} · ${mod.tcs.length} TC</span></div></div>
+            <p class="text-xs text-[var(--muted-foreground)]"><b class="text-[var(--foreground)]">Kỹ thuật · ${esc(CAT[mid][2])}</b><br><b>Biến và cách phân nhánh</b> ${esc(mod.var)} · ${esc(mod.why)}</p>
+            <div class="p-2.5 rounded-lg border border-[var(--card-border)] text-xs"><b>Ánh xạ thực tế trên môi trường thử:</b> <span class="text-[var(--muted-foreground)]">${esc(mod.surfaceMapping)}</span></div>
+          </div>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
+            <div class="px-4 py-2 border-b border-[var(--card-border)] flex flex-wrap justify-between gap-2 text-xs"><span class="font-bold uppercase tracking-wide">Biểu diễn trực quan logic</span><span class="text-[var(--muted-foreground)]">${esc(mod.visual.subtitle||'')}</span></div>
+            ${modelViz(mid,mod)}
+          </div>
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-x-auto">
+            <div class="px-4 py-2 border-b border-[var(--card-border)] text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Từ logic trên → Suy ra ${mod.derivedTcs.length} Test Case</div>
+            <table class="w-full text-left border-collapse text-xs">
+              <thead><tr class="border-b border-[var(--card-border)]"><th class="p-2.5 font-semibold w-36">Test Case</th><th class="p-2.5 font-semibold w-28">Kết quả</th><th class="p-2.5 font-semibold w-64">Ô / Nhánh logic</th><th class="p-2.5 font-semibold">Ý đồ kiểm thử</th></tr></thead>
+              <tbody class="divide-y divide-[var(--card-border)]">${mod.derivedTcs.map(d => `<tr data-jump-tc="${d.id}" class="cursor-pointer hover:opacity-85"><td class="p-2.5 align-top">${tcChip(d.id, true)}</td><td class="p-2.5 align-top">${verdictPill(getActiveResult(d.id).verdict, true)}</td><td class="p-2.5 align-top font-medium">${esc(d.fromLogic)}</td><td class="p-2.5 align-top text-[var(--muted-foreground)]">${esc(d.intent)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      bindCommonNav();
+      document.getElementById('btn-open-all-tc').addEventListener('click', () => openTcDetail(mid, 'ALL'));
+    }
+
+    function renderRunEvidenceBody(run) {
+      const isRa = run.runSourceKind === 'EVIDENCE_REAUDIT';
+      return `${run.stale?`<b style="color:var(--warning)">Thiết kế cũ · chỉ tham khảo</b>`:""}
+        <div class="space-y-2 text-xs">
+          <div class="flex flex-wrap gap-x-4 gap-y-1">
+            <div><b>Nguồn đợt:</b> <span class="font-mono ${isRa ? 'text-[var(--chart-2,#06b6d4)]' : 'text-[var(--success)]'}">${isRa ? 'EVIDENCE_REAUDIT (Rà lại log, không gọi CRM)' : run.runSourceKind==='SIMULATION' ? 'SIMULATION (Mô phỏng)' : 'LIVE_RUN (Thực thi CRM thật)'}</span></div>
+            <div><b>Mức bằng chứng:</b> ${evidenceLevelBadge(run, false)}</div>
+            <div><b>Môi trường:</b> <span class="text-[var(--muted-foreground)]">${esc(run.envLabel || '—')}</span></div>
+            ${run.caseRevision ? `<div><b>Bản ca lúc ghi:</b> <span class="font-mono">${esc(run.caseRevision)} · #${esc((run.caseSpecSha256||'').slice(0,8))}</span></div>` : ''}
+            ${run.previousVerdict ? `<div><b>Cờ biến động:</b> <span class="font-mono text-[var(--muted-foreground)]">designChanged=${String(run.designChanged)} · verdictChanged=${String(run.verdictChanged)}</span></div>` : ''}
+            ${run.bugRef ? `<div><b>Mã Bug:</b> <span class="font-mono px-1.5 py-0.5 rounded border border-[var(--error)]" style="color:var(--error)">${esc(run.bugRef)}</span></div>` : ''}
+          </div>
+          ${run.baseRun?`<p>Đối soát từ ${esc(run.baseRun)} · không chạy lại CRM</p>`:''}
+          ${(run.warnings||[]).map(w=>`<div style="color:var(--warning)" class="evidence-warning">⚠ ${esc(w)}</div>`).join('')}
+          ${run.plannedData?`<details><summary>Điều kiện thiết kế lúc ghi</summary>${fmtRichText(run.plannedData)}</details>`:''}
+          ${run.selectedData ? `<div><b>Dữ liệu thật đã chọn:</b> <span class="text-[var(--muted-foreground)]">${esc(run.selectedData)}</span></div>` : ''}
+          <div><b>Quan sát thực tế:</b><div class="mt-1 text-[var(--muted-foreground)]">${fmtRichText(run.observed || 'Chưa ghi nhận kết quả.')}</div></div>
+          ${(run.subChecks || []).length ? `
+            <div class="rounded-lg border border-[var(--card-border)] overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead><tr class="border-b border-[var(--card-border)]"><th class="p-2 font-semibold w-44">ID subCheck &amp; Nghĩa vụ</th><th class="p-2 font-semibold">Kỳ vọng thành phần</th><th class="p-2 font-semibold w-24">Kết quả</th><th class="p-2 font-semibold">Ghi chú bằng chứng</th></tr></thead>
+                <tbody class="divide-y divide-[var(--card-border)]">${run.subChecks.map(sc => `<tr><td class="p-2 align-top font-mono"><div><b>${esc(sc.id)}</b></div>${sc.obligationId ? `<div class="text-[var(--muted-foreground)]">#${esc(sc.obligationId)}</div>` : ''}</td><td class="p-2 align-top font-medium">${esc(sc.target)}</td><td class="p-2 align-top"><div class="flex flex-col items-start gap-1">${verdictPill(sc.verdict, true, run)}${verificationBadge(sc)}</div></td><td class="p-2 align-top text-[var(--muted-foreground)]">${fmtRichText(sc.note)}${sc.verification?.locator ? `<div class="mt-1 font-mono text-xs text-[var(--muted-foreground)]">📍 ${esc(sc.verification.locator)}</div>` : ''}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+          ` : ''}
+          ${run.evidenceRef ? `<div><b>Nguồn bằng chứng:</b> <span class="font-mono text-[var(--muted-foreground)]">${esc(run.evidenceRef)}</span></div>` : ''}
+          ${(run.screenshots || []).length ? `<div class="flex flex-wrap gap-2 pt-1">${run.screenshots.map(s => `<button data-open-shot="${esc(s)}" class="group rounded border border-[var(--card-border)] hover:border-[var(--primary)] overflow-hidden text-left"><img src="${IMG_BASE}${esc(s)}" alt="${esc(s)}" class="w-36 h-20 object-cover block"/><span class="block px-1.5 py-0.5 font-mono text-xs text-[var(--muted-foreground)] truncate max-w-[144px]">${esc(s)}</span></button>`).join('')}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function renderTcDetail() {
+      const mid = state.detailId; const mod = DATA.models[mid]; if (!mod) return;
+      const af = state.detailModelFilter || 'ALL';
+      const shown = af === 'ALL' ? mod.tcs.filter(t => !hasActiveFilter() || tcMatchesFilters(t)) : mod.tcs.filter(t => t === af);
+      const impact = computeBaImpactSummary();
+      const qDec = state.baDecisions.questions || {};
+
+      appEl.innerHTML = renderTopBar() + `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <button id="btn-back-base" class="px-3 py-1 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">← Quay lại ${esc(VIEW_LABELS[state.baseView])}</button>
+            <div class="flex items-center gap-1.5">${modelChip(mid)}</div>
+          </div>
+          <div class="p-2.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] flex flex-wrap items-center gap-1.5 text-xs">
+            <button data-pick-tc="ALL" class="px-2.5 py-1 rounded border ${af==='ALL'?'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium':'border-[var(--card-border)]'}">Tất cả (${mod.tcs.length})</button>
+            ${mod.tcs.map(tid => {
+              const info = getTcRunInfo(tid);
+              const runCntShown = state.excludeReaudit ? info.liveRunCount : info.runCount;
+              return `<button data-pick-tc="${tid}" class="inline-flex items-center gap-1 px-2 py-1 rounded border font-mono ${af===tid?'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]':'border-[var(--card-border)]'}"><span class="w-1.5 h-1.5 rounded-full" style="background:${VERDICT_META[getActiveResult(tid).verdict].color}"></span>${esc(tid)}${runCntShown>1?` <span class="text-[var(--muted-foreground)]">(${runCntShown}x)</span>`:''}</button>`;
+            }).join('')}
+          </div>
+
+          <div class="space-y-3">
+            ${shown.map(tid => {
+              const tc = DATA.tcs[tid];
+              const info = getTcRunInfo(tid);
+              const res = getActiveResult(tid);
+              const prevRuns = isSnapshotModeActive()
+                ? []
+                : (state.excludeReaudit ? (info.previousLiveRuns || []) : (info.previousRuns || []));
+              const dirClauses = tc.directClauses || [];
+              const ctxClauses = (tc.contextClauses || []).filter(c => !dirClauses.includes(c));
+              const lockedList = impact.lockedExpectedByTc[tid] || [];
+              const options = tc.validBranches || [];
+              const groups = [...new Set(options.map(b=>b.questionId||tc.questions?.[0]))].filter(Boolean);
+              return `
+                <article class="p-4 sm:p-5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-3.5 max-w-4xl">
+                  <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
+                    <div class="space-y-1">
+                      <h2 class="text-base font-bold"><span class="font-mono">${esc(tc.id)}</span> · ${esc(tc.name)}</h2>
+                      <div class="flex flex-wrap gap-1.5 text-xs text-[var(--muted-foreground)]">
+                        <span class="px-2 py-0.5 rounded border border-[var(--card-border)] font-mono">Bản hiện hành ${esc(tc.caseRevision)} · #${esc((tc.caseSpecSha256||'').slice(0,8))}</span>
+                        <span class="px-2 py-0.5 rounded border border-[var(--card-border)] font-mono">${(tc.requiredSubChecks||[]).length} subCheck bắt buộc</span>
+                        <span class="px-2 py-0.5 rounded border border-[var(--card-border)]">${esc(MODE_LABELS[tc.execProfile.mode])}</span>
+                        <span class="px-2 py-0.5 rounded border border-[var(--card-border)]">${esc(ACCOUNT_LABELS[tc.execProfile.account])}</span>
+                        <span class="px-2 py-0.5 rounded border border-[var(--card-border)]">${esc(DATA_LABELS[tc.execProfile.data])}</span>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">${changeKindBadge(res)}${evidenceLevelBadge(res, true)}${verdictPill(res.verdict, false, res)}</div>
+                  </div>
+
+                  ${tc.lineage ? `<div class="p-2.5 rounded-lg border border-[var(--warning)] text-xs"><b class="text-[var(--warning)]">⇄ Phả hệ thiết kế ca:</b> <span class="text-[var(--muted-foreground)]">${esc(tc.lineage)}</span></div>` : ''}
+
+                  ${impact.warnings.map(x=>`<p role="alert" style="color:var(--error)">${esc(x)}</p>`).join('')}
+                  ${lockedList.length > 0 ? `
+                    <div class="p-3 rounded-lg border border-[var(--primary)] space-y-1.5 text-xs">
+                      <div class="font-bold uppercase tracking-wide">🧭 Kỳ vọng đang khóa theo lựa chọn BA/PO bạn vừa bật:</div>
+                      ${lockedList.map(item => `<div><span class="font-mono font-bold text-[var(--warning)]">${esc(decisionLabel(item))}</span> → <span class="font-medium">${esc(item.lockedExpected)}</span></div>`).join('')}
+                    </div>
+                  ` : ''}
+
+                  <div class="p-3 rounded-lg border-l-4 border-[var(--primary)] space-y-1"><div class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Trường hợp nghiệp vụ</div><p class="text-sm font-medium leading-relaxed">${esc(tc.scenario)}</p></div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"><div class="p-2.5 rounded-lg border border-[var(--card-border)]"><b>Điều kiện dữ liệu:</b><div class="mt-1 text-[var(--muted-foreground)]">${fmtRichText(tc.setupShort)}</div></div><div class="p-2.5 rounded-lg border border-[var(--card-border)]"><b>Thao tác:</b><div class="mt-1 text-[var(--muted-foreground)]">${fmtSteps(tc.actionShort)}</div></div></div>
+
+                  <div class="p-3.5 rounded-lg border border-[var(--card-border)] space-y-1.5">
+                    <b class="text-xs">${tc.pending?'Kỳ vọng gốc · còn điểm chờ chốt':'Kỳ vọng kết quả gốc (Expected Result)'}</b>
+                    <ul class="space-y-1 text-sm">${tc.expectedPoints.map(pt=>`<li>• ${esc(pt)}</li>`).join('')}</ul>
+                  </div>
+                  ${tc.pending && !groups.length?'<div class="text-xs" style="color:var(--warning)">Chờ xác nhận · chưa khai báo phương án cho ca này.</div>':''}
+                  ${groups.map(qid=>{
+                    const q=DATA.openQuestions.find(q=>q.id===qid);
+                    return `<fieldset class="p-3.5 rounded-lg border border-[var(--warning)] space-y-2 text-xs">
+                     <legend class="font-bold" style="color:var(--warning)">Các phương án hợp lệ chờ chốt · ${esc(qid)}</legend>
+                     <div class="flex justify-between gap-2"><b>${esc(q?.title||qid)}</b><button data-open-q="${esc(qid)}" class="px-2 py-1 rounded border">Mở trong Phiếu BA ↗</button></div>
+                     ${options.filter(b=>(b.questionId||tc.questions?.[0])===qid).map(b=>{
+                        const picked=qDec[qid]?.choice===b.id;
+                        return `<label class="block p-2.5 rounded border ${picked?'border-[var(--primary)]':'border-[var(--card-border)]'} cursor-pointer space-y-1">
+                        <input type="radio" name="tc-ba-${esc(tid)}-${esc(qid)}" data-ba-q="${esc(qid)}" value="${esc(b.id)}" ${picked?'checked':''}> <b>${esc(b.id)}</b> · ${esc(b.label)}
+                        ${b.devObserved?' <b>Đã quan sát trên môi trường thử</b>':''}
+                        <div><b>Kỳ vọng nếu chọn · ${esc(tid)}</b> — ${esc(b.lockedExpected||'Chưa khai báo thay đổi riêng cho ca này.')}</div>
+                        ${b.newTcGap?`<div style="color:var(--warning)">Cần bổ sung · ${esc(b.newTcGap)}</div>`:''}
+                        </label>`
+                     }).join('')}
+                    </fieldset>`
+                  }).join('')}
+                  <div class="px-3 py-2 rounded-lg border border-[var(--error)] text-xs"><b style="color:var(--error)">Không được xảy ra (Hard FAIL):</b> ${esc(tc.mustNot)}</div>
+
+                  <!-- 112 OBLIGATIONS & REQUIRED SUBCHECKS TRACEABILITY -->
+                  ${decisionTrail(tc,res)}
+                  <div class="p-3.5 rounded-lg border border-[var(--card-border)] space-y-2 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="font-bold uppercase tracking-wide">🎯 Nghĩa vụ kiểm chứng (${(tc.obligationIds||[]).length}) &amp; Danh sách subCheck bắt buộc (${(tc.requiredSubChecks||[]).length})</span>
+                      <span class="font-mono text-[var(--muted-foreground)]">Danh sách phép kiểm</span>
+                    </div>
+                    <div class="space-y-2">
+                      ${(tc.obligationIds || []).map(oid => {
+                        const ob = DATA.obligations[oid]; if (!ob) return '';
+                        const isObFocus = state.focusObligationId === oid;
+                        const reqSubs = (tc.requiredSubChecks || []).filter(sc => sc.obligationId === oid);
+                        const runSubs = res.stale ? [] : (res.subChecks || []).filter(sc => sc.obligationId === oid || reqSubs.some(r => r.id === sc.id));
+                        return `
+                          <div data-ob-anchor="${esc(oid)}" class="p-2.5 rounded border ${isObFocus ? 'border-[var(--primary)] ring-1' : 'border-[var(--card-border)]'} space-y-1.5">
+                            <div class="flex flex-wrap items-center justify-between gap-1.5">
+                              <span class="font-bold"><span class="font-mono px-1.5 py-0.5 rounded border border-[var(--primary)] mr-1">#${esc(ob.id)}</span>${esc(ob.title)}</span>
+                              <div class="flex flex-wrap items-center gap-1">
+                                ${ob.question ? `<button data-open-q="${esc(ob.question)}" class="px-1.5 py-0.5 rounded border border-[var(--warning)] font-mono text-[var(--warning)]">${esc(ob.question)} ↗</button>` : ''}
+                                ${ob.clauseIds.map(cid => `<button data-jump-epic="${esc(DATA.clauses[cid].section)}" data-jump-clause="${esc(cid)}" class="px-1.5 py-0.5 rounded border border-[var(--card-border)] hover:border-[var(--primary)] font-mono">${esc(cid)} ↗</button>`).join('')}
+                              </div>
+                            </div>
+                            <div><b>Kỳ vọng nghĩa vụ:</b> <span class="text-[var(--muted-foreground)]">${esc(ob.expected)}</span></div>
+                            <div class="space-y-1">
+                              ${reqSubs.map(rsc => {
+                                const actualSc = runSubs.find(x => x.id === rsc.id);
+                                return `
+                                  <div class="p-2 rounded border border-[var(--card-border)] flex flex-wrap items-start justify-between gap-2">
+                                    <div class="flex-1 min-w-0">
+                                      <div><span class="font-mono font-semibold">${esc(rsc.id)}</span> — ${esc(rsc.target)}</div>
+                                      ${rsc.proof ? `<div class="mt-1 break-words"><b>Cần kiểm</b> · ${esc(rsc.proof.layers.join(' + '))} ${esc(rsc.proof.screen||'')}${rsc.proof.inputs?' · Mẫu '+esc(JSON.stringify(rsc.proof.inputs)):''}${rsc.proof.expected?' · Kỳ vọng '+esc(JSON.stringify(rsc.proof.expected)):''}</div>` : ''}
+                                      ${actualSc?.actual ? `<div class="mt-1 break-words"><b>Đã quan sát</b> · ${esc(actualSc.actual.layers.join(' + '))} · ${esc(actualSc.actual.data)} ${esc(actualSc.actual.screen||'')}</div>` : ''}
+                                      <div class="text-[var(--muted-foreground)] mt-1">${actualSc ? `<div><span class="font-medium">Bằng chứng ${esc(res.runId)} · ${esc(actualSc.fromCheck||actualSc.id)}</span>${fmtRichText(actualSc.note)}</div>` : res.stale?'Thiết kế cũ · xem lịch sử, chưa đối chiếu theo nghĩa vụ hiện tại.':'Chưa có bằng chứng riêng.'}</div>
+                                    </div>
+                                    ${actualSc ? verdictPill(actualSc.verdict, true) : `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--muted-foreground)]">Chưa đối chiếu</span>`}
+                                  </div>
+                                `;
+                              }).join('')}
+                            </div>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  </div>
+
+                  <!-- 2-WAY CLAUSE TRACEABILITY -->
+                  <div class="p-3.5 rounded-lg border border-[var(--card-border)] space-y-2.5 text-xs">
+                    <div class="font-bold uppercase tracking-wide">📌 Căn cứ mệnh đề EPIC (truy vết 2 chiều · neo ID &amp; SHA-256)</div>
+                    <div class="space-y-1.5">
+                      <div class="font-semibold">Mệnh đề kiểm trực tiếp (${dirClauses.length}):</div>
+                      ${dirClauses.map(cid => {
+                        const cl = DATA.clauses[cid]; if (!cl) return '';
+                        return `<div class="p-2 rounded border border-[var(--primary)] space-y-1"><div class="flex flex-wrap items-center justify-between gap-1.5"><button data-jump-epic="${cl.section}" data-jump-clause="${cid}" class="font-mono font-bold hover:underline">${esc(cid)} · #${esc(cl.contentSha256.slice(0,8))} ↗</button><span class="text-[var(--muted-foreground)] font-mono">${esc(cl.section)} ${esc(cl.lineRef)}</span></div><div class="text-[var(--muted-foreground)] leading-snug">${esc(cl.text)}</div></div>`;
+                      }).join('') || '<span class="text-[var(--muted-foreground)]">—</span>'}
+                    </div>
+                    ${ctxClauses.length ? `
+                      <details class="rounded border border-[var(--card-border)] p-2">
+                        <summary class="cursor-pointer font-semibold text-[var(--muted-foreground)]">Mệnh đề ngữ cảnh nền (${ctxClauses.length})</summary>
+                        <div class="mt-1.5 space-y-1.5">
+                          ${ctxClauses.map(cid => {
+                            const cl = DATA.clauses[cid]; if (!cl) return '';
+                            return `<div class="p-2 rounded border border-dashed border-[var(--card-border)] space-y-0.5"><div class="flex items-center justify-between gap-1.5"><button data-jump-epic="${cl.section}" data-jump-clause="${cid}" class="font-mono font-semibold hover:underline">${esc(cid)} · #${esc(cl.contentSha256.slice(0,8))} ↗</button><span class="text-[var(--muted-foreground)] font-mono">${esc(cl.section)} ${esc(cl.lineRef)}</span></div><div class="text-[var(--muted-foreground)]">${esc(cl.text.slice(0, 220))}${cl.text.length>220?'…':''}</div></div>`;
+                          }).join('')}
+                        </div>
+                      </details>
+                    ` : ''}
+                  </div>
+
+                  <!-- ACTIVE / LATEST RUN -->
+                  <div class="p-3.5 rounded-lg border border-[var(--primary)] space-y-2.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+                      <div class="flex flex-wrap items-center gap-2"><span class="font-bold uppercase tracking-wide">${isSnapshotModeActive() ? `Kết quả tại đợt ${esc(state.runFilter)}` : (state.excludeReaudit ? 'Kết quả chạy CRM thật mới nhất' : 'Kết quả ghi nhận mới nhất')}</span>${verdictPill(res.verdict, true, res)}<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono">${esc(res.runId || '—')}</span><span class="font-mono text-[var(--muted-foreground)]">${esc(fmtTime(res.executedAt))}</span></div>
+                      <div class="flex flex-wrap items-center gap-1.5">${changeKindBadge(res)}${info.requiresRetest?'<b>Cần kiểm lại · thiết kế đổi</b>':''}<span class="px-2 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--muted-foreground)]">Chạy thật: ${info.liveRunCount}x${info.reauditCount ? ` · Rà log: ${info.reauditCount}x` : ''}</span></div>
+                    </div>
+                    ${renderRunEvidenceBody(res)}
+                  </div>
+
+                  <!-- PREVIOUS RUNS -->
+                  ${prevRuns.length > 0 ? `
+                    <details class="rounded-lg border border-[var(--card-border)] overflow-hidden" ${shown.length === 1 ? 'open' : ''}>
+                      <summary class="px-3.5 py-2.5 cursor-pointer flex flex-wrap items-center justify-between gap-2 text-xs font-bold select-none">
+                        <span>🕒 Lịch sử các đợt trước (${prevRuns.length} đợt cũ)</span>
+                        <span class="flex flex-wrap items-center gap-1 font-normal">${prevRuns.map(old => `<span class="inline-flex items-center gap-1">${verdictPill(old.verdict, true, old)}<span class="font-mono text-[var(--muted-foreground)]">#${old.attemptNo} (${old.runSourceKind === 'EVIDENCE_REAUDIT' ? 'rà log' : 'chạy thật'})</span></span>`).join('<span class="text-[var(--muted-foreground)]">·</span>')}</span>
+                      </summary>
+                      <div class="p-3 pt-2 space-y-2.5 border-t border-[var(--card-border)]">
+                        ${prevRuns.map(old => `<div class="p-3 rounded-lg border border-[var(--card-border)] space-y-2 text-xs"><div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)]"><div class="flex flex-wrap items-center gap-2"><span class="font-mono font-bold">Đợt #${old.attemptNo}</span>${verdictPill(old.verdict, true, old)}<span class="font-mono">${esc(old.runId)}</span><span class="font-mono text-[var(--muted-foreground)]">${esc(fmtTime(old.executedAt))}</span></div>${changeKindBadge(old)}</div>${renderRunEvidenceBody(old)}</div>`).join('')}
+                      </div>
+                    </details>
+                  ` : `<div class="px-3.5 py-2 rounded-lg border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">🕒 <b>Lịch sử trước đó:</b> Chỉ có 1 bản ghi trong chế độ đang xem (<span class="font-mono">${esc(res.runId || '—')}</span>).</div>`}
+
+                  <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
+                    <span>Từ Model:</span>${modelChip(tc.model)}<span class="mx-1">·</span><span>Mục trực tiếp:</span>${(tc.directSections||[]).map(epicChip).join('')}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      bindCommonNav();
+      bindBaInputs(appEl, () => render());
+      appEl.querySelectorAll('[data-pick-tc]').forEach(b => b.addEventListener('click', () => openTcDetail(mid, b.getAttribute('data-pick-tc'))));
+    }
+
+    function render() {
+      if (state.view === 'triage') renderTriageMode();
+      else if (state.view === 'table') renderTableMode();
+      else if (state.view === 'epic') renderEpicDetail();
+      else if (state.view === 'model') renderModelDetail();
+      else if (state.view === 'tc') renderTcDetail();
+      else renderMaster();
+    }
+
+    document.getElementById('lb-close').addEventListener('click', () => document.getElementById('lightbox').close());
+    window.addEventListener('resize', () => { if (state.view === 'master') requestAnimationFrame(drawMasterWires); });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        const anyModal = document.getElementById('lightbox').open || document.getElementById('runs-dialog').open || document.getElementById('ba-dialog').open;
+        if (!anyModal && !VIEW_LABELS[state.view]) { setBaseView(state.baseView); }
+      }
+    });
+
+    render();
+    if(DATA.openNotes)openNotes(DATA.epicId);
+  </script>
+</body>
+</html>

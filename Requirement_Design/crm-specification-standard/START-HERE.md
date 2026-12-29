@@ -1,4 +1,4 @@
-# Bắt đầu với CRM Workflow Kit 4.6.1
+# Bắt đầu với CRM Workflow Kit 4.8.0
 
 Hãy nói mục tiêu bằng ngôn ngữ quen thuộc. AI tự chọn bước tiếp theo. Bạn có thể bắt đầu từ một câu, file, mockup hoặc chức năng đang chạy.
 
@@ -49,3 +49,13 @@ Khi giao “review toàn bộ Domain”, yêu cầu kết quả ở ba cấp g�
 ## Context Engine và Decision Review 4.6
 
 Xem [chuẩn tự chủ và đa góc nhìn review](references/decision-driven-review.md) cùng [hướng dẫn nâng cấp](UPGRADE-4.6.md).
+
+## Review và thiết kế kiểm thử tùy chọn
+
+Khi người dùng yêu cầu đánh giá khả năng kiểm chứng, Test Model, Test Case, coverage hoặc kết quả chạy, chọn đúng workflow dưới đây. Xem [cách dùng](UPGRADE-4.7.md). Giữ luồng soạn đặc tả độc lập.
+
+- [crm-review-testability](workflows/crm-review-testability.md) — Rà từng tiêu chí, tình huống biên và quyết định thiếu.
+- [crm-design-test-model](workflows/crm-design-test-model.md) — Dựng biến, giả định, nhánh và đối chứng.
+- [crm-design-test-case](workflows/crm-design-test-case.md) — Thiết kế ca từ nhánh và liên kết kỳ vọng với nguồn.
+- [crm-review-test-design](workflows/crm-review-test-design.md) — Phản biện độc lập phạm vi và tính đúng đắn của phép kiểm.
+- [crm-assess-test-results](workflows/crm-assess-test-results.md) — Đối chiếu bằng chứng, lịch sử và tác động khi thay đổi.

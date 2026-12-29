@@ -1,7 +1,7 @@
 {
   "pack_id": "crm-specification-standard",
-  "version": "4.6.1",
-  "date": "2026-12-20",
+  "version": "4.8.0",
+  "date": "2026-12-29",
   "language": "vi",
   "scope": "Self-contained CRM workflow kit with deterministic local installation adapters; no automatic runtime discovery or external mutations",
   "entries": [
@@ -868,6 +868,48 @@
       "kind": "reference",
       "title": "Nâng cấp 4.6",
       "path": "UPGRADE-4.6.md"
+    },
+    {
+      "id": "CRM-UPGRADE-48",
+      "title": "Kiểm chứng căn cứ và quyết định liên EPIC",
+      "kind": "reference",
+      "path": "UPGRADE-4.8.md"
+    },
+    {
+      "id": "CRM-UPGRADE-47",
+      "title": "Thử nghiệm kiểm thử tích hợp",
+      "kind": "reference",
+      "path": "UPGRADE-4.7.md"
+    },
+    {
+      "id": "crm-review-testability",
+      "title": "Review Testability",
+      "kind": "workflow",
+      "path": "workflows/crm-review-testability.md"
+    },
+    {
+      "id": "crm-design-test-model",
+      "title": "Design Test Model",
+      "kind": "workflow",
+      "path": "workflows/crm-design-test-model.md"
+    },
+    {
+      "id": "crm-design-test-case",
+      "title": "Design Test Case",
+      "kind": "workflow",
+      "path": "workflows/crm-design-test-case.md"
+    },
+    {
+      "id": "crm-review-test-design",
+      "title": "Review Test Design",
+      "kind": "workflow",
+      "path": "workflows/crm-review-test-design.md"
+    },
+    {
+      "id": "crm-assess-test-results",
+      "title": "Assess Test Results",
+      "kind": "workflow",
+      "path": "workflows/crm-assess-test-results.md"
     }
   ],
   "agents": [
@@ -1250,6 +1292,111 @@
         "crm-review-specification"
       ],
       "write_scope": "assessment-record-only"
+    },
+    {
+      "id": "crm-review-testability",
+      "title": "Review Testability",
+      "description": "Rà từng tiêu chí, tình huống biên và quyết định thiếu",
+      "agent": "crm-quality-reviewer",
+      "workflow": "workflows/crm-review-testability.md",
+      "supported_targets": [
+        "Epic",
+        "Capability"
+      ],
+      "references": [
+        "UPGRADE-4.8.md",
+        "UPGRADE-4.7.md",
+        "references/knowledge-records-and-evidence.md"
+      ],
+      "templates": [],
+      "next_functions": [
+        "crm-design-test-model"
+      ],
+      "write_scope": "review-only"
+    },
+    {
+      "id": "crm-design-test-model",
+      "title": "Design Test Model",
+      "description": "Dựng biến, giả định, nhánh và đối chứng",
+      "agent": "crm-quality-reviewer",
+      "workflow": "workflows/crm-design-test-model.md",
+      "supported_targets": [
+        "Epic",
+        "Capability"
+      ],
+      "references": [
+        "UPGRADE-4.8.md",
+        "UPGRADE-4.7.md",
+        "references/knowledge-records-and-evidence.md"
+      ],
+      "templates": [],
+      "next_functions": [
+        "crm-design-test-case"
+      ],
+      "write_scope": "review-only"
+    },
+    {
+      "id": "crm-design-test-case",
+      "title": "Design Test Case",
+      "description": "Thiết kế ca từ nhánh và liên kết kỳ vọng với nguồn",
+      "agent": "crm-quality-reviewer",
+      "workflow": "workflows/crm-design-test-case.md",
+      "supported_targets": [
+        "Epic",
+        "Capability"
+      ],
+      "references": [
+        "UPGRADE-4.8.md",
+        "UPGRADE-4.7.md",
+        "references/knowledge-records-and-evidence.md"
+      ],
+      "templates": [],
+      "next_functions": [
+        "crm-review-test-design"
+      ],
+      "write_scope": "review-only"
+    },
+    {
+      "id": "crm-review-test-design",
+      "title": "Review Test Design",
+      "description": "Phản biện độc lập phạm vi và tính đúng đắn của phép kiểm",
+      "agent": "crm-quality-reviewer",
+      "workflow": "workflows/crm-review-test-design.md",
+      "supported_targets": [
+        "Epic",
+        "Capability"
+      ],
+      "references": [
+        "UPGRADE-4.8.md",
+        "UPGRADE-4.7.md",
+        "references/knowledge-records-and-evidence.md"
+      ],
+      "templates": [],
+      "next_functions": [
+        "crm-assess-test-results"
+      ],
+      "write_scope": "review-only"
+    },
+    {
+      "id": "crm-assess-test-results",
+      "title": "Assess Test Results",
+      "description": "Đối chiếu bằng chứng, lịch sử và tác động khi thay đổi",
+      "agent": "crm-quality-reviewer",
+      "workflow": "workflows/crm-assess-test-results.md",
+      "supported_targets": [
+        "Epic",
+        "Capability"
+      ],
+      "references": [
+        "UPGRADE-4.8.md",
+        "UPGRADE-4.7.md",
+        "references/knowledge-records-and-evidence.md"
+      ],
+      "templates": [],
+      "next_functions": [
+        "crm-assess-change"
+      ],
+      "write_scope": "review-only"
     }
   ],
   "epic_policy": "use-case-v1"

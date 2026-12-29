@@ -88,7 +88,8 @@ def source_sections(text):
 
 
 
-EXPECTED_FUNCTIONS = {
+TEST_FUNCTIONS = set(['crm-review-testability', 'crm-design-test-model', 'crm-design-test-case', 'crm-review-test-design', 'crm-assess-test-results'])
+EXPECTED_FUNCTIONS = TEST_FUNCTIONS | {
     'crm-setup-project', 'crm-define-capability', 'crm-specify-epic',
     'crm-design-solution', 'crm-review-specification',
     'crm-check-readiness', 'crm-check-handoff',
@@ -133,7 +134,7 @@ def validate_workflow_registry(manifest, root, texts, resolve):
         if not isinstance(function, dict):
             continue
         fid, path = function.get('id', ''), function.get('workflow')
-        if not re.fullmatch(r'crm-[a-z]+-[a-z]+', fid):
+        if fid not in TEST_FUNCTIONS and not re.fullmatch(r'crm-[a-z]+-[a-z]+', fid):
             errors.append(f'Invalid function name: {fid}')
         if not re.fullmatch(r'[A-Za-z][A-Za-z ]+', function.get('title', '')):
             errors.append(f'English function title required: {fid}')

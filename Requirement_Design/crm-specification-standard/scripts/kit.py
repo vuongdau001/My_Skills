@@ -552,6 +552,8 @@ def context(args):
     depth = 'full' if args.full else getattr(args,'depth','focused')
     focus = getattr(args,'focus',None)
     function_id = args.function or navigator.PURPOSES[purpose or 'discover']
+    if not purpose and function_id in ['crm-review-testability', 'crm-design-test-model', 'crm-design-test-case', 'crm-review-test-design', 'crm-assess-test-results']:
+        purpose = 'test'
     if not purpose:
         purpose = {'crm-review-specification':'review','crm-assess-change':'impact',
                    'crm-setup-project':'discover'}.get(function_id,'author')
@@ -1040,9 +1042,16 @@ def parser():
             s.add_argument('--revision',help='Initial revision for --init')
             s.add_argument('--apply',action='store_true',help='Write initialized/updated Metadata to file')
         elif command=='view':
-            s.add_argument('--view',choices=['decision','spec','compiled','change'],default='decision')
+            s.add_argument('--view',choices=['decision','spec','compiled','change','test'],default='decision')
             s.add_argument('--target',help='Target Epic or Capability artifact ID')
             s.add_argument('--file',help='Repo-relative path to target Markdown file')
+            s.add_argument('--test-baseline',action='append',default=[],help='Prior test view JSON to verify historical runs')
+            s.add_argument('--test-restyle',action='store_true',help='Render registered snapshot data with the current shared HTML template')
+            s.add_argument('--test-hub',type=Path,help='Open a registered, immutable Review Hub v8 HTML snapshot')
+            s.add_argument('--test-notes',action='store_true',help='Open the integrated notebook in Review Hub')
+            s.add_argument('--test-choices',help='Preview review-2 decisions from JSON without changing approval')
+            s.add_argument('--test-design',help='Test view only: repo-relative design JSON')
+            s.add_argument('--test-run',action='append',default=[],help='Test view only: repo-relative evidence JSON, repeatable')
             s.add_argument('--before',help='Optional baseline Markdown file for modality/question diff')
             s.add_argument('--before-repo',type=Path,help='Baseline repository root for --view change 5-bucket analysis')
             s.add_argument('--ai-review',type=Path,help='Optional AI semantic review JSON file validated against project sources')

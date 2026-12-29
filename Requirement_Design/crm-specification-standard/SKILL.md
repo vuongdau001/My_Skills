@@ -1,9 +1,9 @@
 ---
 name: crm-specification-standard
-description: "Giúp Engineer đi từ ý tưởng, mockup, yêu cầu hoặc thay đổi CRM tới spec, mô hình dùng chung, prototype và căn cứ Dev/QA. Chủ động phân tích, tư vấn, thực thi và kiểm chứng khi được giao."
+description: "Giúp Engineer đi từ ý tưởng, mockup, yêu cầu hoặc thay đổi CRM tới spec, mô hình dùng chung, prototype và căn cứ Dev/QA. Chủ động phân tích, tư vấn, thực thi và kiểm chứng khi được giao. Review Hub v8, Test Model, Test Case, testability, coverage, kết quả kiểm thử CRM và sổ review BA/Tester."
 ---
 
-# CRM Workflow Kit 4.5.1
+# CRM Workflow Kit 4.8.0
 
 Giúp Engineer xây sản phẩm đúng ngay cả khi chưa quen làm BA. Người dùng giao mục tiêu bằng ngôn ngữ tự nhiên. Tự tìm hiểu, đề xuất, thực hiện và kiểm chứng trong quyền. Giảm công viết, giữ hành vi đủ xác định cho hai Developer và một Tester độc lập.
 
@@ -76,3 +76,13 @@ CAP/Epic giữ một nơi định nghĩa cho nội dung sở hữu và ref chín
 ## Domain 4.4
 
 Khi tạo, sửa hoặc review, dùng [chuẩn phân tầng](references/domain-knowledge.md) và năm mẫu qua context --focus domain. Domain giữ nghĩa, vòng đời, quan hệ, bất biến và nguồn dữ liệu. Capability giữ chính sách xuyên chức năng, Epic giữ hành vi, Solution giữ cách triển khai. Phân loại thay đổi trước khi sửa. Áp dụng tám câu hỏi review và giữ tham chiếu một chiều.
+
+## Review và thiết kế kiểm thử tùy chọn
+
+Khi người dùng yêu cầu đánh giá khả năng kiểm chứng, Test Model, Test Case, coverage hoặc kết quả chạy, chọn đúng workflow dưới đây. Xem [cách kiểm tra nguồn và quyết định dùng chung](UPGRADE-4.8.md). Giữ luồng soạn đặc tả độc lập.
+
+- [crm-review-testability](workflows/crm-review-testability.md) — Rà từng tiêu chí, tình huống biên và quyết định thiếu.
+- [crm-design-test-model](workflows/crm-design-test-model.md) — Dựng biến, giả định, nhánh và đối chứng.
+- [crm-design-test-case](workflows/crm-design-test-case.md) — Thiết kế ca từ nhánh và liên kết kỳ vọng với nguồn.
+- [crm-review-test-design](workflows/crm-review-test-design.md) — Phản biện độc lập phạm vi và tính đúng đắn của phép kiểm.
+- [crm-assess-test-results](workflows/crm-assess-test-results.md) — Đối chiếu bằng chứng, lịch sử và tác động khi thay đổi.

@@ -84,7 +84,7 @@ class TwoLevels(unittest.TestCase):
     def test_retired_catalog_bindings(self):
         root=KIT.parents[1]
         manifest=json.loads((root/'reference-manifest.json').read_text())
-        self.assertEqual(len(manifest['functions']),9)
+        self.assertEqual(len(manifest['functions']),14)
         retired=r'(?i)\b(story|stories|task|tasks|epic_direct|story_based|delivery.mode|invest|[st]\d\d)\b'
         self.assertNotRegex(json.dumps(manifest),retired)
         for p in root.rglob('*.md'):

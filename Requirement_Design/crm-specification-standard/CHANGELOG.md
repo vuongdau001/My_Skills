@@ -1,3 +1,47 @@
+# CRM Spec Kit 4.8.0
+
+Phát hành chính thức (`review-2`, `run-3`, ràng buộc bằng chứng theo phép kiểm/lượt chạy/môi trường, tách đầu vào/đầu ra, chặn placeholder, `byLayer` nhiều tầng, `lineReview`, và trạng thái xác minh độc lập trên Review Hub v8).
+
+# CRM Spec Kit 4.8.0-beta.4
+
+Ràng buộc bằng chứng JSON với phép kiểm, lượt chạy gốc và môi trường. Kiểm riêng đầu vào và đầu ra, chặn khóa trùng và giữ cảnh báo cho hồ sơ cũ.
+
+# CRM Spec Kit 4.8.0-beta.3
+
+Tách lịch sử và hiệu lực từng ca. Bổ sung run-3, căn cứ kết luận, lọc theo phép kiểm, cờ DRIFT, kiểm kê dòng nguồn và bằng chứng nhiều tầng.
+
+# CRM Spec Kit 4.8.0-beta.2
+
+Kiểm tầng thực thi, dữ liệu đối chứng, bằng chứng theo nghĩa vụ và lịch sử rà soát. Tách quan sát khỏi điều kiện thiết kế, trình bày từng bước và cảnh báo ảnh lỗi.
+
+# CRM Spec Kit 4.8.0-beta.1
+
+Thêm review-2, danh mục kiểm tra độc lập, nguồn phụ, xung đột và mô phỏng tác động liên EPIC. Giữ khả năng đọc review-1.
+
+# CRM Spec Kit 4.7.0
+
+- Phát hành chính thức Review Hub v8. Chặn PASS toàn ca khi quyết định còn mở, giữ kết quả từng phép kiểm. Hiện mã câu hỏi cùng lựa chọn và mốc biên cùng mã ca.
+
+# CRM Spec Kit 4.7.0-beta.5
+
+- Liên kết phương án theo từng ca và câu hỏi. Hiện AC chưa có model, nghĩa vụ chưa có ca, câu hỏi nguồn và hồ sơ thực thi. Hỗ trợ thiết kế nháp ngoài repo.
+
+# CRM Spec Kit 4.7.0-beta.4
+
+- Một mẫu Review Hub cho mọi EPIC. Nhóm kỹ thuật, ma trận, sơ đồ và trạng thái chọn dùng chung. Hỗ trợ trình bày lại snapshot đã đăng ký.
+
+# CRM Spec Kit 4.7.0-beta.3
+
+- Giữ tác giả khi chuyển sổ review, bỏ dòng trống và ghi chú lặp qua nhiều lần xuất nhập. Cập nhật hướng dẫn Python.
+
+# CRM Spec Kit 4.7.0-beta.2
+
+- Sổ review và quyết định trong cùng Review Hub, nguồn phân loại theo khối, lịch sử từng ca, nhãn mô phỏng, tương thích thời gian UTC và định tuyến kiểm thử. Xem [hướng dẫn](UPGRADE-4.7.md).
+
+# CRM Spec Kit 4.7.0-beta.1
+
+- Thêm [review kiểm thử tùy chọn](UPGRADE-4.7.md), 5 workflow, HTML ngoại tuyến, kiểm tra liên kết và bằng chứng. Giữ định dạng cũ của các view hiện hành.
+
 # CRM Spec Kit 4.6.1
 
 - Kiểm chứng trích dẫn trong phạm vi nguồn, tách `EVIDENCE_VERIFIED` khỏi nhận định `AI_ASSESSED`.
