@@ -1,10 +1,12 @@
 """Optional, read-only test design and evidence review. No CRM access."""
 from __future__ import annotations
 from datetime import datetime
+from itertools import combinations, product
 from pathlib import Path
 import copy
 import hashlib
 import json
+import math
 import re
 
 
@@ -156,6 +158,10 @@ def validate_contract(design, book, resolve, read, choices=None):
     if 'lineReview' in local:
         require('execution' in local,'Missing execution inventory')
     compare_trace(local, design)
+    planned = [c['id'] for c in design['cases'] if 'testSurface' in c]
+    if planned or 'objectiveCases' in local:
+        require(sorted(planned)==sorted(local.get('objectiveCases',[])) and book.get('capturePolicy')
+                and 'lineReview' in local, 'Objective inventory or capture policy missing')
     pins = book.get('sources', {})
     require(pins, 'Missing dependency pins')
     for name, sha in pins.items():
@@ -218,9 +224,16 @@ def validate_contract(design, book, resolve, read, choices=None):
             warnings.append(field(rule,'message'))
     meta = basis(book,target)
     require(design.get('basisHash')==canonical(meta),'STALE_BASIS '+target)
+    if 'pilotCases' in local:
+        pilot=local['pilotCases']
+        require(isinstance(pilot,list) and pilot and sorted(pilot)==sorted(planned),'Invalid pilot selection')
+        meta['pilotCases']=pilot
     states = {}
     for oid,(qid,_,pending) in local['obligations'].items():
         states[oid] = meta['shared'].get(qid,{}).get('state','open' if pending else 'specified')
+    if 'capturePolicy' in book:
+        from kit_capture import check_policy
+        meta['capturePolicy'] = check_policy(book['capturePolicy'])
     return dict(**meta, runSchema='run-3' if 'lineReview' in local else 'run-2' if 'execution' in local else 'run-1', obligationStates=states, inventory='matched', preview=impact, warnings=warnings)
 
 
@@ -288,6 +301,9 @@ def prepare(target, text, design):
             require(oid in obs, f'{cid}: unknown obligation {oid}')
             if cid not in obs[oid]['cases']:
                 obs[oid]['cases'].append(cid)
+        if any(k in c for k in ('testSurface','objective','riskDetected','migration','boundary')) or any(
+                'minEvidence' in x for x in checks.values()):
+            validate_objective(c, obs)
         c['sources'] = sorted({s for x in checks.values() for s in obs[x['obligationId']]['sources']},
                               key=lambda ref: int(ref[1:]))
         c['history'] = []
@@ -301,6 +317,9 @@ def prepare(target, text, design):
                     field(op, key)
             for cid, change in rows(op.get('changes', []), op['id'], ['expected']).items():
                 require(cid in cases, 'Unknown affected case '+cid)
+    for mid, m in models.items():
+        if 'presentation' in m:
+            validate_model_presentation(m, m['cases'])
     fingerprint = digest(json.dumps(design, ensure_ascii=False, sort_keys=True))
     for oid, o in obs.items():
         if o.get('question'):
@@ -338,16 +357,679 @@ def prepare(target, text, design):
 
 
 LAYERS = {'UI', 'API', 'DB', 'INTEGRATION', 'AUDIT', 'FILE', 'PERFORMANCE', 'CONFIG'}
+OPEN_STAGES = {'TT', 'KT3', 'KT2', 'KT1', 'Contract', 'Pending'}
+CLOSED_STAGES = {'Cancel', 'Completed'}
+ALLOWED_RULE_KINDS = {'design_only', 'required_matrix', 'combinatorial', 'formula_oracle', 'set_relation'}
+ROLE_HINTS = (
+    'Marketing', 'BOD', 'AMS', 'AML', 'BUL', 'FC',
+    'AM Host', 'AM_Host', 'AM Involved', 'AM_Involved', 'AM_Other',
+    'PMO', 'Non_PMO', 'Sale Support', 'Sale_Support',
+    'Sales Advisor', 'Sales_Advisor', 'TeamL', 'GL', 'Admin',
+)
+STANDARD_MODEL_CATEGORIES = {
+    'Business Rules', 'Access Control', 'State Transition',
+    'Data & Calculation', 'Concurrency & Timing', 'Data Relationship',
+    'User Scenario', 'Performance', 'Review Checklist',
+}
+STANDARD_MODEL_KINDS = {
+    'Decision Table', 'Permission Matrix', 'Data Scope Matrix',
+    'State Machine', 'Boundary Analysis', 'Set Reconciliation',
+    'Calculation Oracle', 'Event Timeline', 'Entity Graph',
+    'Data Mapping', 'Use Case Scenario', 'Workload Matrix', 'Checklist',
+}
+VAR_TOKEN_RE = re.compile(r'<([A-Z][A-Za-z0-9_]*)>')
+QUESTION_META_RE = re.compile(
+    r'^\s*[-*]\s*\*\*(?:Người chốt|Phạm vi bị chặn|Mức ưu tiên|Trạng thái chốt|Hạn chốt)\s*:\*\*'
+)
+
+
+def pairwise_coverage(seq, n_dims):
+    """Compute exact 2-way (pairwise) coverage on binary strings of length n_dims."""
+    for r in seq:
+        require(isinstance(r, str) and len(r) == n_dims and set(r) <= {'0', '1'},
+                f'Invalid binary tuple {r!r} for {n_dims} dims')
+    all_pairs, covered_pairs = set(), set()
+    for i, j in combinations(range(n_dims), 2):
+        for a, b in product('01', repeat=2):
+            all_pairs.add((i, j, a, b))
+        for r in seq:
+            covered_pairs.add((i, j, r[i], r[j]))
+    missing_pairs = sorted(all_pairs - covered_pairs)
+    all_tuples = {''.join(bits) for bits in product('01', repeat=n_dims)}
+    missing_tuples = sorted(all_tuples - set(seq))
+    return dict(
+        coveredPairs=len(covered_pairs), totalPairs=len(all_pairs),
+        missingPairs=[f'd{i}={a},d{j}={b}' for i, j, a, b in missing_pairs],
+        coveredTuples=len(set(seq)), totalTuples=len(all_tuples), missingTuples=missing_tuples,
+    )
+
+
+def evaluate_combinatorial_rule(rule, record_patterns, active_sets):
+    """Evaluate record-match pairs and active-filter sets independently."""
+    rec_cov = pairwise_coverage(record_patterns, len(rule['recordPairs']['dimensions']))
+    n_act = len(rule['activeFilterSets']['dimensions'])
+    act_cov = pairwise_coverage(active_sets, n_act)
+    excluded = set(rule['activeFilterSets'].get('exclude', []))
+    universe_active = {''.join(bits) for bits in product('01', repeat=n_act)} - excluded
+    covered_active = set(active_sets) & universe_active
+    domain_status = rule.get('domainStatus', 'approved')
+    return dict(
+        domainStatus=domain_status,
+        recordPairs=dict(covered=rec_cov['coveredPairs'], total=rec_cov['totalPairs'],
+                         missingPairs=rec_cov['missingPairs'], missingTuples=rec_cov['missingTuples']),
+        activeFilterSets=dict(
+            pairwiseCovered=act_cov['coveredPairs'], pairwiseTotal=act_cov['totalPairs'],
+            nonEmptyCovered=len(covered_active),
+            nonEmptyTotal=len(universe_active) if domain_status == 'approved' else None,
+            denominatorState='approved' if domain_status == 'approved' else 'unknown',
+            missingActiveSets=sorted(universe_active - covered_active),
+        ),
+    )
+
+
+def compute_independent_open_totals(records, open_stages=None, closed_stages=None):
+    """Compute open Amount and Expected Value independently with ID deduplication."""
+    open_set = set(open_stages) if open_stages is not None else set(OPEN_STAGES)
+    closed_set = set(closed_stages) if closed_stages is not None else set(CLOSED_STAGES)
+    require(open_set and closed_set and open_set.isdisjoint(closed_set),
+            'openStates and closedStates must be non-empty and disjoint')
+    all_stages = open_set | closed_set
+    require(isinstance(records, list) and len(records) > 0, 'records must be a non-empty list')
+    by_id = {}
+    for rec in records:
+        pid = rec.get('id')
+        require(isinstance(pid, str) and pid.strip(), 'record missing id')
+        stage = rec.get('stage')
+        require(stage in all_stages, f'unknown stage {stage!r} on {pid}')
+        if pid in by_id:
+            prev = by_id[pid]
+            require(
+                prev['stage'] == stage
+                and math.isclose(prev['amount'], float(rec['amount']), abs_tol=1e-6)
+                and math.isclose(prev['winRate'], float(rec['winRate']), abs_tol=1e-6)
+                and prev['currency'] == rec['currency'],
+                f'conflicting duplicate record values for {pid}',
+            )
+            continue
+        by_id[pid] = dict(id=pid, stage=stage, amount=float(rec['amount']),
+                          winRate=float(rec['winRate']), currency=rec['currency'],
+                          teams=rec.get('teams', []))
+    open_recs = [r for r in by_id.values() if r['stage'] in open_set]
+    currencies = {r['currency'] for r in open_recs}
+    require(len(currencies) <= 1, f'mixed currencies cannot be summed directly: {sorted(currencies)}')
+    return dict(
+        uniqueOpenIds=sorted(r['id'] for r in open_recs),
+        excludedClosedIds=sorted(r['id'] for r in by_id.values() if r['stage'] in closed_set),
+        openAmount=round(sum(r['amount'] for r in open_recs), 6),
+        openEV=round(sum(r['amount'] * r['winRate'] for r in open_recs), 6),
+        currency=next(iter(currencies), None),
+        byId=by_id,
+    )
+
+
+def validate_proof_rule_schema(rule, label):
+    require(isinstance(rule, dict), label + ': proof.rule must be an object')
+    kind = rule.get('kind')
+    require(kind in ALLOWED_RULE_KINDS, f'{label}: unsupported proof.rule.kind={kind!r}')
+    if kind == 'design_only':
+        require('designedSamples' in rule or 'techniqueCoverage' in rule, label+': missing design data')
+    if 'designedSamples' in rule or 'techniqueCoverage' in rule:
+        from kit_design_quality import evaluate
+        try:
+            evaluate(rule)
+        except ValueError as error:
+            raise ValueError(label+': '+str(error)) from error
+    if kind == 'required_matrix':
+        dims = rule.get('dimensions')
+        require(isinstance(dims, dict) and dims, label + ': required_matrix needs non-empty dimensions')
+        for k, vals in dims.items():
+            require(isinstance(k, str) and k.strip() and isinstance(vals, list) and vals,
+                    f'{label}: invalid matrix dimension {k!r}')
+        if 'groupBasis' in rule:
+            gb = rule['groupBasis']
+            require(isinstance(gb, dict) and gb.get('sources') and gb.get('reason'),
+                    label + ': groupBasis requires sources and reason')
+    elif kind == 'combinatorial':
+        require('recordPairs' in rule and 'activeFilterSets' in rule,
+                label + ': combinatorial needs recordPairs and activeFilterSets')
+    elif kind == 'formula_oracle':
+        require(rule.get('mode') in ('absolute', 'delta_plus_absolute'),
+                label + ': invalid formula_oracle mode')
+        for key in ('openStates', 'closedStates'):
+            if key in rule:
+                vals = rule[key]
+                require(isinstance(vals, list) and vals and all(isinstance(v, str) and v.strip() for v in vals),
+                        f'{label}: {key} must be a non-empty list of non-empty strings')
+        eff_open = set(rule['openStates']) if 'openStates' in rule else set(OPEN_STAGES)
+        eff_closed = set(rule['closedStates']) if 'closedStates' in rule else set(CLOSED_STAGES)
+        require(eff_open.isdisjoint(eff_closed),
+                label + ': openStates and closedStates must be disjoint')
+    elif kind == 'set_relation':
+        require(rule.get('mode') in ('stale_response_guard', 'confirmed_empty'),
+                label + ': invalid set_relation mode')
+
+
+def enforce_check_rule(subcheck, need, obligation, cid):
+    """Enforce optional proof.rule on PASS while keeping drafts and non-PASS open."""
+    rule = (need.get('proof') or {}).get('rule')
+    if not rule:
+        return None
+    label = f"{cid}/{subcheck['id']}"
+    verdict = subcheck['verdict']
+    if verdict != 'PASS':
+        return dict(ruleKind=rule['kind'], enforced=False, reason=f'non-PASS ({verdict}) allowed')
+    if rule.get('domainStatus') in ('open', 'unknown'):
+        raise ValueError(
+            f"{label}: cannot PASS while domainStatus={rule['domainStatus']!r} "
+            f"(question={rule.get('questionRef', 'unresolved')})"
+        )
+    actual = subcheck.get('actual') or {}
+    kind = rule['kind']
+    if kind == 'design_only':
+        require(need['proof'].get('expected'),label+': missing independent runtime expectation')
+        return dict(ruleKind=kind,enforced=False,reason='Static samples only')
+    if kind == 'required_matrix':
+        dims = rule['dimensions']
+        keys = list(dims.keys())
+        excluded = {tuple(ex[k] for k in keys) for ex in rule.get('exclude', [])}
+        required = {t for t in product(*(dims[k] for k in keys)) if t not in excluded}
+        obs_rows = actual.get('matrix')
+        require(isinstance(obs_rows, list) and obs_rows,
+                f'{label}: PASS blocked — missing actual.matrix covering {keys}')
+        seen = set()
+        for row in obs_rows:
+            require(isinstance(row, dict), f'{label}: matrix row must be object')
+            if all(k in row for k in keys):
+                require(row.get('observed') is not None and str(row.get('observed')).strip(),
+                        f'{label}: matrix row {row} missing observed outcome')
+                seen.add(tuple(row[k] for k in keys))
+        missing = sorted(required - seen)
+        require(not missing, f'{label}: PASS blocked — missing required matrix parameter tuple(s) for {keys}: {missing}')
+        return dict(ruleKind=kind, enforced=True, coveredTuples=len(required))
+    if kind == 'combinatorial':
+        rec_pats, act_sets = actual.get('recordPatterns'), actual.get('activeSets')
+        require(isinstance(rec_pats, list) and isinstance(act_sets, list),
+                f'{label}: PASS blocked — missing actual.recordPatterns or actual.activeSets')
+        ev = evaluate_combinatorial_rule(rule, rec_pats, act_sets)
+        require(not ev['recordPairs']['missingPairs'],
+                f"{label}: PASS blocked — recordPairs incomplete: missing {ev['recordPairs']['missingPairs']}")
+        require(not ev['activeFilterSets']['missingActiveSets'],
+                f"{label}: PASS blocked — activeFilterSets incomplete: missing {ev['activeFilterSets']['missingActiveSets']}")
+        return dict(ruleKind=kind, enforced=True, evaluation=ev)
+    if kind == 'formula_oracle':
+        req_role = rule.get('requiredActorRole')
+        if req_role:
+            got_role = (actual.get('inputs') or {}).get('actorRole')
+            require(got_role == req_role,
+                    f'{label}: PASS blocked — actorRole={got_role!r} does not match required {req_role!r}')
+        mode = rule['mode']
+        open_states = rule.get('openStates')
+        closed_states = rule.get('closedStates')
+        if mode == 'absolute':
+            calc = compute_independent_open_totals(actual.get('records'), open_states, closed_states)
+            outputs = actual.get('outputs') or {}
+            require('openAmount' in outputs and 'openEV' in outputs,
+                    f'{label}: PASS blocked — missing outputs.openAmount or outputs.openEV')
+            obs_amt, obs_ev = float(outputs['openAmount']), float(outputs['openEV'])
+            require(math.isclose(obs_amt, calc['openAmount'], abs_tol=1e-6),
+                    f"{label}: PASS blocked — openAmount mismatch: observed={obs_amt}, independent={calc['openAmount']}")
+            require(math.isclose(obs_ev, calc['openEV'], abs_tol=1e-6),
+                    f"{label}: PASS blocked — openEV mismatch: observed={obs_ev}, independent={calc['openEV']}")
+            if rule.get('requireClosedExcluded'):
+                require(len(calc['excludedClosedIds']) >= 1,
+                        f'{label}: PASS blocked — must include at least 1 closed state record (closedStates / Cancel/Completed) to verify exclusion')
+            return dict(ruleKind=kind, enforced=True, independent=calc)
+        if mode == 'delta_plus_absolute':
+            before, after = actual.get('before') or {}, actual.get('after') or {}
+            require(isinstance(before, dict) and isinstance(after, dict),
+                    f'{label}: PASS blocked — delta_plus_absolute requires actual.before and actual.after')
+            calc_b = compute_independent_open_totals(before.get('records'), open_states, closed_states)
+            calc_a = compute_independent_open_totals(after.get('records'), open_states, closed_states)
+            inputs = actual.get('inputs') or {}
+            cid_chg = inputs.get(rule.get('changedRecordField', 'changedId'))
+            cid_fix = inputs.get(rule.get('fixedRecordField', 'fixedId'))
+            require(cid_chg in calc_b['byId'] and cid_chg in calc_a['byId'],
+                    f'{label}: PASS blocked — changed record {cid_chg!r} missing from before/after records')
+            require(cid_fix in calc_b['byId'] and cid_fix in calc_a['byId'],
+                    f'{label}: PASS blocked — fixed record {cid_fix!r} missing from before/after records')
+            fix_b, fix_a = calc_b['byId'][cid_fix], calc_a['byId'][cid_fix]
+            require(len(fix_b.get('teams', [])) >= 2,
+                    f'{label}: PASS blocked — fixed record {cid_fix} must span >=2 teams')
+            require(math.isclose(fix_b['amount'], fix_a['amount'], abs_tol=1e-6)
+                    and math.isclose(fix_b['winRate'], fix_a['winRate'], abs_tol=1e-6),
+                    f'{label}: PASS blocked — fixed record {cid_fix} mutated unexpectedly')
+            chg_b, chg_a = calc_b['byId'][cid_chg], calc_a['byId'][cid_chg]
+            expected_delta_ev = round(chg_a['amount'] * chg_a['winRate'] - chg_b['amount'] * chg_b['winRate'], 6)
+            require(not math.isclose(expected_delta_ev, 0.0, abs_tol=1e-6),
+                    f'{label}: PASS blocked — changed record {cid_chg} has zero EV delta')
+            obs_b_ev, obs_a_ev = float(before['observedOpenEV']), float(after['observedOpenEV'])
+            obs_delta_ev = round(obs_a_ev - obs_b_ev, 6)
+            require(math.isclose(obs_delta_ev, expected_delta_ev, abs_tol=1e-6),
+                    f'{label}: PASS blocked — metamorphic EV delta mismatch: observed={obs_delta_ev}, expected={expected_delta_ev}')
+            require(math.isclose(obs_b_ev, calc_b['openEV'], abs_tol=1e-6),
+                    f"{label}: PASS blocked — additive/constant offset detected in BEFORE snapshot: observed={obs_b_ev}, independent={calc_b['openEV']} (offset={round(obs_b_ev - calc_b['openEV'], 6)})")
+            require(math.isclose(obs_a_ev, calc_a['openEV'], abs_tol=1e-6),
+                    f"{label}: PASS blocked — additive/constant offset detected in AFTER snapshot: observed={obs_a_ev}, independent={calc_a['openEV']} (offset={round(obs_a_ev - calc_a['openEV'], 6)})")
+            return dict(ruleKind=kind, enforced=True, deltaEV=obs_delta_ev,
+                        beforeIndependentEV=calc_b['openEV'], afterIndependentEV=calc_a['openEV'])
+    if kind == 'set_relation':
+        mode = rule['mode']
+        inputs, outputs = actual.get('inputs') or {}, actual.get('outputs') or {}
+        if mode == 'stale_response_guard':
+            f1, f2 = inputs.get('f1Ids'), inputs.get('f2Ids')
+            require(isinstance(f1, list) and len(f1) >= 1 and isinstance(f2, list) and len(f2) >= 1,
+                    f'{label}: PASS blocked — missing non-empty inputs.f1Ids and inputs.f2Ids')
+            require(set(f1) != set(f2) and len(set(f1)) != len(set(f2)),
+                    f'{label}: PASS blocked — f1Ids and f2Ids must differ in both ID set and cardinality')
+            rendered, summary_cnt = outputs.get('renderedIds'), outputs.get('summaryCount')
+            require(isinstance(rendered, list), f'{label}: PASS blocked — missing outputs.renderedIds')
+            require(isinstance(summary_cnt, int) and not isinstance(summary_cnt, bool),
+                    f'{label}: PASS blocked — missing integer outputs.summaryCount')
+            require(outputs.get('newRenderedBeforeRelease') is True and outputs.get('staleOverwroteNew') is False,
+                    f'{label}: PASS blocked — race sequence flags not satisfied')
+            require(set(rendered) == set(f2) and len(rendered) == len(set(f2)),
+                    f'{label}: PASS blocked — renderedIds {rendered} != expected f2Ids {f2}')
+            require(summary_cnt == len(set(f2)),
+                    f'{label}: PASS blocked — summaryCount={summary_cnt} != len(f2Ids)={len(set(f2))}')
+            return dict(ruleKind=kind, enforced=True, f1Count=len(set(f1)), f2Count=len(set(f2)))
+        if mode == 'confirmed_empty':
+            kw = inputs.get('keyword')
+            require(outputs.get('apiMatchedIds') == [], f"{label}: PASS blocked — expected confirmed empty apiMatchedIds=[]")
+            require(outputs.get('renderedIds') == [], f"{label}: PASS blocked — expected empty renderedIds=[]")
+            require(outputs.get('emptyStateShown') is True, f'{label}: PASS blocked — emptyStateShown must be True')
+            require(outputs.get('summaryCount') == 0, f'{label}: PASS blocked — expected summaryCount==0 on confirmed empty set')
+            require(outputs.get('preservedQuery') == kw and isinstance(kw, str) and kw.strip(),
+                    f'{label}: PASS blocked — preservedQuery does not match keyword')
+            return dict(ruleKind=kind, enforced=True, confirmedEmpty=True)
+    raise ValueError(f'{label}: unhandled rule kind {kind!r}')
+
+
+def validate_model_presentation(m, case_ids):
+    """Validate model presentation metadata early without mutating the model."""
+    mid = m.get('id', '?')
+    kind = m.get('kind', '')
+    name = kind.casefold()
+    family = next((v for keys, v in [
+        (('trạng thái', 'state', 'state machine'), 'state_flow'),
+        (('thời gian', 'timeline', 'event timeline'), 'timeline'),
+        (('quan hệ', 'liên kết', 'entity', 'data mapping'), 'entity_tree'),
+        (('biên', 'boundary'), 'boundary_set'),
+        (('quyền', 'matrix', 'ma trận'), 'matrix_2d'),
+        (('checklist', 'kịch bản', 'scenario', 'set reconciliation', 'calculation oracle'), 'set_cards')]
+        if any(k in name for k in keys)), 'decision_table')
+    style = m.get('presentation', {})
+    require(isinstance(style, dict), f'Invalid presentation for {mid}: presentation must be an object')
+    shape = style.get('type', family)
+
+    def _strings(values):
+        return isinstance(values, list) and all(isinstance(v, str) and v.strip() for v in values)
+
+    category = m.get('category', kind)
+    technique = m.get('technique', kind)
+    subtitle = style.get('subtitle', kind)
+    require(_strings([category, technique, subtitle]),
+            f'Invalid presentation for {mid}: category, technique, and subtitle must be non-empty strings')
+    cols = style.get('columns', ['Nhánh', 'Điều kiện', 'Kỳ vọng'])
+    require(_strings(cols) and len(cols) >= 2,
+            f'Invalid presentation for {mid}: columns must contain at least 2 non-empty strings')
+    if shape in ('timeline', 'state_flow', 'entity_tree'):
+        require(len(cols) >= 3,
+                f'Invalid presentation for {mid}: shape {shape!r} requires at least 3 columns')
+    require(shape in ('decision_table', 'matrix_2d', 'timeline', 'state_flow', 'entity_tree', 'boundary_set', 'set_cards'),
+            f'Invalid presentation for {mid}: unsupported presentation type {shape!r}')
+    records = style.get('rows')
+    if records is None:
+        return
+    require(isinstance(records, list) and (records or not m.get('branches')),
+            f'Invalid presentation for {mid}: rows must be a non-empty list when branches exist')
+    model_case_set = set(case_ids)
+    actual = set()
+    for idx, r in enumerate(records, 1):
+        require(isinstance(r, dict), f'Invalid presentation for {mid}: row {idx} must be an object')
+        cells = r.get('cells')
+        require(_strings(cells), f'Invalid presentation for {mid}: row {idx} cells must be non-empty strings')
+        require(len(cells) == len(cols),
+                f'Invalid presentation for {mid}: row {idx} has {len(cells)} cells, expected {len(cols)} matching columns')
+        row_cases = r.get('cases')
+        require(_strings(row_cases),
+                f'Invalid presentation for {mid}: row {idx} cases must be a list of case ID strings')
+        unknown = sorted(set(row_cases) - model_case_set)
+        require(not unknown,
+                f'Invalid presentation for {mid}: row {idx} references unknown case(s) {unknown}')
+        if shape == 'matrix_2d' and 'tones' in r:
+            tones = r['tones']
+            require(_strings(tones) and len(tones) == len(cells) - 1 and set(tones) <= {'ok', 'err', 'warn', 'neutral'},
+                    f'Invalid presentation for {mid}: row {idx} tones must have {len(cells) - 1} values in ok/err/warn/neutral')
+        actual.update(row_cases)
+    missing = sorted(model_case_set - actual)
+    require(not missing,
+            f'Invalid presentation for {mid}: rows miss model cases {missing}')
+
+
+REPORT_KINDS = {'DB', 'CONFIG', 'PERFORMANCE'}
+
+
+def valid_reports(check):
+    reports = check.get('supportingReports', [])
+    return (isinstance(reports, list) and all(isinstance(r, str) and r in REPORT_KINDS for r in reports)
+            and len(set(reports)) == len(reports)
+            and (not reports or 'AUDIT' in check.get('proof', {}).get('layers', [])))
+
+
+def design_constraints(check, obligation, questions):
+    """Per-check declarations only. A case's other open questions do not propagate."""
+    proof = check.get('proof', {})
+    if 'decisionRef' in check:
+        ref = check['decisionRef']
+        if not (isinstance(ref, str) and ref in questions and obligation.get('question') == ref
+                and obligation.get('pending') is True):
+            yield 'DECISION_SCOPE_MISMATCH', 'Tách phần chờ quyết định và liên kết đúng nghĩa vụ đang mở.'
+    declared = proof.get('rule') or {}
+    samples = declared.get('designedSamples') or {}
+    if declared.get('kind') == 'formula_oracle' and samples.get('family') == 'rounding_order':
+        yield 'ORACLE_DOMAIN_MISMATCH', 'Không dùng tổng danh mục để kiểm thứ tự làm tròn từng giao dịch.'
+    if 'probes' in check:
+        from kit_design_quality import probe_errors
+        yield from probe_errors(check['probes'], proof.get('expected', {}))
+    if not valid_reports(check):
+        yield 'EVIDENCE_LAYER_MISMATCH', 'Báo cáo phải thuộc DB, CONFIG, PERFORMANCE, không lặp và có tầng AUDIT.'
+    else:
+        claims = check.get('claimLayers', [])
+        available = set(proof.get('layers', [])) | set(check.get('supportingReports', []))
+        if (not isinstance(claims, list) or ('claimLayers' in check and not claims)
+                or any(not isinstance(k, str) or k not in available for k in claims)):
+            yield 'CLAIM_EXCEEDS_EVIDENCE', 'Tầng kết luận chưa có bằng chứng tương ứng trong phép kiểm.'
+    if 'comparison' in check:
+        comp = check['comparison']
+        def named(obj, key):
+            return isinstance(obj.get(key), str) and bool(obj[key].strip())
+        if (not isinstance(comp, dict) or set(comp) not in
+                ({'beforeInput','afterOutput'}, {'fixtureRef','afterOutput'})
+                or not named(comp,'afterOutput') or comp['afterOutput'] not in proof.get('expected', {})
+                or not (named(comp,'fixtureRef') or
+                        (named(comp,'beforeInput') and comp['beforeInput'] in proof.get('inputs', {})))):
+            yield 'MISSING_PRE_STATE', 'Đối chiếu cần một đầu vào trước thao tác hoặc mã mẫu cố định và một đầu ra đo được.'
+    rule = proof.get('rule') or {}
+    ref = rule.get('questionRef')
+    qid = obligation.get('question')
+    if (('questionRef' in rule and (not isinstance(ref,str) or not ref.strip()))
+            or (ref and (ref not in questions or (qid and qid != ref)))
+            or (qid and (qid not in questions or obligation.get('pending') is False))
+            or ((qid or ref) and rule.get('domainStatus') == 'approved')):
+        yield 'UNRESOLVED_DECISION_ASSUMED', 'Đối chiếu câu hỏi của nghĩa vụ với trạng thái quy tắc và mã quyết định.'
+
+
+def check_migration(case, prior):
+    """Check one explicit predecessor. Historical views are never modified."""
+    cid = case['id']
+    original = {x['id']: x for x in prior['checks']}
+    migration = case['migration']
+    mapping = migration['fromChecks']
+    kind = migration.get('kind', 'E')
+    require(kind in ('W','E','S'), cid+' invalid migration')
+    require(set(mapping) == {x['id'] for x in case['checks']} and
+            all(isinstance(ids,list) and ids and len(ids)==len(set(ids)) for ids in mapping.values())
+            and set(original) == {v for ids in mapping.values() for v in ids},cid+' incomplete mapping')
+    if kind == 'W':
+        require(all(mapping.get(k)==[k] for k in original) and set(mapping)==set(original),
+                cid+' changed check mapping')
+        for k in ('testSurface','execProfile'):
+            require(case.get(k)==prior.get(k),cid+' changed '+k)
+    for check in case['checks']:
+        for previous in mapping[check['id']]:
+            src = original[previous]
+            require(src['obligationId']==check['obligationId'],cid+' changed obligation')
+            before, after = src.get('proof',{}), check.get('proof',{})
+            layers = set(before.get('layers',[]))
+            current = set(after.get('layers',[]))
+            required = (layers & REPORT_KINDS) | set(src.get('supportingReports',[]))
+            require(valid_reports(check) and layers-current <= REPORT_KINDS,cid+' lost proof layer')
+            require(required <= set(check.get('supportingReports',[])) | (current & REPORT_KINDS),
+                    cid+' missing required report')
+            if kind == 'W':
+                for key in ('proof','expected','supportingReports','comparison','claimLayers','minEvidence','probes','decisionRef'):
+                    require(canonical(check.get(key))==canonical(src.get(key)),cid+' changed '+key)
+            if kind != 'S':
+                for key in before.keys()-{'layers','rule'}:
+                    if key == 'expected' and isinstance(after.get(key),dict):
+                        require(all(k in after[key] and canonical(after[key][k])==canonical(v)
+                                    for k,v in before[key].items()),cid+' changed proof expected')
+                    else:
+                        require(key in after and canonical(after[key])==canonical(before[key]),cid+' changed proof '+key)
+                if 'rule' in before:
+                    old, new = before['rule'], after.get('rule')
+                    # New static evidence may extend, never replace, an existing rule.
+                    if isinstance(new,dict):
+                        new={k:v for k,v in new.items() if k in old or k not in ('designedSamples','techniqueCoverage')}
+                    reopened = (isinstance(new,dict) and new.get('domainStatus')=='open'
+                                and new.get('questionRef') and old.get('questionRef',new['questionRef'])==new['questionRef']
+                                and {k:v for k,v in new.items() if k not in ('domainStatus','questionRef')}
+                                == {k:v for k,v in old.items() if k not in ('domainStatus','questionRef')})
+                    require(new==old or reopened,cid+' changed proof rule')
+
+    if kind == 'W':
+        for key in ('setup','action'):
+            require(case.get(key)==prior.get(key),cid+' review wording change in '+key)
+
+
+def audit_migration(case, prior):
+    try:
+        check_migration(case, prior)
+    except (ValueError, KeyError, TypeError) as exc:
+        return [dict(caseId=case['id'],checkId=None,code='INVALID_RESULT_REUSE',
+                     severity='suggestion' if 'review wording' in str(exc) else 'warning',
+                     message=str(exc))]
+    return []
+
+
+def missing_api_step(case, check, inherited):
+    """Flag explicit API assertions without a visible test step. Never score a run."""
+    if 'API' not in (check.get('proof') or {}).get('layers', []):
+        return False
+    action = case.get('action') or ''
+    if not action or re.search(r'\b(api|http[s]?|request|response|network|endpoint|fetch|xhr|curl|postman|get|post|patch|put|delete)\b|gọi dịch vụ|gửi (lệnh|yêu cầu)|đọc lại|phản hồi|lưu lượng|tab mạng', action, re.I):
+        return False
+    text = str(check.get('target',''))+' '+str(check.get('expected', inherited))
+    # Question identifiers may contain status codes unrelated to the active assertion.
+    text = re.sub(r'\[[^\]]*#[^\]]+\]', '', text)
+    return bool(re.search(r'từ chối|khóa (sửa|edit|chuyển|cancel|hủy|%)|đọc lại.{0,30}api|\b(403|forbidden|denied)\b', text, re.I))
+
+
+def audit_design_checks(design, source=None, analyses=None):
+    """Read-only design audit flagging grounding issues without blocking drafts."""
+    findings = []
+    if not isinstance(design, dict):
+        return findings
+    if isinstance(source, str):
+        source = inventory(source)
+    if isinstance(source, dict):
+        for ob in design.get('obligations', []):
+            oid = ob.get('id', '?')
+            for ref in ob.get('sources', []):
+                line = source.get(ref)
+                text = (line.get('text') if isinstance(line, dict) else str(line)) if line is not None else ''
+                if QUESTION_META_RE.match(text):
+                    findings.append(dict(
+                        severity='error_block_pass', caseId=None, checkId=None, obligationId=oid,
+                        code='QUESTION_META_IN_OBLIGATION',
+                        message=f"{oid}: dòng metadata câu hỏi ({ref}) không nên gắn vào obligations[].sources; chuyển sang questions[].sources hoặc lineReview state='decision'.",
+                    ))
+    models = design.get('models', [])
+    obligations = {o['id']:o for o in design.get('obligations',[]) if isinstance(o,dict) and 'id' in o}
+    questions = {q['id'] for q in design.get('questions',[]) if isinstance(q,dict) and 'id' in q}
+    defaults = {o.get('id'):o.get('expected','') for o in design.get('obligations',[]) if isinstance(o,dict)}
+    by_model = {m.get('id'): m for m in models if isinstance(m, dict) and m.get('id')}
+    branch_to_model = {
+        b.get('id'): m.get('id')
+        for m in models if isinstance(m, dict)
+        for b in (m.get('branches') or []) if isinstance(b, dict) and b.get('id')
+    }
+    if design.get('schema') == 'review-2':
+        for m in models:
+            if not isinstance(m, dict) or 'category' not in m:
+                continue
+            mid = m.get('id', '?')
+            cat, kind = m.get('category'), m.get('kind')
+            if cat not in STANDARD_MODEL_CATEGORIES or kind not in STANDARD_MODEL_KINDS:
+                findings.append(dict(
+                    severity='warning', caseId=None, checkId=None, modelId=mid,
+                    code='NON_STANDARD_MODEL_TAXONOMY',
+                    message=f"{mid}: category={cat!r} hoặc kind={kind!r} nằm ngoài tập nhãn ISTQB chuẩn 4.8.",
+                ))
+    for case in design.get('cases', []):
+        cid = case.get('id', '?')
+        ep = case.get('execProfile') or {}
+        setup = case.get('setup', '')
+        declared_vars = set(VAR_TOKEN_RE.findall(setup))
+        if ep.get('account') == 'any_reader':
+            mentioned = [r for r in ROLE_HINTS if f'<User_{r}>' in setup]
+            if mentioned:
+                findings.append(dict(
+                    severity='error_block_pass', caseId=cid, checkId=None,
+                    code='ACCOUNT_PROFILE_MISMATCH',
+                    message=f"{cid}: setup yêu cầu vai trò cụ thể {mentioned} nhưng execProfile.account='any_reader'.",
+                ))
+        if (re.search(r'\b(?:DB|SQL)\b', case.get('action',''), re.I)
+                and not any('DB' in (x.get('supportingReports') or []) or 'DB' in x.get('proof',{}).get('layers',[])
+                            for x in case.get('checks',[]))):
+            findings.append(dict(severity='info',caseId=cid,checkId=None,code='REVIEW_STORAGE_STEP',
+                                 message=cid+' · Có nhắc DB/SQL trong thao tác. Xác định đây là bước chuẩn bị, phép đo hay kết luận cần đối soát.'))
+        used_case_vars = set()
+        for fld in ('action', 'mustNot', 'expected'):
+            val = case.get(fld)
+            if isinstance(val, str):
+                used_case_vars |= set(VAR_TOKEN_RE.findall(val))
+        missing_case_vars = sorted(used_case_vars - declared_vars)
+        if missing_case_vars:
+            findings.append(dict(
+                severity='error_block_pass', caseId=cid, checkId=None,
+                code='UNDECLARED_CASE_VARIABLE',
+                message=f"{cid}: biến {missing_case_vars} được dùng trong action/mustNot/expected nhưng chưa khai báo trong setup.",
+            ))
+        model = by_model.get(branch_to_model.get(case.get('branch')))
+        for chk in case.get('checks', []):
+            sid = chk.get('id', '?')
+            proof = chk.get('proof') or {}
+            rule = proof.get('rule')
+            if rule and ('designedSamples' in rule or 'techniqueCoverage' in rule):
+                from kit_design_quality import evaluate
+                result=evaluate(rule)
+                if analyses is not None:
+                    analyses.setdefault(cid,{})[sid]=result
+                for code,missing in [
+                    ('NON_DISCRIMINATING_TEST_DATA',result.get('mutation',{}).get('survived')),
+                    ('TECHNIQUE_COVERAGE_GAP',result.get('coverage',{}).get('missing'))]:
+                    if missing:
+                        findings.append(dict(severity='suggestion' if result['provisional'] else 'warning',
+                                             caseId=cid,checkId=sid,code=code,
+                                             message=f'{cid}/{sid} · {code} · {missing[:10]}'))
+            target_text = chk.get('target', '')
+            for code, message in design_constraints(chk, obligations.get(chk.get('obligationId'),{}), questions):
+                findings.append(dict(severity='error_block_pass',caseId=cid,checkId=sid,
+                                     code=code,message=f'{cid}/{sid} '+message))
+            if missing_api_step(case, chk, defaults.get(chk.get('obligationId'), '')):
+                findings.append(dict(severity='warning', caseId=cid, checkId=sid,
+                    code='LAYER_ACTION_MISMATCH',
+                    message=f'{cid} / {sid}: {target_text}. Chưa rõ bước thu bằng chứng API. Kiểm tra cách gửi yêu cầu, quan sát phản hồi hoặc đọc lại cùng khóa.'))
+            used_chk_vars = set(VAR_TOKEN_RE.findall(target_text))
+            if isinstance(chk.get('expected'), str):
+                used_chk_vars |= set(VAR_TOKEN_RE.findall(chk['expected']))
+            missing_chk_vars = sorted(used_chk_vars - declared_vars)
+            if missing_chk_vars:
+                findings.append(dict(
+                    severity='error_block_pass', caseId=cid, checkId=sid,
+                    code='UNDECLARED_CASE_VARIABLE',
+                    message=f"{cid}/{sid}: biến {missing_chk_vars} trong target/expected chưa khai báo trong setup.",
+                ))
+            if model and model.get('kind') == 'Checklist' and 'PERFORMANCE' in (proof.get('layers') or []):
+                findings.append(dict(
+                    severity='warning', caseId=cid, checkId=sid, modelId=model.get('id'),
+                    code='MIXED_CHECKLIST_MODEL',
+                    message=f"{cid}/{sid}: phép kiểm tầng PERFORMANCE không nên gộp trong model Checklist ({model.get('id')}); tách sang Workload Matrix riêng.",
+                ))
+            if ep.get('data') == 'live_query' and not (rule and rule.get('kind') in ('formula_oracle', 'set_relation')):
+                if re.search(r'(?:Amount\s+mở\s+\d+|EV\s+mở\s+\d+|\d+\s*\+\s*\d+\s*=\s*\d+)', target_text):
+                    findings.append(dict(
+                        severity='error_block_pass', caseId=cid, checkId=sid,
+                        code='UNGROUNDED_HARDCODED_TOTAL',
+                        message=f"{cid}/{sid}: ghi số tổng cứng ('{target_text}') trên ca live_query chưa có fixture khóa hoặc formula_oracle.",
+                    ))
+            if rule and rule.get('domainStatus') in ('open', 'unknown'):
+                findings.append(dict(
+                    severity='info_open_scope', caseId=cid, checkId=sid,
+                    code='OPEN_DOMAIN_DENOMINATOR_UNKNOWN',
+                    message=f"{cid}/{sid}: miền giá trị/luật còn mở ({rule.get('questionRef', 'open')}); không tính % phủ giả và chặn PASS.",
+                ))
+            if rule and rule.get('kind') == 'combinatorial' and 'designedRecordPatterns' in rule:
+                ev = evaluate_combinatorial_rule(rule, rule['designedRecordPatterns'], rule.get('designedActiveSets', []))
+                if ev['recordPairs']['missingPairs']:
+                    findings.append(dict(
+                        severity='warning', caseId=cid, checkId=sid, code='COMBINATORIAL_RECORD_PAIR_GAP',
+                        message=f"{cid}/{sid}: recordPairs phủ {ev['recordPairs']['covered']}/{ev['recordPairs']['total']} (thiếu {ev['recordPairs']['missingPairs']}).",
+                    ))
+                if ev['activeFilterSets']['missingActiveSets']:
+                    findings.append(dict(
+                        severity='warning', caseId=cid, checkId=sid, code='COMBINATORIAL_ACTIVE_SET_GAP',
+                        message=f"{cid}/{sid}: activeFilterSets phủ {ev['activeFilterSets']['nonEmptyCovered']}/{ev['activeFilterSets']['nonEmptyTotal'] or 'unknown'} (thiếu {ev['activeFilterSets']['missingActiveSets']}).",
+                    ))
+    return findings
+
+
+def validate_objective(c, obs):
+    cid = c['id']
+    scopes = {'FE_BLACKBOX':{'UI','FILE'}, 'API_BLACKBOX':{'API'},
+              'INTEGRATION_BLACKBOX':{'INTEGRATION','API','FILE','AUDIT','UI'}}
+    scope = field(c,'testSurface')
+    require(scope in scopes, cid+' invalid surface')
+    boundary = c.get('boundary')
+    require(isinstance(boundary,dict),cid+' missing boundary')
+    texts = [field(c,'objective'),field(c,'riskDetected'),field(boundary,'entry'),field(boundary,'exit')]
+    for key in ('inScope','open'):
+        values = boundary.get(key,[])
+        require(isinstance(values,list) and (key=='open' or values) and
+                all(isinstance(x,str) and x.strip() for x in values),cid+' invalid '+key)
+        texts.extend(values)
+    require(isinstance(boundary.get('outOfScope'),list),cid+' missing exclusions')
+    for item in boundary['outOfScope']:
+        require(isinstance(item,dict) and field(item,'owner')!=cid,cid+' invalid owner')
+        texts.append(field(item,'behavior'))
+    if 'migration' in c:
+        m=c['migration']
+        require(isinstance(m,dict) and field(m,'kind') in ('W','E','S') and field(m,'reason'),cid+' migration')
+        links=m.get('fromChecks')
+        require(isinstance(links,dict) and set(links)=={x['id'] for x in c['checks']} and
+                all(isinstance(v,list) and v and all(isinstance(t,str) and t.strip() for t in v)
+                    for v in links.values()),cid+' check mapping')
+    inherited=set()
+    for x in c['checks']:
+        oid=x['obligationId']
+        if 'expected' not in x:
+            require(oid not in inherited,cid+' shared inherited expectation '+oid)
+            inherited.add(oid)
+        texts.append(field(x if 'expected' in x else obs[oid],'expected'))
+        ev=x.get('minEvidence')
+        layers=x.get('proof',{}).get('layers',[])
+        require(isinstance(ev,dict) and layers and ev.get('where')==layers
+                and set(layers)<=scopes[scope],cid+' invalid evidence scope '+x['id'])
+        texts.extend([field(ev,'observe'),field(ev,'sufficientWhen')])
+        if 'ifUnavailable' in ev:
+            field(ev,'ifUnavailable')
+    setup=c['setup']
+    missing=set(VAR_TOKEN_RE.findall(' '.join(texts)))-set(VAR_TOKEN_RE.findall(setup))
+    require(not missing,cid+' UNDECLARED_CASE_VARIABLE '+str(sorted(missing)))
+    if c.get('execProfile',{}).get('account')=='any_reader':
+        require(not re.search(r'<User_(?!(?:Reader|Viewer)>)[A-Za-z0-9_]+>',setup),cid+' ACCOUNT_PROFILE_MISMATCH')
 
 
 def execution_map(design):
     """Pin evidence requirements separately from actual observations."""
-    return {c['id']: {x['id']: x['proof'] for x in c['checks'] if 'proof' in x}
+    return {c['id']: {x['id']: dict(x['proof'], **{k:x[k] for k in ('probes','decisionRef') if k in x})
+                      for x in c['checks'] if 'proof' in x}
             for c in design['cases']}
 
 
 def check_proof_schema(proof, label):
-    require(isinstance(proof, dict) and set(proof) <= {'layers','inputs','expected','screen','splitFrom','locator'},
+    require(isinstance(proof, dict) and set(proof) <= {'layers','inputs','expected','screen','splitFrom','locator','rule','rawScope'},
             'Invalid proof '+label)
     layers = proof.get('layers')
     require(isinstance(layers,list) and layers and all(isinstance(v,str) and v in LAYERS for v in layers)
@@ -366,6 +1048,20 @@ def check_proof_schema(proof, label):
                 and str(v).strip() for key,v in f.items()), 'Invalid proof facts '+label)
     require(proof.get('inputs',{}).keys().isdisjoint(proof.get('expected',{})),
             label+': overlapping proof inputs and expected')
+    if 'rawScope' in proof:
+        scope = proof['rawScope']
+        require(isinstance(scope, dict) and set(scope) == {'source', 'inputs', 'outputs'},
+                label + ': rawScope needs source, inputs and outputs')
+        require(isinstance(scope['source'], str) and scope['source'].strip(), label + ': missing raw source')
+        for group, required in (('inputs', 'inputs'), ('outputs', 'expected')):
+            names = scope[group]
+            require(isinstance(names, list) and names and all(isinstance(k, str) and k.strip() for k in names)
+                    and len(set(names)) == len(names) and set(names) == set(proof.get(required, {})),
+                    label + ': rawScope must bind all ' + required)
+    if 'rule' in proof:
+        validate_proof_rule_schema(proof['rule'], label)
+        if proof['rule']['kind']=='design_only':
+            require(proof.get('expected'),label+': design samples cannot replace runtime expected')
 
 
 INSUFFICIENT = 'INSUFFICIENT_EVIDENCE'
@@ -441,7 +1137,7 @@ def check_inventory(report, local):
 
 
 
-def check_observation(s, need, obligation, cid, shots, resolve, historical=False, modern=False):
+def check_observation(s, need, obligation, cid, shots, resolve, historical=False, modern=False, require_pass_image=False):
     label = cid+'/'+s['id']
     verdict = s['verdict']
     if verdict not in ('PASS','FAIL','DRIFT',INSUFFICIENT):
@@ -461,10 +1157,15 @@ def check_observation(s, need, obligation, cid, shots, resolve, historical=False
     actual = s.get('actual')
     require(isinstance(actual,dict), label+': missing observation')
     if modern:
+        has_rule = bool(proof.get('rule'))
         for group in ('inputs','outputs'):
             facts = actual.get(group,{})
-            require(isinstance(facts,dict) and all(key.strip() and type(value) in (int,float,str,bool)
-                    and str(value).strip() for key,value in facts.items()),label+': invalid '+group)
+            require(isinstance(facts,dict) and all(
+                key.strip() and (
+                    (type(value) in (int,float,str,bool) and str(value).strip())
+                    or (has_rule and isinstance(value, (list, dict)))
+                )
+                for key,value in facts.items()),label+': invalid '+group)
         require(actual.get('inputs',{}).keys().isdisjoint(actual.get('outputs',{})),
                 label+': overlapping inputs and outputs')
     layers = actual.get('layers')
@@ -499,6 +1200,15 @@ def check_observation(s, need, obligation, cid, shots, resolve, historical=False
             elif required:
                 require(equal==(verdict=='PASS'),label+': outcome contradicts observed values')
         require(proof.get('layers'), label+': missing proof scope')
+    if not historical and modern and proof.get('rule'):
+        enforce_check_rule(s, need, obligation, cid)
+    if modern and not historical and verdict in ('PASS', 'FAIL') and 'DB' in proof.get('layers', []):
+        db_obs = (actual.get('byLayer') or {}).get('DB', '') if len(proof.get('layers', [])) > 1 else actual.get('observed', '')
+        if (isinstance(db_obs, str)
+                and re.search(r'\b(?:GET|POST|PUT|PATCH|DELETE)\s+/api/|\bHTTP\s+[245]\d{2}\b', db_obs, re.I)
+                and not re.search(r'\bSELECT\s+[^;]+?\s+FROM\s+[^\s;]+', db_obs, re.I)
+                and not proof.get('rawScope')):
+            notices.append('Quan sát tầng DB chỉ dẫn chứng HTTP/REST API mà chưa có bằng chứng truy vấn hoặc đối soát dữ liệu lưu độc lập.')
     if (verdict in ('FAIL','DRIFT') or 'drift' in s) and 'UI' in layers:
         shot = s.get('image')
         if not shot:
@@ -511,6 +1221,19 @@ def check_observation(s, need, obligation, cid, shots, resolve, historical=False
                     hashlib.sha256(path.read_bytes()).hexdigest()==field(shot,'sha256'),label+': missing or altered image')
             if shot.get('screen')!=actual['screen'] or not shot.get('annotated') is True:
                 notices.append('Kiểm tra đúng màn hình, vùng khoanh đỏ và chú thích ảnh.')
+    elif verdict == 'PASS' and 'UI' in layers:
+        shot = s.get('image')
+        if not shot:
+            if require_pass_image:
+                notices.append('Thiếu ảnh bằng chứng có khoanh chú thích tại màn hình PASS.')
+        else:
+            require(isinstance(shot,dict) and field(shot,'name') in shots,label+': unlinked image')
+            require(resolve is not None, label+': image resolver required')
+            path = resolve(field(shot,'file'))
+            require(path.name==shot['name'] and path.is_file() and path.stat().st_size>0 and
+                    hashlib.sha256(path.read_bytes()).hexdigest()==field(shot,'sha256'),label+': missing or altered image')
+            if shot.get('screen')!=actual['screen'] or shot.get('annotated') is not True:
+                notices.append('Kiểm tra đúng màn hình, vùng khoanh và chú thích ảnh bằng chứng PASS.')
     return notices
 
 
@@ -531,6 +1254,8 @@ def verify_reaudit(run, base, given, label, need):
             if run.get('schema')=='run-3':
                 require(source['verdict'] in ('PASS','FAIL','DRIFT',INSUFFICIENT),
                         label+'/'+sid+': missing live observation')
+                if source.get('rawHash'):
+                    require(source['rawHash'] == s.get('rawHash'), label+'/'+sid+': raw capture changed')
                 if source.get('evidence'):
                     require((source['evidence'],source['evidenceHash'])==(s['evidence'],s['evidenceHash']),
                             label+'/'+sid+': evidence changed')
@@ -596,6 +1321,45 @@ def evidence_record(doc, loc, cid, sid, proof, label):
         else:
             raise ValueError(f'{label}: locator {loc} not found')
     return cur
+
+
+def verify_raw_scope(s, need, cid, run, resolve, cache):
+    """Compare observations with a separate, design-bound capture, before aggregation."""
+    proof = need.get('proof', {})
+    scope = proof.get('rawScope')
+    if not scope or s['verdict'] not in ('PASS', 'FAIL') or run['kind'] == 'SIMULATION':
+        return
+    label = cid + '/' + s['id']
+    require(resolve is not None, label + ': missing capture resolver')
+    capture = resolve(scope['source'])
+    require(capture.is_file() and capture.suffix.lower() == '.json'
+            and not capture.samefile(resolve(field(s, 'evidence'))), label + ': independent capture required')
+    key = ('capture', capture)
+    if key not in cache:
+        data = capture.read_bytes()
+        cache[key] = (hashlib.sha256(data).hexdigest(), json.loads(data, object_pairs_hook=unique_fields))
+    digest_value, raw = cache[key]
+    require(digest_value == field(s, 'rawHash'), label + ': changed raw capture')
+    audit = run['kind'] == 'EVIDENCE_REAUDIT'
+    sid = s.get('fromCheck', s['id']) if audit else s['id']
+    expected_run = run['baseRun'] if audit else run['id']
+    require(isinstance(raw, dict) and raw.get('runId') == expected_run
+            and raw.get('environment') == run['environment'] and raw.get('target') == run['target'],
+            label + ': wrong capture identity')
+    observed = raw.get('checks', {}).get(cid, {}).get(sid)
+    require(isinstance(observed, dict), label + ': missing raw check')
+    for group in ('inputs', 'outputs'):
+        values = observed.get(group)
+        actual = s['actual'].get(group, {})
+        require(isinstance(values, dict) and set(scope[group]) <= actual.keys()
+                and all(k in values and canonical(v) == canonical(values[k]) for k, v in actual.items()),
+                label + ': raw mismatch ' + group)
+    if 'DB' in proof['layers']:
+        db = observed.get('db')
+        require(isinstance(db, dict) and db.get('method') in ('SQL', 'STORAGE_RECONCILIATION')
+                and all(isinstance(db.get(k), str) and db[k].strip() for k in ('queryId', 'recordKey'))
+                and type(db.get('rowCount')) is int and db['rowCount'] >= 0,
+                label + ': missing independent storage record')
 
 
 def verify_structured_evidence(s, need, cid, run, file, strict_current, cache):
@@ -692,6 +1456,17 @@ def attach_runs(report, runs, resolve=None, baselines=None):
         results = rows(run.get('results'), rid)
         require(results, 'Empty run '+rid)
         run_digest = canonical(run)
+        policy = report.get('audit', {}).get('capturePolicy')
+        if policy is not None:
+            import kit_capture
+            kit_capture.check_policy(policy)
+            pinned = policy.get('legacy', {}).get(rid)
+            if pinned is not None:
+                require(pinned == run_digest, 'Historical run changed: ' + rid)
+            elif kind != 'SIMULATION':
+                require(modern, 'capture-1 requires run-3')
+            if pinned is not None or kind == 'SIMULATION':
+                policy = None
         for cid, result in results.items():
             require(cid in cases, 'Unknown case '+cid)
             case = cases[cid]
@@ -713,7 +1488,14 @@ def attach_runs(report, runs, resolve=None, baselines=None):
                         f'{cid}/{sid}: wrong target or obligation')
                 require((s['verdict'] in states or modern and s['verdict']==INSUFFICIENT) and len(s['note'].strip()) >= 3, 'Invalid check '+sid)
                 obligation = original['obligations'][s['obligationId']]
-                for notice in check_observation(s, need[sid], obligation, cid, shots, resolve, historical=not strict, modern=modern):
+                if original is report and s['verdict'] in ('PASS','FAIL'):
+                    if need[sid].get('supportingReports') or need[sid].get('comparison'):
+                        require(modern and policy is not None and
+                                (run.get('baseRun') or rid) not in policy.get('legacy',{}),
+                                f'{cid}/{sid}: independent capture required')
+                    for code, reason in design_constraints(need[sid], obligation, original.get('questions', {})):
+                        raise ValueError(f'{cid}/{sid} {code}: {reason}')
+                for notice in check_observation(s, need[sid], obligation, cid, shots, resolve, historical=not strict, modern=modern, require_pass_image=(policy is not None)):
                     warnings.append(sid+' · '+notice)
                 if modern:
                     validate_explanation(s,need[sid],cid)
@@ -748,6 +1530,11 @@ def attach_runs(report, runs, resolve=None, baselines=None):
                             if warning not in warnings:
                                 warnings.append(warning)
                     if modern:
+                        if policy is not None:
+                            live_case_hash = live_design['cases'][cid]['caseHash']
+                            kit_capture.verify(policy, run, case_hash, cid, need[sid], s, resolve, ev_cache, live_case_hash, result.get('bugRef'))
+                        else:
+                            verify_raw_scope(s, need[sid], cid, run, resolve, ev_cache)
                         ver, ver_warns = verify_structured_evidence(
                             s, need[sid], cid, run, file, original is report, ev_cache)
                         s = dict(s, verification=ver)
@@ -833,6 +1620,19 @@ def run(api, args, repo, path, ws=None):
     if data.get('sourceDecisions') and data['audit']['inventory']=='matched':
         raise ValueError('Missing source decisions '+str([q['id'] for q in data['sourceDecisions']]))
     data['openNotes'] = getattr(args,'test_notes',False)
+    if original:
+        analyses = {}
+        data['audit']['checkFindings'] = audit_design_checks(original, data['source'], analyses)
+        if analyses:
+            data['audit']['sampleAnalysis']=analyses
+    migration_base = getattr(args,'test_migration_base',None)
+    if migration_base:
+        require(migration_base in args.test_baseline,'Migration base must be a --test-baseline path')
+    if original and (migration_base or len(baselines)==1):
+        prior = baselines[read(migration_base,draft=True)['designHash']] if migration_base else next(iter(baselines.values()))
+        for cid, case in data['cases'].items():
+            if case.get('migration') and cid in prior['cases'] and case['caseHash'] != prior['cases'][cid]['caseHash']:
+                data['audit']['checkFindings'].extend(audit_migration(case,prior['cases'][cid]))
     attach_runs(data, [read(x) for x in args.test_run], lambda x: api['relative'](repo, x), baselines)
     if args.format == 'json':
         return data

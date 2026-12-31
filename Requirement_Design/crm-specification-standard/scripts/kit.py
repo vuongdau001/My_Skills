@@ -1045,6 +1045,7 @@ def parser():
             s.add_argument('--view',choices=['decision','spec','compiled','change','test'],default='decision')
             s.add_argument('--target',help='Target Epic or Capability artifact ID')
             s.add_argument('--file',help='Repo-relative path to target Markdown file')
+            s.add_argument('--test-migration-base',help='Select one --test-baseline path as the migration predecessor')
             s.add_argument('--test-baseline',action='append',default=[],help='Prior test view JSON to verify historical runs')
             s.add_argument('--test-restyle',action='store_true',help='Render registered snapshot data with the current shared HTML template')
             s.add_argument('--test-hub',type=Path,help='Open a registered, immutable Review Hub v8 HTML snapshot')

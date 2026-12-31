@@ -29,9 +29,9 @@ Khi dựng một EPIC, điền `category` (nhóm), `kind` (loại), `technique` 
 
 ```json
 {
-  "category":"Phân quyền",
-  "kind":"Ma trận quyền",
-  "technique":"Kiểm thử âm",
+  "category":"Access Control",
+  "kind":"Permission Matrix",
+  "technique":"Negative Testing · Role × Action Isolation",
   "presentation":{
     "type":"matrix_2d",
     "columns":["Vai trò","Mở form","Gửi yêu cầu"],
@@ -39,6 +39,8 @@ Khi dựng một EPIC, điền `category` (nhóm), `kind` (loại), `technique` 
   }
 }
 ```
+
+> Xem thêm [chuẩn viết rõ nghĩa Test Model, Test Case và `proof.rule`](UPGRADE-4.8.md#chuẩn-viết-rõ-nghĩa-test-model-test-case-và-luật-kiểm-cấp-phép-kiểm) cho quy ước nhãn tiếng Anh chuẩn ISTQB và viết câu trọn nghĩa.
 
 Mỗi hàng phải có số ô bằng số cột. Danh sách cases trỏ đến ca của model và toàn bảng phải bao gồm đủ ca. Dùng danh sách rỗng để đánh dấu nhánh thiếu ca. Với ma trận, ô đầu là nhãn hàng, các ô còn lại có thể dùng tones gồm ok, err, warn, neutral. Dấu — dành cho ô chưa kiểm. Chỉ gộp các ô nếu cùng ca thực sự kiểm từng ô. Với các ca khác nhau, tách hàng theo điểm kiểm.
 

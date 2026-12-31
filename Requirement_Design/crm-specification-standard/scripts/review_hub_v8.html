@@ -306,6 +306,59 @@ html.light{--pick:#1e55c5;--related:#007865;--map-soft:#e7efff}
 .trail-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin:8px 0}
 .trail-pair>div{background:var(--background);padding:10px;border-radius:8px;min-width:0}
 [data-help]:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+
+/* Structured Test Case vs Test Result zones (Pilot) */
+.tc-zone{border:1px solid var(--card-border);border-radius:12px;overflow:hidden;background:var(--card)}
+.tc-zone-spec{border-color:color-mix(in srgb,var(--primary) 55%,var(--card-border))}
+.tc-zone-result{border-color:color-mix(in srgb,var(--success) 45%,var(--card-border))}
+.tc-zone-result[data-tone="fail"]{border-color:color-mix(in srgb,var(--error) 65%,var(--card-border))}
+.tc-zone-result[data-tone="warn"]{border-color:color-mix(in srgb,var(--warning) 65%,var(--card-border))}
+.tc-zone-result[data-tone="muted"]{border-color:var(--card-border)}
+.tc-zone-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-bottom:1px solid var(--card-border);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tc-zone-spec>.tc-zone-hd{background:color-mix(in srgb,var(--primary) 13%,var(--card));color:color-mix(in srgb,var(--primary) 72%,var(--foreground))}
+.tc-zone-result>.tc-zone-hd{background:color-mix(in srgb,var(--success) 12%,var(--card));color:color-mix(in srgb,var(--success) 72%,var(--foreground))}
+.tc-zone-result[data-tone="fail"]>.tc-zone-hd{background:color-mix(in srgb,var(--error) 14%,var(--card));color:color-mix(in srgb,var(--error) 80%,var(--foreground))}
+.tc-zone-result[data-tone="warn"]>.tc-zone-hd{background:color-mix(in srgb,var(--warning) 14%,var(--card));color:color-mix(in srgb,var(--warning) 80%,var(--foreground))}
+.tc-zone-result[data-tone="muted"]>.tc-zone-hd{background:color-mix(in srgb,var(--muted-foreground) 12%,var(--card));color:var(--foreground)}
+.tc-zone-body{padding:14px;display:flex;flex-direction:column;gap:12px}
+.tc-field{background:var(--background);border:1px solid var(--card-border);border-radius:9px;padding:10px 12px}
+.tc-field-scenario{border-left:4px solid var(--primary)}
+.tc-field-expected{border-left:4px solid var(--success)}
+.tc-field-hardfail{border:1px solid color-mix(in srgb,var(--error) 60%,var(--card-border));border-left:4px solid var(--error);background:color-mix(in srgb,var(--error) 7%,var(--background))}
+.tc-eyebrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:6px}
+.tc-eyebrow-blue{color:color-mix(in srgb,var(--primary) 75%,var(--foreground))}
+.tc-eyebrow-green{color:color-mix(in srgb,var(--success) 75%,var(--foreground))}
+.tc-eyebrow-red{color:color-mix(in srgb,var(--error) 82%,var(--foreground))}
+.tc-eyebrow-amber{color:color-mix(in srgb,var(--warning) 82%,var(--foreground))}
+.tc-meta-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tc-meta-pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:6px;border:1px solid var(--card-border);background:var(--background);font-size:11.5px;color:var(--foreground)}
+.tc-meta-pill b{color:var(--muted-foreground);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.03em}
+.res-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px}
+.res-meta-cell{background:var(--background);border:1px solid var(--card-border);border-radius:8px;padding:7px 10px;font-size:12px;min-width:0;overflow-wrap:anywhere}
+.res-meta-cell .lbl{display:block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-foreground);margin-bottom:2px}
+.sc-card{background:var(--background);border:1px solid var(--card-border);border-left:4px solid var(--card-border);border-radius:9px;padding:11px 12px;display:flex;flex-direction:column;gap:9px}
+.sc-card[data-v="PASS"]{border-left-color:var(--success)}
+.sc-card[data-v="FAIL"]{border-left-color:var(--error)}
+.sc-card[data-v="PENDING_E16"],.sc-card[data-v="PENDING"],.sc-card[data-v="INSUFFICIENT_EVIDENCE"]{border-left-color:var(--warning)}
+.sc-card[data-v="SPEC_OR_UI_DRIFT"]{border-left-color:var(--chart-4)}
+.sc-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px}
+.sc-pane{background:var(--card);border:1px solid var(--card-border);border-radius:8px;padding:9px 11px;min-width:0;overflow-wrap:anywhere}
+.sc-pane-exp{border-top:2px solid color-mix(in srgb,var(--primary) 65%,var(--card-border))}
+.sc-pane-act{border-top:2px solid color-mix(in srgb,var(--success) 65%,var(--card-border))}
+.kv-grid{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.kv-chip{display:inline-flex;align-items:baseline;gap:4px;padding:2px 7px;border-radius:5px;border:1px solid var(--card-border);background:var(--background);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;max-width:100%;overflow-wrap:anywhere}
+.kv-chip .k{color:var(--muted-foreground)}
+.kv-chip .v{color:var(--foreground);font-weight:600}
+.sc-footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:8px;padding-top:8px;border-top:1px dashed var(--card-border);font-size:12px}
+.rule-pill{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--chart-4) 60%,var(--card-border));background:color-mix(in srgb,var(--chart-4) 12%,var(--card));color:color-mix(in srgb,var(--chart-4) 80%,var(--foreground));font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:600}
+.tbl-sc-list{display:flex;flex-direction:column;gap:5px}
+.tbl-sc-item{padding:5px 7px;border-radius:6px;border:1px solid var(--card-border);background:var(--background);font-size:11.5px;line-height:1.45}
+.stale-banner{padding:9px 12px;border-radius:8px;border:1px solid var(--warning);background:color-mix(in srgb,var(--warning) 10%,var(--background));font-size:12px;color:var(--foreground)}
+.fmt-var{display:inline-block;padding:0 5px;border-radius:4px;border:1px solid color-mix(in srgb,var(--primary) 45%,var(--card-border));background:color-mix(in srgb,var(--primary) 10%,var(--card));color:color-mix(in srgb,var(--primary) 78%,var(--foreground));font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;font-weight:600}
+.fmt-setup-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.fmt-setup-list li{display:flex;gap:7px;align-items:flex-start;line-height:1.55}
+.fmt-setup-list li::before{content:'•';color:var(--primary);font-weight:700;flex:0 0 auto}
+.viz-hdr{display:grid;gap:8px;padding:7px 12px;border-bottom:1px solid var(--card-border);background:var(--background);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted-foreground)}
 </style>
 </head>
 <body>
@@ -363,10 +416,103 @@ const DATA = /*V8_DATA*/;
       const v = s && s.verification;
       if (!v) return '';
       if (v.needsHumanReview) {
-        return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs">👁 Chờ xác minh độc lập${v.structuredMatched ? ' · Khớp JSON' : ''}</span>`;
+        return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono text-xs" title="Cần người xem lại ảnh/UI hoặc bằng chứng trước khi chốt kết quả">👁 Chờ xác minh độc lập${v.structuredMatched ? ' · Log JSON đã khớp' : ''}</span>`;
       }
-      return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] font-mono text-xs">🔎 Khớp cấu trúc · Chờ duyệt</span>`;
+      return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] font-mono text-xs" title="Dữ liệu đo khớp với file JSON bằng chứng, chờ người review duyệt">✓ Log JSON khớp tự động · Chờ duyệt</span>`;
     }
+    const CLAUSE_META = (() => {
+      const out = {};
+      const lines = String(DATA.rawSource || '').split('\n');
+      let h2 = '', h3 = '';
+      for (let i = 0; i < lines.length; i++) {
+        const t = lines[i].trim();
+        if (t.startsWith('## ')) { h2 = t.slice(3).trim(); h3 = ''; }
+        else if (t.startsWith('### ')) { h3 = t.slice(4).trim(); }
+        else if (t.startsWith('#### ')) { h3 = t.slice(5).trim(); }
+        const lid = 'L' + (i + 1);
+        if (DATA.clauses && DATA.clauses[lid]) {
+          const m = h3.match(/^((?:BR|AC|STP|B|E|OUT|IN|PIP)[A-Z0-9_-]*)\b\s*[:·—-]?\s*(.*)$/);
+          const secCode = (h2.split(/\s+/)[0] || DATA.clauses[lid].section || '').trim();
+          out[lid] = {
+            lineNo: i + 1,
+            secCode,
+            secHeading: h2 || secCode,
+            ruleCode: m ? m[1] : '',
+            ruleTitle: m ? m[2].trim() : h3
+          };
+        }
+      }
+      return out;
+    })();
+
+    function clauseBadgeText(lid) {
+      const m = CLAUSE_META[lid];
+      if (!m) return lid;
+      return m.ruleCode ? `${m.ruleCode} (dòng ${m.lineNo})` : `${m.secCode} · dòng ${m.lineNo}`;
+    }
+
+    function clauseFullHeading(lid) {
+      const m = CLAUSE_META[lid];
+      if (!m) return lid;
+      if (m.ruleCode && m.ruleTitle) return `${m.ruleCode} — ${m.ruleTitle}`;
+      if (m.ruleCode) return m.ruleCode;
+      if (m.ruleTitle) return `${m.secCode} — ${m.ruleTitle}`;
+      return m.secHeading || lid;
+    }
+
+    function clauseLocationText(lid) {
+      const m = CLAUSE_META[lid];
+      if (!m) return lid;
+      return `Mục ${m.secCode} · dòng ${m.lineNo}`;
+    }
+
+    function fmtSpecQuote(rawText) {
+      let s = String(rawText == null ? '' : rawText).trim();
+      if (!s) return '—';
+      if (/^#{1,6}\s+/.test(s)) {
+        return `<b class="text-[var(--foreground)]">${fmtInline(s.replace(/^#{1,6}\s+/, ''))}</b>`;
+      }
+      if (s.startsWith('|') && s.endsWith('|')) {
+        const cols = s.slice(1, -1).split('|').map(c => c.trim()).filter(Boolean);
+        s = cols.join(' · ');
+      }
+      s = s.replace(/\[([^\]]+)\]\([^)]+\)/g, '`$1`');
+      let html = fmtInline(s);
+      html = html.replace(/\*Test oracle:\*/gi, '<b class="text-[var(--foreground)]">Tiêu chí kiểm chứng (Test oracle):</b>');
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<b class="text-[var(--foreground)]">$1</b>');
+      return html;
+    }
+
+    function extractObservedShort(sc) {
+      if (!sc) return '';
+      if (sc.actual && sc.actual.observed) return String(sc.actual.observed).trim();
+      const note = String(sc.note || '').trim();
+      const m = note.match(/\[Thực tế\]\s*([^|\n]+)/);
+      if (m && m[1].trim()) return m[1].trim();
+      return note.length > 180 ? note.slice(0, 180) + '…' : note;
+    }
+
+    function renderKvChips(obj, label) {
+      const entries = Object.entries(obj || {});
+      if (!entries.length) return '';
+      return `<div class="mt-1.5"><span class="text-[10.5px] font-bold uppercase tracking-wide text-[var(--muted-foreground)]">${esc(label)}</span><div class="kv-grid">${entries.map(([k, v]) => `<span class="kv-chip"><span class="k">${esc(k)}=</span><span class="v">${esc(typeof v === 'object' ? JSON.stringify(v) : String(v))}</span></span>`).join('')}</div></div>`;
+    }
+
+    function renderProofRuleBadge(proof) {
+      const rule = proof && proof.rule;
+      if (!rule || !rule.kind) return '';
+      const detail = rule.mode ? `${rule.kind}:${rule.mode}` : rule.kind;
+      const status = rule.domainStatus === 'open' || rule.domainStatus === 'unknown' ? ` · ${rule.domainStatus}` : '';
+      return `<span class="rule-pill">⚙ ${esc(detail + status)}</span>`;
+    }
+
+    function verdictTone(v) {
+      if (v === 'PASS') return 'pass';
+      if (v === 'FAIL') return 'fail';
+      if (v === 'PENDING_E16' || v === 'PENDING' || v === 'INSUFFICIENT_EVIDENCE' || v === 'PARTIAL' || v === 'SPEC_OR_UI_DRIFT') return 'warn';
+      return 'muted';
+    }
+
     function decisionTrail(tc,r){
       const list=r.runId?r.subChecks||[]:tc.requiredSubChecks||[];
       return `<section class="trail"><h3>Kiểm chứng kết luận · ${esc(r.runId||'Chưa chạy')}</h3>
@@ -393,15 +539,15 @@ const DATA = /*V8_DATA*/;
     }
 
     const VERDICT_META = {
-      PASS:             { label: "PASS (Đạt)",         short: "PASS",    color: "var(--success)",          bg: "rgba(34,197,94,0.14)" },
-      PARTIAL:          { label: "PARTIAL (1 phần)",   short: "PARTIAL", color: "var(--chart-2, #06b6d4)", bg: "rgba(6,182,212,0.14)" },
-      FAIL:             { label: "FAIL (Bug)",         short: "FAIL",    color: "var(--error)",            bg: "rgba(239,68,68,0.14)" },
-      SPEC_OR_UI_DRIFT: { label: "DRIFT (Cần xác minh)",  short: "DRIFT",   color: "var(--chart-4, #a855f7)", bg: "rgba(168,85,247,0.14)" },
-      PENDING_E16:      { label: "E16 (Chờ chốt)",     short: "E16",     color: "var(--warning)",          bg: "rgba(245,158,11,0.14)" },
-      BLOCKED:          { label: "BLOCK (Thiếu ĐK)",   short: "BLOCK",   color: "var(--muted-foreground)", bg: "rgba(148,163,184,0.14)" },
-      NOT_RUN: {label:'Chưa chạy',short:'Chưa chạy',color:'var(--muted-foreground)',bg:'rgba(148,163,184,.15)'},
-      INSUFFICIENT_EVIDENCE: {label:'Thiếu bằng chứng',short:'Thiếu bằng chứng',color:'var(--warning)',bg:'rgba(245,158,11,.12)'},
-      UNTESTED:         { label: "CHƯA CHẠY",          short: "CHƯA",    color: "var(--card-border)",      bg: "transparent" }
+      PASS:             { label: "PASS (Đạt)",                        short: "PASS",           color: "var(--success)",          bg: "rgba(34,197,94,0.14)" },
+      PARTIAL:          { label: "ĐẠT 1 PHẦN (Còn phép kiểm chưa xong)", short: "ĐẠT 1 PHẦN",   color: "var(--chart-2, #06b6d4)", bg: "rgba(6,182,212,0.14)" },
+      FAIL:             { label: "FAIL (Lỗi)",                        short: "FAIL",           color: "var(--error)",            bg: "rgba(239,68,68,0.14)" },
+      SPEC_OR_UI_DRIFT: { label: "LỆCH SPEC ↔ DEV (Cần xác minh)",    short: "LỆCH SPEC/DEV",  color: "var(--chart-4, #a855f7)", bg: "rgba(168,85,247,0.14)" },
+      PENDING_E16:      { label: "CHỜ BA CHỐT (Vướng câu hỏi mở)",    short: "CHỜ BA CHỐT",    color: "var(--warning)",          bg: "rgba(245,158,11,0.14)" },
+      BLOCKED:          { label: "BỊ CHẶN (Thiếu tài khoản / dữ liệu)", short: "BỊ CHẶN",      color: "var(--muted-foreground)", bg: "rgba(148,163,184,0.14)" },
+      NOT_RUN:          { label: "CHƯA CHẠY",                         short: "CHƯA CHẠY",      color: "var(--muted-foreground)", bg: "rgba(148,163,184,.15)" },
+      INSUFFICIENT_EVIDENCE: { label: "THIẾU BẰNG CHỨNG",             short: "THIẾU BẰNG CHỨNG", color: "var(--warning)",        bg: "rgba(245,158,11,.12)" },
+      UNTESTED:         { label: "CHƯA CHẠY",                         short: "CHƯA CHẠY",      color: "var(--card-border)",      bg: "transparent" }
     };
 
     const VERDICT_ORDER = ['FAIL', 'PARTIAL', 'SPEC_OR_UI_DRIFT', 'PENDING_E16', 'BLOCKED', 'INSUFFICIENT_EVIDENCE', 'NOT_RUN', 'PASS'];
@@ -525,7 +671,7 @@ const DATA = /*V8_DATA*/;
       }
       const info = getTcRunInfo(tid);
       if (state.excludeReaudit) {
-        return info.latestLiveOnly || EMPTY_REC;
+        return info.latestLiveOnly?.stale ? EMPTY_REC : (info.latestLiveOnly || EMPTY_REC);
       }
       return info.latest || EMPTY_REC;
     }
@@ -541,6 +687,52 @@ const DATA = /*V8_DATA*/;
       return esc(str == null ? '' : String(str)).replace(/`([^`\n]+)`/g, (_, code) => `<code class="fmt-code">${code}</code>`);
     }
 
+      function sampleReview(tc, check) {
+        const result = tc.sampleAnalysis?.[check.id];
+        const pairs = Array.isArray(check.probes) ? check.probes.map(p =>
+          '<p><b>Phản ví dụ</b> · '+esc(String(p?.field))+' · Mong đợi '+esc(String(check.proof?.expected?.[p?.field] ?? 'chưa khai báo'))+' · Mẫu sai '+esc(String(p?.wrong))+'</p>'
+        ).join('') : '';
+        if (!result) return pairs;
+        const m=result.mutation, c=result.coverage;
+        const missing=m?.survived || [];
+        const label=result.provisional?'Giả định chờ quyết định':'Kiểm tra thiết kế';
+        return pairs + `<details class="my-2 p-2 rounded border border-[var(--card-border)]">
+          <summary class="cursor-pointer font-semibold">${label} · ${m ? 'Phát hiện '+m.killed+'/'+m.total+' lỗi giả định' : ''}${c ? ' Đã xét '+c.covered+'/'+c.required+' điều kiện' : ''}</summary>
+          <p class="my-1">Phân tích trên dữ liệu mẫu. Kết quả chạy ứng dụng được ghi riêng.</p>
+          ${m ? `<p><b>${esc(m.family)}</b> · ${m.score}%</p>
+          <p>${Object.entries(m.witnesses).map(([key,index])=>esc(key)+' → '+(m.family==='page_aggregation'?'tập dữ liệu':'dòng '+index)).join(' · ')}</p>
+          ${missing.length ? '<p><b>Chưa phát hiện</b> '+esc(missing.join(', '))+'</p>':''}` : ''}
+          ${c ? '<p>'+esc(c.kind)+(c.missing.length?' · Còn thiếu '+esc(JSON.stringify(c.missing.slice(0,20))):'')+'</p>' : ''}
+          <pre class="overflow-auto text-xs" style="max-height:15rem;white-space:pre-wrap">${esc(JSON.stringify({samples:check.proof.rule.designedSamples,coverage:check.proof.rule.techniqueCoverage},null,2))}</pre>
+        </details>`;
+      }
+
+    function fmtInlineWithVars(str) {
+      return fmtInline(str).replace(/&lt;([A-Z][A-Za-z0-9_%-]*)&gt;/g, (_, v) => `<span class="fmt-var">&lt;${v}&gt;</span>`);
+    }
+
+    function fmtSetup(str) {
+      const s = String(str == null ? '' : str).trim();
+      if (!s) return '—';
+      if (/(?:^|\n|\s*\|\s*|\s*·\s*)\[[^\]\n]{1,32}\]\s*/.test(s)) {
+        return fmtRichText(s);
+      }
+      const lines = s.split(/\n+/).flatMap(l => l.split(/(?<=\.)\s+(?=[A-ZÀ-Ỹ<`])/)).map(x => x.trim()).filter(Boolean);
+      if (lines.length <= 1) return `<div class="fmt-p">${fmtInlineWithVars(s)}</div>`;
+      return `<ul class="fmt-setup-list">${lines.map(l => `<li><span>${fmtInlineWithVars(l)}</span></li>`).join('')}</ul>`;
+    }
+
+    function fmtExpectedPoints(points) {
+      const out = [], seen = new Set();
+      for (const raw of (points || [])) {
+        for (const seg of String(raw == null ? '' : raw).split(/\s+·\s+|\n+/)) {
+          const t = seg.trim();
+          if (t && !seen.has(t)) { seen.add(t); out.push(t); }
+        }
+      }
+      return out;
+    }
+
     function fmtStepSequence(str) {
       const s = String(str == null ? '' : str).trim();
       if (!s) return '';
@@ -548,11 +740,11 @@ const DATA = /*V8_DATA*/;
       if (parts.length >= 2) {
         return `<ol class="fmt-substeps">${parts.map((p, idx) => {
           const body = p.replace(/^(?:\(\d+\)|\d+[.)])\s*/, '');
-          return `<li class="fmt-step"><span class="fmt-step-n">${idx + 1}</span><span>${fmtInline(body)}</span></li>`;
+          return `<li class="fmt-step"><span class="fmt-step-n">${idx + 1}</span><span>${fmtInlineWithVars(body)}</span></li>`;
         }).join('')}</ol>`;
       }
       const lines = s.split(/\n+/).map(l => l.trim()).filter(Boolean);
-      return `<div class="fmt-p">${lines.map(fmtInline).join('<br>')}</div>`;
+      return `<div class="fmt-p">${lines.map(fmtInlineWithVars).join('<br>')}</div>`;
     }
 
     function fmtSteps(lines) {
@@ -568,10 +760,9 @@ const DATA = /*V8_DATA*/;
         }
       }
       if (items.length === 0) return '—';
-      if (items.length === 1) return `<div class="fmt-p">${fmtInline(items[0])}</div>`;
       return `<ol class="fmt-steps">${items.map((s, i) => {
         const body = s.replace(/^(?:\(\d+\)|\d+[.)]|[-•])\s*/, '');
-        return `<li class="fmt-step"><span class="fmt-step-n">${i + 1}</span><span>${fmtInline(body)}</span></li>`;
+        return `<li class="fmt-step"><span class="fmt-step-n">${i + 1}</span><span>${fmtInlineWithVars(body)}</span></li>`;
       }).join('')}</ol>`;
     }
 
@@ -690,9 +881,9 @@ function catalog(){
  const groupsList=groups.map(g=>`<button class="${state.scopeFilter==='CAT:'+g?'sel':''}" data-mx="${esc(g)}">${esc(g)} · ${items(g).length}</button>`).join('');
  return `<section class="mx"><b>Chọn nhóm mô hình</b>　<small>${mids.filter(k=>!DATA.models[k].checklist).length} mô hình ${mids.some(k=>DATA.models[k].checklist)?' + '+mids.filter(k=>DATA.models[k].checklist).length+' checklist':''} · Bấm tên nhóm để lọc cả ba tầng</small>
  <div class="mxnav"><button data-mx="" class="${state.scopeFilter==='ALL'?'sel':''}">Tất cả nhóm</button>${groupsList}</div>
- <details id="mxindex"><summary>Tra cứu kỹ thuật, phạm vi và nghĩa vụ của toàn bộ mô hình</summary>
- <small>Đếm nghĩa vụ duy nhất trong từng mô hình. Một nghĩa vụ có thể được kiểm ở nhiều nơi. Có ca liên kết chưa chứng minh đã chạy đạt.</small>
- ${grid(['Nhóm','Mô hình › mở chi tiết','Loại','Kỹ thuật','Phần EPIC trực tiếp','Ca','Nghĩa vụ có ca','Chờ chốt'],groups.flatMap(g=>items(g).map(id=>{
+ <details id="mxindex"><summary>Bảng tổng hợp ${mids.length} mô hình (kỹ thuật, mục Spec và số Test Case)</summary>
+ <small>Mỗi mô hình nhóm các mục cần kiểm cùng bản chất. Có Test Case liên kết chưa đồng nghĩa đã chạy đạt.</small>
+ ${grid(['Nhóm','Mô hình › mở chi tiết','Loại','Kỹ thuật','Mục EPIC kiểm','Số TC','Mục cần kiểm','Chờ BA chốt'],groups.flatMap(g=>items(g).map(id=>{
  const m=DATA.models[id],o=assigned(m);
  return [esc(g),modelChip(id),esc(CAT[id][1]),esc(CAT[id][2]),[...new Set(m.tcs.flatMap(t=>DATA.tcs[t].directSections||[]))].sort().map(s=>`<button class="mxlink" data-jump-epic="${esc(s)}">${esc(s)}</button>`).join(''),m.tcs.length,o.length,o.filter(k=>DATA.obligations[k]?.pending).length]})))}</details>${acMap()}</section>`
 }
@@ -702,12 +893,12 @@ function modelViz(id,m){
  const v=m.visual,rows=[];
  const out=renderModelVisual(v);
  const extra=(m.examples||[]).map(x=>`<div class="map-extra"><b>${esc(x.title)} · ${tcChip(x.tc,true)}</b>${grid(x.headers,x.rows.map(row=>row.map(val=>esc(String(val)))))}</div>`).join('');
- function loc(c){const l=DATA.clauses[c];return l?`<button class="mxlink" data-jump-epic="${esc(l.section)}" data-jump-clause="${esc(c)}" title="${esc(l.text)}">${esc(l.section)} · ${esc(l.lineRef)}</button>`:''}
+ function loc(c){const l=DATA.clauses[c];return l?`<button class="mxlink" data-jump-epic="${esc(l.section)}" data-jump-clause="${esc(c)}" title="${esc(clauseFullHeading(c))}">${esc(clauseBadgeText(c))}</button>`:''}
  for(const t of m.tcs)for(const k of DATA.tcs[t].obligationIds){
  const o=DATA.obligations[k];if(!o)continue;
- rows.push([tcChip(t,true,k),esc(k)+'<br>'+esc(o.title),esc(o.expected),esc(o.faultToCatch||'—'),o.clauseIds.map(loc).join(' '),o.pending?'<span class="ask">Chờ chốt '+esc(o.question||'')+'</span>':'Có kỳ vọng'])
+ rows.push([tcChip(t,true,k),esc(k)+'<br>'+esc(o.title),esc(o.expected),esc(o.faultToCatch||'—'),o.clauseIds.map(loc).join(' '),o.pending?'<span class="ask">⏳ Chờ BA chốt '+esc(o.question||'')+'</span>':'✓ Đã rõ kỳ vọng'])
  }
- return `<section class="mx" style="border:0;margin:0"><div class="mxhint">Đọc theo từng nhánh. Bấm mã ca để kiểm tra điều kiện và kết quả. Liên kết đến ca chưa xác nhận ca đã đạt.</div>${out}${extra?'<div style="margin-top:16px">'+extra+'</div>':''}<details style="margin-top:14px"><summary>Đối chiếu ${assigned(m).length} nghĩa vụ · ${rows.length} liên kết với ca · lỗi cần phát hiện và nguồn</summary>${grid(['Ca','Nghĩa vụ','Kỳ vọng','Lỗi cần bắt','Dòng EPIC','Trạng thái thiết kế'],rows)}</details></section>`
+ return `<section class="mx" style="border:0;margin:0"><div class="mxhint">Đọc theo từng nhánh. Bấm mã ca để kiểm tra điều kiện và kết quả. Liên kết đến ca chưa xác nhận ca đã đạt.</div>${out}${extra?'<div style="margin-top:16px">'+extra+'</div>':''}<details style="margin-top:14px"><summary>Danh sách ${assigned(m).length} mục cần kiểm trong mô hình này (${rows.length} liên kết TC · lỗi cần bắt &amp; vị trí Spec)</summary>${grid(['Test Case','Mục cần kiểm','Kỳ vọng','Lỗi dễ lọt cần bắt','Vị trí trong Spec','Trạng thái thiết kế'],rows)}</details></section>`
 }
 function acMap(){
  const map=new Map();let current='';
@@ -722,15 +913,15 @@ function acMap(){
  const rows=[...map].map(([key,list])=>{
  const ids=[...new Set(list.flatMap(c=>c.obligationIds))],ts=[...new Set(list.flatMap(c=>c.directTcs))],ms=[...new Set(ts.map(t=>DATA.tcs[t].model))].sort();
  const head=list[0],title=head.text.replace(/^#{3,6} AC-CRM-\d+ /,'');
- return [`<button class="mxlink" data-jump-epic="E14" data-jump-clause="${esc(head.id)}">AC-${esc(key.replace('AC',''))}</button><br>${esc(title.slice(0,115))}${title.length>115?'…':''}`,ms.map(m=>`<button class="mxlink" data-jump-model="${m}" title="${esc(DATA.models[m].title)}">${m}</button>`).join(''),ids.length,ids.filter(o=>DATA.obligations[o]?.pending).length,ts.map(t=>tcChip(t,true)).join(' ' )||'Chưa gắn trực tiếp']
+ return [`<button class="mxlink" data-jump-epic="E14" data-jump-clause="${esc(head.id)}">AC-${esc(key.replace('AC',''))}</button><br>${esc(title.slice(0,115))}${title.length>115?'…':''}`,ms.map(m=>`<button class="mxlink" data-jump-model="${m}" title="${esc(DATA.models[m].title)}">${m}</button>`).join(''),ids.length,ids.filter(o=>DATA.obligations[o]?.pending).length,ts.map(t=>tcChip(t,true)).join(' ' )||'Chưa có TC kiểm trực tiếp']
  });
- if(!rows.length)return '';return `<details id="acindex" style="margin-top:6px"><summary>Đối chiếu ${rows.length} tiêu chí chấp nhận (E14) → mô hình → ca kiểm</summary><small>Chỉ tính liên kết trực tiếp tại E14. Bấm AC để đọc nguồn. Số ca liên kết không đo độ đầy đủ của yêu cầu.</small>${grid(['AC · mở nguồn','Mô hình','Nghĩa vụ','Chờ chốt','Ca liên kết'],rows)}</details>`
+ if(!rows.length)return '';return `<details id="acindex" style="margin-top:6px"><summary>Đối chiếu ${rows.length} tiêu chí chấp nhận (E14) → mô hình → Test Case</summary><small>Bấm mã AC để mở đoạn yêu cầu gốc tại E14. Có TC liên kết chưa đồng nghĩa đã chạy đạt.</small>${grid(['Tiêu chí AC · mở Spec','Mô hình','Mục cần kiểm','Chờ BA chốt','Test Case liên kết'],rows)}</details>`
 }
 function mappingBar(hl){
  const selected=state.selected;
  const name=selected?({epic:'Mục',model:'Model',tcGroup:'Bộ ca',tc:'Ca'})[selected.kind]+' '+selected.id:'Đang chọn';
  const count=hl?[...hl.tcItems].filter(t=>DATA.tcs[t]&&tcMatchesFilters(t)).length:0;
- return `<div class="maplegend" aria-live="polite"><b class="main"><i></i>${esc(name)}</b><b class="rel"><i></i>Liên quan</b><span>${Object.values(DATA.clauses).filter(c=>c.kind==="normative"&&!c.obligationIds.length).length} dòng chưa gắn nghĩa vụ</span><span>${hl?count+' ca trong phạm vi đang xem':'Chọn một thẻ để xem liên kết giữa ba tầng'}</span>${hl?'<button id="clear-map">Bỏ chọn ×</button>':''}</div>`
+ return `<div class="maplegend" aria-live="polite"><b class="main"><i></i>${esc(name)}</b><b class="rel"><i></i>Liên quan</b><span>${Object.values(DATA.clauses).filter(c=>c.kind==="normative"&&!c.obligationIds.length).length} đoạn Spec chưa gắn Test Case riêng</span><span>${hl?count+' ca trong phạm vi đang xem':'Chọn một thẻ để xem liên kết giữa ba tầng'}</span>${hl?'<button id="clear-map">Bỏ chọn ×</button>':''}</div>`
 }
 function paintMapping(hl){
  const root=document.getElementById('master-board');
@@ -938,9 +1129,10 @@ function paintMapping(hl){
       if (!res || !res.runId) return '';
       const reqN = res.requiredSubCheckCount || 1;
       if (res.evidenceLevel === 'obligation_level') {
-        return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap shrink-0 border border-[var(--success)]" style="color:var(--success)" title="Đã kiểm tra đủ danh sách subCheck bắt buộc theo manifest v8 (${res.providedSubCheckCount}/${reqN})">${compact ? `🔬 subCheck ${res.providedSubCheckCount}/${reqN}` : `🔬 Đủ subCheck nghĩa vụ (${res.providedSubCheckCount}/${reqN})`}</span>`;
+        return `<span class="text-xs font-mono" title="Số phép kiểm có dòng kết quả. Có thể gồm cả phép kiểm chưa chạy hoặc thiếu bằng chứng.">Hồ sơ ${res.providedSubCheckCount}/${reqN} phép kiểm</span>`;
+
       }
-      return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap shrink-0 border border-[var(--card-border)] text-[var(--muted-foreground)]" title="Kết quả đợt cũ ở mức ca gộp — chưa tách subCheck riêng cho từng nghĩa vụ thành phần">${compact ? '📦 Mức ca gộp' : `📦 Mức ca gộp (v4 · 0/${reqN} subCheck)`}</span>`;
+      return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-mono whitespace-nowrap shrink-0 border border-[var(--card-border)] text-[var(--muted-foreground)]" title="Kết quả đợt cũ chấm gộp cả Test Case, chưa tách riêng từng phép kiểm">${compact ? 'Chấm gộp cả TC' : `Chấm gộp cả TC (0/${reqN} phép kiểm riêng)`}</span>`;
     }
 
     // Orthogonal transition badges: separate LIVE_RUN vs EVIDENCE_REAUDIT, and designChanged vs verdictChanged!
@@ -974,16 +1166,16 @@ function paintMapping(hl){
       if (!state.showOverlay) return '';
       const c = getCounts(tcIds);
       const parts = [];
-      if(c.INSUFFICIENT_EVIDENCE)parts.push(esc(String(c.INSUFFICIENT_EVIDENCE))+' thiếu bằng chứng');
-      if(c.NOT_RUN)parts.push(esc(String(c.NOT_RUN))+' chưa chạy');
-      if(c.UNTESTED)parts.push(`<span class="font-mono text-[var(--muted-foreground)]">${c.UNTESTED} chưa chạy</span>`);
-      if (c.FAIL) parts.push(`<span style="color:${VERDICT_META.FAIL.color}" class="font-mono font-semibold">${c.FAIL}F</span>`);
-      if (c.PARTIAL) parts.push(`<span style="color:${VERDICT_META.PARTIAL.color}" class="font-mono font-semibold">${c.PARTIAL}PT</span>`);
-      if (c.SPEC_OR_UI_DRIFT) parts.push(`<span style="color:${VERDICT_META.SPEC_OR_UI_DRIFT.color}" class="font-mono font-semibold">${c.SPEC_OR_UI_DRIFT}D</span>`);
-      if (c.PASS) parts.push(`<span style="color:${VERDICT_META.PASS.color}" class="font-mono">${c.PASS}P</span>`);
-      if (c.PENDING_E16) parts.push(`<span style="color:${VERDICT_META.PENDING_E16.color}" class="font-mono">${c.PENDING_E16}Q</span>`);
-      if (c.BLOCKED) parts.push(`<span class="text-[var(--muted-foreground)] font-mono">${c.BLOCKED}B</span>`);
-      return parts.length ? `<span class="inline-flex items-center gap-1.5 text-xs shrink-0">${parts.join('')}</span>` : '';
+      if (c.FAIL) parts.push(`<span style="color:${VERDICT_META.FAIL.color}" class="font-mono font-semibold">${c.FAIL} FAIL</span>`);
+      if (c.PARTIAL) parts.push(`<span style="color:${VERDICT_META.PARTIAL.color}" class="font-mono font-semibold">${c.PARTIAL} Đạt 1 phần</span>`);
+      if (c.SPEC_OR_UI_DRIFT) parts.push(`<span style="color:${VERDICT_META.SPEC_OR_UI_DRIFT.color}" class="font-mono font-semibold">${c.SPEC_OR_UI_DRIFT} Lệch Spec</span>`);
+      if (c.PASS) parts.push(`<span style="color:${VERDICT_META.PASS.color}" class="font-mono">${c.PASS} PASS</span>`);
+      if (c.PENDING_E16) parts.push(`<span style="color:${VERDICT_META.PENDING_E16.color}" class="font-mono">${c.PENDING_E16} Chờ BA</span>`);
+      if (c.INSUFFICIENT_EVIDENCE) parts.push(`<span style="color:${VERDICT_META.INSUFFICIENT_EVIDENCE.color}" class="font-mono" title="Thiếu bằng chứng">${c.INSUFFICIENT_EVIDENCE} Thiếu BC</span>`);
+      if (c.BLOCKED) parts.push(`<span class="text-[var(--muted-foreground)] font-mono">${c.BLOCKED} Bị chặn</span>`);
+      if (c.NOT_RUN) parts.push(`<span class="font-mono text-[var(--muted-foreground)]">${c.NOT_RUN} Chưa chạy</span>`);
+      if (c.UNTESTED) parts.push(`<span class="font-mono text-[var(--muted-foreground)]">${c.UNTESTED} Chưa chạy</span>`);
+      return parts.length ? `<span class="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs shrink-0">${parts.join('')}</span>` : '';
     }
 
     function renderCountsBadges(countsObj) {
@@ -1481,9 +1673,9 @@ function paintMapping(hl){
               ${state.excludeReaudit && !snapOn ? `<span class="text-xs px-2 py-0.5 rounded-full border border-[var(--success)] font-mono" style="color:var(--success)">Chỉ tính ${liveRunCnt} đợt chạy CRM thật (đã loại lần rà log)</span>` : ''}
             </div>
             <div class="flex flex-wrap items-center gap-1.5 text-xs">
-              <button id="btn-open-runs" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] inline-flex items-center gap-1">📜 Nguồn: ${liveRunCnt} Chạy thật + ${reauditRunCnt} Rà log · ${runs.filter(r=>r.runSourceKind==='SIMULATION').length} Mô phỏng</button>
-              <button class="px-2.5 py-1 rounded border border-[var(--card-border)]" data-note-key="${esc(DATA.epicId)}">Sổ review · ${entries().length}</button>
-              <button id="btn-open-ba" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] inline-flex items-center gap-1">🧭 Phiếu chốt BA/PO (${DATA.openQuestions.length} Q · ${DATA.driftGroups.length} Drift)${baEdits ? ` · <span style="color:var(--warning)">${baEdits} đã chọn${impact.newTcGaps.length ? ` · ${impact.newTcGaps.length} thiếu TC` : ''}</span>` : ''}</button>
+              <button id="btn-open-runs" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] inline-flex items-center gap-1">📜 Lịch sử đợt chạy (${liveRunCnt} chạy thật${reauditRunCnt ? ` · ${reauditRunCnt} rà log` : ''}${runs.some(r=>r.runSourceKind==='SIMULATION') ? ` · ${runs.filter(r=>r.runSourceKind==='SIMULATION').length} mô phỏng` : ''})</button>
+              <button class="px-2.5 py-1 rounded border border-[var(--card-border)]" data-note-key="${esc(DATA.epicId)}">Sổ nhận xét · ${entries().length}</button>
+              <button id="btn-open-ba" class="px-2.5 py-1 rounded-md border border-[var(--card-border)] hover:border-[var(--primary)] inline-flex items-center gap-1">🧭 Câu hỏi chờ BA/PO chốt (${DATA.openQuestions.length} câu${DATA.driftGroups.length ? ` · ${DATA.driftGroups.length} điểm lệch` : ''})${baEdits ? ` · <span style="color:var(--warning)">${baEdits} đã chọn${impact.newTcGaps.length ? ` · ${impact.newTcGaps.length} thiếu TC` : ''}</span>` : ''}</button>
             </div>
           </div>
 
@@ -1507,7 +1699,7 @@ function paintMapping(hl){
           <div class="px-3.5 py-2.5 space-y-2 text-xs">
             <div class="flex flex-wrap items-center gap-1.5">
               <span class="font-bold uppercase tracking-wide text-[var(--muted-foreground)] whitespace-nowrap mr-1">Lọc</span>
-              <select id="verdict-scope" aria-label="Phạm vi kết quả" class="px-2 py-1 border rounded bg-[var(--card)]"><option value="case" ${state.resultScope==='case'?'selected':''}>Toàn testcase</option><option value="check" ${state.resultScope==='check'?'selected':''}>Có phép kiểm tương ứng</option></select>
+              <select id="verdict-scope" aria-label="Phạm vi kết quả" class="px-2 py-1 border rounded bg-[var(--card)]"><option value="case" ${state.resultScope==='case'?'selected':''}>Theo kết quả chung của TC</option><option value="check" ${state.resultScope==='check'?'selected':''}>TC có phép kiểm mang trạng thái này</option></select>
               <button data-help="${esc(verdictGuide.ALL)}" aria-label="Tất cả · ${esc(verdictGuide.ALL)}" data-vfilter="ALL"  class="px-2.5 py-1 rounded-md border font-mono transition-colors ${state.verdictFilter === 'ALL' ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'border-[var(--card-border)] hover:border-[var(--primary)]'}">Tất cả · ${baseIds.length}</button>
               ${VERDICT_ORDER.filter(k=>k!=='PARTIAL'||state.resultScope==='case').map(vk => {
                 const m = VERDICT_META[vk];
@@ -1555,7 +1747,7 @@ function paintMapping(hl){
                   <button data-run-mode="latest" class="px-2 py-1 ${state.runViewMode==='latest'?'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold':'text-[var(--muted-foreground)]'}">Mới nhất</button>
                 </div>
               `}
-              <input id="q-input" type="text" value="${esc(state.query)}" placeholder="Mã TC, ID nghĩa vụ (vd multi-04), mệnh đề..." class="px-2.5 py-1 rounded border border-[var(--card-border)] bg-transparent text-xs w-64 focus:outline-none focus:border-[var(--primary)]" />
+              <input id="q-input" type="text" value="${esc(state.query)}" placeholder="Tìm mã TC, tên ca, mã BR/AC, từ khóa..." class="px-2.5 py-1 rounded border border-[var(--card-border)] bg-transparent text-xs w-64 focus:outline-none focus:border-[var(--primary)]" />
             </div>
           </div>
 
@@ -1719,16 +1911,20 @@ function paintMapping(hl){
       if(a.inventory!=='matched')return '<div class="text-xs p-2">Chưa có danh mục đối chiếu độc lập cho thiết kế này.</div>';
       const shared=Object.entries(a.shared);
       const conflicts=shared.filter(([,v])=>v.state==='conflict');
+      const lrEntries = a.lineReview ? Object.entries(a.lineReview) : [];
+      const lrOpen = lrEntries.filter(([,x])=>x.state==='open').length;
+      const lrDecision = lrEntries.filter(([,x])=>x.state==='decision').length;
+      const lrStateLabel = st => ({ open: 'Chờ QC rà soát', decision: 'Chờ BA chốt quy tắc', duplicate: 'Đã kiểm gộp mục khác', context: 'Thông tin nền' }[st] || st);
       return `<div class="border rounded-lg p-3 mb-2 text-xs space-y-2" style="border-color:var(--card-border);background:var(--card)">
-        <div class="flex flex-wrap gap-2"><b>Đối chiếu yêu cầu</b> · ${Object.keys(a.dependencies).length} nguồn khớp · ${DATA.openQuestions.length} câu hỏi trong danh mục · ${a.gaps.length} câu chưa có ca
-        <span style="color:var(--warning)">${conflicts.length} xung đột nguồn cần chốt</span></div>
+        <div class="flex flex-wrap gap-2"><b>Tổng quan đối chiếu Spec</b> · ${Object.keys(a.dependencies).length} tài liệu nguồn khớp · ${DATA.openQuestions.length} câu hỏi chờ BA chốt · ${a.gaps.length} câu chưa có TC
+        <span style="color:var(--warning)">${conflicts.length} điểm mâu thuẫn giữa các tài liệu cần chốt</span></div>
         ${shared.map(([q,x])=>`<details><summary class="cursor-pointer"><b>${esc(x.id)}</b> · ${esc(q)} · ${esc(Object.keys(x.members).join(' / '))}</summary><p class="py-1">${esc(x.reason)}</p><div class="break-all">${x.sources.map(esc).join('<br>')}</div></details>`).join('')}
-        ${DATA.runCatalog?.[0]?.recordCount!=null?`<div class="mt-2"><b>${esc(DATA.runCatalog[0].runId)}</b> · ${DATA.runCatalog[0].runSourceKind==='EVIDENCE_REAUDIT'?'Rà bằng chứng, không chạy lại CRM':'Kết quả theo hồ sơ'} · ${DATA.runCatalog[0].warningCount} ca cần rà bằng chứng</div>`:''}
-        ${a.lineReview?`<details><summary>Dòng chưa gắn nghĩa vụ · ${Object.keys(a.lineReview).length} · còn mở ${Object.values(a.lineReview).filter(x=>x.state==='open').length}</summary>${Object.entries(a.lineReview).map(([k,x])=>`<p class="my-2"><b>${esc(k)} · ${esc(x.state)}</b> ${esc(x.reason)} · ${esc(DATA.clauses[k]?.text)}</p>`).join('')}</details>`:''}
-        ${a.gaps.length?`<div>Đang thiếu ca · ${a.gaps.map(esc).join(' · ')}</div>`:''}
-        ${impact.warnings.map(x=>`<p role="alert" style="color:var(--error)"><b>Kiểm lại tổ hợp</b> · ${esc(x)}</p>`).join('')}
+        ${DATA.runCatalog?.[0]?.recordCount!=null?`<div class="mt-2"><b>Đợt chạy gần nhất (${esc(DATA.runCatalog[0].runId)}):</b> ${DATA.runCatalog[0].runSourceKind==='EVIDENCE_REAUDIT'?'Rà soát lại bằng chứng, không chạy lại CRM':'Thực thi trên môi trường thật'} · ${DATA.runCatalog[0].warningCount} TC có lưu ý cần kiểm tra bằng chứng</div>`:''}
+        ${a.lineReview?`<details><summary class="cursor-pointer">Rà soát ${lrEntries.length} đoạn Spec chưa gắn Test Case riêng (${lrDecision} đoạn chờ BA chốt · ${lrOpen} đoạn chờ QC phân loại)</summary>${lrEntries.map(([k,x])=>`<p class="my-2"><b>${esc(clauseBadgeText(k))} · ${esc(lrStateLabel(x.state))}</b> — ${esc(x.reason)} · ${fmtSpecQuote(DATA.clauses[k]?.text)}</p>`).join('')}</details>`:''}
+        ${a.gaps.length?`<div>Câu hỏi chưa có Test Case · ${a.gaps.map(esc).join(' · ')}</div>`:''}
+        ${impact.warnings.map(x=>`<p role="alert" style="color:var(--error)"><b>Kiểm lại tổ hợp lựa chọn</b> · ${esc(x)}</p>`).join('')}
         ${[['Không áp dụng',impact.skipped],['Bổ sung',impact.added],['Thay kịch bản',impact.replaced]].map(([title,ids])=>ids.length?`<div>${title} · ${ids.map(t=>tcChip(t,true)).join(' ')}</div>`:'').join('')}
-        <details><summary class="cursor-pointer">Nguồn đối chiếu · ${a.untraced.length} dòng cần rà vì chưa gắn trực tiếp nghĩa vụ</summary><div class="break-all">${a.untraced.map(esc).join(' · ')}</div>Kiểm tra theo danh mục đã khai báo. Chọn thử chỉ tác động file này, chưa phê duyệt nghiệp vụ.<div class="break-all">${Object.keys(a.dependencies).map(esc).join('<br>')}</div></details></div>`;
+        <details><summary class="cursor-pointer">Danh sách tài liệu nguồn &amp; ${a.untraced.length} dòng Spec chưa có Test Case riêng</summary><div class="break-all my-1">${a.untraced.map(clauseBadgeText).map(esc).join(' · ')}</div><div class="text-[var(--muted-foreground)]">Chọn thử phương án BA chỉ xem trước tác động trên file này, chưa phải phê duyệt chính thức.</div><div class="break-all mt-1">${Object.keys(a.dependencies).map(esc).join('<br>')}</div></details></div>`;
     }
 
     function renderMaster() {
@@ -1752,7 +1948,7 @@ function paintMapping(hl){
             <div class="relative z-10 space-y-2 min-w-0">
               <div class="flex items-center justify-between pb-1.5 border-b border-[var(--card-border)] text-xs font-semibold text-[var(--muted-foreground)]">
                 <span>① EPIC (${visSections.length}/${DATA.sectionsOrder.length})</span>
-                <span>Liền · trực tiếp　Đứt · ngữ cảnh</span>
+                <span>Nét liền: kiểm trực tiếp · Nét đứt: tham chiếu nền</span>
               </div>
               <div class="space-y-2">
                 ${visSections.map(sid => {
@@ -1761,8 +1957,8 @@ function paintMapping(hl){
                   const act = !hl || hl.epics.has(sid);
                   const picked = state.selected?.kind === 'epic' && state.selected.id === sid;
                   const metaNote = sec.unlinkedClauseCount > 0
-                    ? ` · ${sec.unlinkedClauseCount} chưa gắn NV`
-                    : (sec.nonNormativeUnlinkedCount ? ` · ${sec.nonNormativeUnlinkedCount} chú dẫn` : '');
+                    ? ` · ${sec.unlinkedClauseCount} đoạn chưa gắn TC`
+                    : (sec.nonNormativeUnlinkedCount ? ` · ${sec.nonNormativeUnlinkedCount} ghi chú` : '');
                   return `
                     <div data-epic-card="${sid}" class="rounded-lg border bg-[var(--card)] px-3 py-2 cursor-pointer transition-all min-w-0 ${picked?'border-[var(--primary)] ring-1':'border-[var(--card-border)] hover:border-[var(--primary)]'} ${act?'opacity-100':'opacity-25'}">
                       <div class="flex items-center justify-between gap-2 min-w-0">
@@ -1770,7 +1966,7 @@ function paintMapping(hl){
                         <button data-open-epic="${sid}" class="shrink-0 px-2 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]">Chi tiết ↗</button>
                       </div>
                       <div class="flex items-center justify-between gap-2 mt-0.5 text-xs text-[var(--muted-foreground)]">
-                        <span style="white-space:normal">${filtering ? `${matchedInSec.length}/${sec.tcs.length} TC khớp` : `${sec.directTcs.length} TT · ${sec.contextTcs.length} NC${metaNote}`}</span>
+                        <span style="white-space:normal">${filtering ? `${matchedInSec.length}/${sec.tcs.length} TC khớp` : `${sec.directTcs.length} TC kiểm${sec.contextTcs.length ? ` · ${sec.contextTcs.length} TC tham chiếu` : ''}${metaNote}`}</span>
                         ${miniVerdictStrip(filtering ? matchedInSec : sec.tcs)}
                       </div>
                     </div>
@@ -1781,8 +1977,8 @@ function paintMapping(hl){
 
             <div class="relative z-10 space-y-2 min-w-0">
               <div class="flex items-center justify-between pb-1.5 border-b border-[var(--card-border)] text-xs font-semibold text-[var(--muted-foreground)]">
-                <span>② MODEL (${visModels.filter(k=>!DATA.models[k].checklist).length}/${DATA.modelsOrder.filter(k=>!DATA.models[k].checklist).length})${visModels.some(k=>DATA.models[k].checklist)?" + CL":""}</span>
-                <span>${Object.keys(DATA.obligations).length} Nghĩa vụ</span>
+                <span>② MODEL (${visModels.filter(k=>!DATA.models[k].checklist).length}/${DATA.modelsOrder.filter(k=>!DATA.models[k].checklist).length})${visModels.some(k=>DATA.models[k].checklist)?" + 1 Checklist":""}</span>
+                <span>${Object.keys(DATA.obligations).length} Mục cần kiểm</span>
               </div>
               <div class="space-y-2">
                 ${visModels.map(mid => {
@@ -1846,16 +2042,22 @@ function paintMapping(hl){
                         const tc = DATA.tcs[tid]; const info = getTcRunInfo(tid); const res = getActiveResult(tid);
                         const runCntShown = state.excludeReaudit ? info.liveRunCount : info.runCount;
                         const act = !hl || hl.tcItems.has(tid);
+                        const chkCnt = (tc.requiredSubChecks || []).length;
                         return `
-                          <div data-tc-card="${tid}" class="rounded-md border bg-[var(--card)] px-2.5 py-1.5 cursor-pointer min-w-0 ${state.selected?.id===tid?'border-[var(--primary)] ring-1':'border-[var(--card-border)] hover:border-[var(--primary)]'} ${act?'opacity-100':'opacity-25'}">
+                          <div data-tc-card="${tid}" class="rounded-md border bg-[var(--card)] px-2.5 py-2 cursor-pointer min-w-0 ${state.selected?.id===tid?'border-[var(--primary)] ring-1':'border-[var(--card-border)] hover:border-[var(--primary)]'} ${act?'opacity-100':'opacity-25'}">
                             <div class="flex items-center justify-between gap-1.5 min-w-0">
-                              <span class="text-xs font-mono font-semibold truncate">${esc(tid)}${runCntShown>1?` <span class="text-[var(--muted-foreground)] font-normal">(${runCntShown}x)</span>`:''}</span>
+                              <span class="text-xs font-mono font-bold truncate">${esc(tid)}${runCntShown>1?` <span class="text-[var(--muted-foreground)] font-normal">(${runCntShown}x)</span>`:''}</span>
                               <div class="flex items-center gap-1 shrink-0">
+                                ${info.requiresRetest ? `<span class="px-1 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono" style="font-size:10px" title="Thiết kế ca đã đổi sau đợt chạy trước">Cần chạy lại</span>` : ''}
                                 ${state.showOverlay ? verdictPill(res.verdict, true, res) : ''}
                                 <button data-open-tc="${tid}" data-tc-mod="${mid}" class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]">↗</button>
                               </div>
                             </div>
-                            <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${esc(tc.name)}</div>
+                            <div class="text-xs text-[var(--foreground)] mt-1 leading-snug" style="white-space:normal">${esc(tc.name)}</div>
+                            <div class="flex flex-wrap items-center justify-between gap-1.5 mt-1.5 pt-1 border-t border-[var(--card-border)] text-[var(--muted-foreground)]" style="font-size:11px">
+                              <span class="font-mono">📋 ${chkCnt} check · ${esc(ACCOUNT_LABELS[tc.execProfile.account] || tc.execProfile.account)}</span>
+                              <span class="font-mono">${esc(DATA_LABELS[tc.execProfile.data] || tc.execProfile.data)}</span>
+                            </div>
                           </div>
                         `;
                       }).join('')}
@@ -1929,8 +2131,8 @@ function paintMapping(hl){
       const partialHtml = pt.partialCount > 0 ? `
         <section class="rounded-xl border bg-[var(--card)] overflow-hidden" style="border-color:var(--chart-2, #06b6d4)">
           <div class="px-4 py-2.5 border-b border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span class="font-bold uppercase tracking-wide" style="color:var(--chart-2, #06b6d4)">PARTIAL · Đã kiểm một phần theo nghĩa vụ (${pt.partialCount} TC · đủ danh sách subCheck bắt buộc)</span>
-            <span class="text-[var(--muted-foreground)]">Không tính PASS toàn ca khi còn subCheck chưa đạt</span>
+            <span class="font-bold uppercase tracking-wide" style="color:var(--chart-2, #06b6d4)">ĐẠT MỘT PHẦN · Có phép kiểm đạt, còn phép kiểm chưa hoàn tất (${pt.partialCount} TC)</span>
+            <span class="text-[var(--muted-foreground)]">Chưa tính PASS cả Test Case khi còn phép kiểm chưa đạt</span>
           </div>
           <div class="p-3 grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
             ${pt.partialIds.map(tid => {
@@ -1972,7 +2174,7 @@ function paintMapping(hl){
 
       const e16Html = pt.e16Count > 0 ? `
         <section class="rounded-xl border border-[var(--warning)] bg-[var(--card)] overflow-hidden">
-          <div class="px-4 py-2.5 border-b border-[var(--card-border)] text-xs font-bold uppercase tracking-wide text-[var(--warning)]">E16 · Chờ chốt nghiệp vụ khi chạy (${pt.e16Count} TC)</div>
+          <div class="px-4 py-2.5 border-b border-[var(--card-border)] text-xs font-bold uppercase tracking-wide text-[var(--warning)]">CHỜ BA/PO CHỐT QUY TẮC NGHIỆP VỤ (${pt.e16Count} TC)</div>
           <div class="p-3 space-y-3 text-xs">
             ${Object.keys(pt.e16ByQ).sort().map(qid => {
               const qObj = DATA.openQuestions.find(q => q.id === qid);
@@ -1995,7 +2197,7 @@ function paintMapping(hl){
       const passHtml = pt.passCount > 0 ? `
         <details class="rounded-xl border border-[var(--success)] bg-[var(--card)] overflow-hidden" ${openPassByDefault ? 'open' : ''}>
           <summary class="px-4 py-2.5 cursor-pointer flex flex-wrap items-center justify-between gap-2 text-xs font-bold select-none">
-            <span class="uppercase tracking-wide" style="color:var(--success)">PASS · Đạt mức ca kiểm (${pt.passCount} TC · 📦 ${pt.passEvidence.case_level} mức ca gộp v4, 🔬 ${pt.passEvidence.obligation_level} đủ subCheck nghĩa vụ)</span>
+            <span class="uppercase tracking-wide" style="color:var(--success)">PASS · Đạt toàn bộ phép kiểm (${pt.passCount} TC · ${pt.passEvidence.obligation_level} chấm chi tiết từng phép kiểm${pt.passEvidence.case_level ? `, ${pt.passEvidence.case_level} chấm gộp cả TC` : ''})</span>
             <span class="font-normal text-[var(--muted-foreground)]">${openPassByDefault ? 'Đang mở' : 'Bấm để mở rộng'}</span>
           </summary>
           <div class="p-3 pt-2 border-t border-[var(--card-border)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -2024,38 +2226,46 @@ function paintMapping(hl){
           </div>
           ${ids.length === 0 ? `<div class="p-8 text-center text-xs text-[var(--muted-foreground)]">Không có Test Case nào khớp bộ lọc hiện tại.</div>` : `
             <table class="w-full text-left border-collapse text-xs">
-              <thead><tr class="border-b border-[var(--card-border)]"><th class="p-2.5 font-semibold w-56">Test Case &amp; Nghĩa vụ</th><th class="p-2.5 font-semibold w-44">Điều kiện chạy</th><th class="p-2.5 font-semibold w-60">${snapOn ? 'Kết quả tại đợt này' : 'Kết quả &amp; Mức bằng chứng'}</th><th class="p-2.5 font-semibold">Dữ liệu thực &amp; Quan sát</th><th class="p-2.5 font-semibold w-36 text-right">Truy vết &amp; Lịch sử</th></tr></thead>
+              <thead><tr class="border-b border-[var(--card-border)]"><th class="p-2.5 font-semibold w-56">① Đặc tả Test Case</th><th class="p-2.5 font-semibold w-44">② Cấu hình chạy</th><th class="p-2.5 font-semibold w-60">③ ${snapOn ? 'Kết quả tại đợt này' : 'Kết quả tổng hợp'}</th><th class="p-2.5 font-semibold">④ Kết quả từng phép kiểm (Sub-Checks)</th><th class="p-2.5 font-semibold w-28 text-right">Mở chi tiết</th></tr></thead>
               <tbody class="divide-y divide-[var(--card-border)]">
                 ${ids.map(tid => {
                   const tc = DATA.tcs[tid]; const info = getTcRunInfo(tid); const res = getActiveResult(tid);
                   const prevList = state.excludeReaudit ? (info.previousLiveRuns || []) : (info.previousRuns || []);
                   const oldCnt = prevList.length;
+                  const subsToShow = (res.subChecks && res.subChecks.length) ? res.subChecks : (prevList[0]?.subChecks || []);
+                  const showingPrevRef = !(res.subChecks && res.subChecks.length) && subsToShow.length > 0;
                   return `
                     <tr>
-                      <td class="p-2.5 align-top space-y-1">
-                        <div>
+                      <td class="p-2.5 align-top space-y-1.5">
+                        <div class="flex flex-wrap items-center gap-1">
                           <button data-jump-tc="${tid}" class="font-mono font-bold text-[var(--foreground)] hover:underline">${esc(tid)} ↗</button>
-                          <span class="text-[var(--muted-foreground)] ml-1">(${esc(tc.model)})</span>
+                          <span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--muted-foreground)]">${esc(tc.model)}</span>
                         </div>
-                        <div class="text-[var(--muted-foreground)] leading-snug">${esc(tc.name)}</div>
+                        <div class="font-medium text-[var(--foreground)] leading-snug">${esc(tc.name)}</div>
                         <div class="flex flex-wrap gap-1">${(tc.obligationIds || []).map(oid => `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--muted-foreground)]">#${esc(oid)}</span>`).join('')}</div>
                         ${res.bugRef ? `<span class="inline-block px-1.5 py-0.5 rounded font-mono text-xs border border-[var(--error)]" style="color:var(--error)">${esc(res.bugRef)}</span>` : ''}
                       </td>
-                      <td class="p-2.5 align-top space-y-1 text-[var(--muted-foreground)]"><div>${esc(MODE_LABELS[tc.execProfile.mode])}</div><div>${esc(ACCOUNT_LABELS[tc.execProfile.account])}</div><div>${esc(DATA_LABELS[tc.execProfile.data])}</div></td>
+                      <td class="p-2.5 align-top space-y-1">
+                        <div class="tc-meta-pill"><b>Chế độ</b> ${esc(MODE_LABELS[tc.execProfile.mode])}</div>
+                        <div class="tc-meta-pill"><b>Role</b> ${esc(ACCOUNT_LABELS[tc.execProfile.account])}</div>
+                        <div class="tc-meta-pill"><b>Dữ liệu</b> ${esc(DATA_LABELS[tc.execProfile.data])}</div>
+                      </td>
                       <td class="p-2.5 align-top space-y-1.5">
                         <div class="flex flex-wrap items-center gap-1">${verdictPill(res.verdict, false, res)}${changeKindBadge(res)}</div>
+                        ${info.requiresRetest ? `<div class="text-[var(--warning)] font-semibold">⚠ Cần kiểm lại (thiết kế đã đổi)</div>` : ''}
                         <div>${evidenceLevelBadge(res, true)}</div>
-                        <div class="font-mono text-xs text-[var(--foreground)]">${esc(res.runId || '—')}</div>
-                        <div class="font-mono text-[var(--muted-foreground)]">${esc(fmtTime(res.executedAt))}</div>
+                        <div class="font-mono text-xs text-[var(--foreground)]">${esc(res.runId || prevList[0]?.runId || '—')}</div>
+                        <div class="font-mono text-[var(--muted-foreground)]">${esc(fmtTime(res.executedAt || prevList[0]?.executedAt))}</div>
                         <div class="font-mono text-[var(--muted-foreground)]">Chạy thật: ${info.liveRunCount}x${info.reauditCount ? ` · Rà log: ${info.reauditCount}x` : ''}</div>
                       </td>
-                      <td class="p-2.5 align-top space-y-1">
-                        ${res.selectedData ? `<div><b>Dữ liệu:</b> <span class="text-[var(--muted-foreground)]">${esc(res.selectedData)}</span></div>` : ''}
-                        <div><b>Quan sát:</b><div class="mt-0.5 text-[var(--muted-foreground)]">${fmtRichText(res.observed || 'Chưa có dữ liệu chạy.')}</div></div>
-                        ${(res.subChecks || []).length ? `<div class="flex flex-wrap gap-1 pt-0.5">${res.subChecks.map(sc => `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded border border-[var(--card-border)]">${verdictPill(sc.verdict, true, res)} <span class="font-mono">${esc(sc.id)}</span></span>`).join('')}</div>` : ''}
-                        ${res.evidenceRef ? `<div class="text-[var(--muted-foreground)]"><b>Bằng chứng:</b> <span class="font-mono">${esc(res.evidenceRef)}</span></div>` : ''}
+                      <td class="p-2.5 align-top space-y-1.5">
+                        ${showingPrevRef ? `<div class="text-[var(--warning)] font-semibold">Tham chiếu đợt trước (${esc(prevList[0].runId)}) · chưa chạy lại theo thiết kế mới:</div>` : ''}
+                        ${subsToShow.length ? `<div class="tbl-sc-list">${subsToShow.map(sc => {
+                          const shortObs = extractObservedShort(sc);
+                          return `<div class="tbl-sc-item"><div class="flex flex-wrap items-center justify-between gap-1.5"><span class="font-mono font-semibold text-[var(--foreground)]">${esc(sc.id)}</span>${verdictPill(sc.verdict, true, res)}</div><div class="text-[var(--muted-foreground)] mt-0.5">${esc(shortObs || 'Chưa có quan sát.')}</div></div>`;
+                        }).join('')}</div>` : `<div class="text-[var(--muted-foreground)]">Chưa có kết quả thực thi.</div>`}
                       </td>
-                      <td class="p-2.5 align-top text-right"><button data-jump-tc="${tid}" class="px-2 py-1 rounded border border-[var(--card-border)] hover:border-[var(--primary)] whitespace-nowrap">${oldCnt > 0 ? `Xem (${oldCnt} cũ) ↗` : 'Chi tiết ↗'}</button></td>
+                      <td class="p-2.5 align-top text-right"><button data-jump-tc="${tid}" class="px-2.5 py-1 rounded border border-[var(--card-border)] hover:border-[var(--primary)] whitespace-nowrap">${oldCnt > 0 ? `Xem (${oldCnt} cũ) ↗` : 'Chi tiết ↗'}</button></td>
                     </tr>
                   `;
                 }).join('')}
@@ -2112,17 +2322,30 @@ function paintMapping(hl){
       if (state.clauseFilter !== 'ALL' && state.clauseFilter !== cat) return '';
 
       const isFocus = state.focusClauseId === cid;
-      const badge = cat==='ATO_ONLY' ? '<span style="color:var(--warning)">Đã gắn nghĩa vụ · Chưa có TC</span>' : hasDirect
-        ? `<span class="px-1.5 py-0.5 rounded border border-[var(--primary)] font-mono text-xs">Trực tiếp (${cl.directTcs.length})</span>`
-        : hasCtx
-          ? `<span class="px-1.5 py-0.5 rounded border border-dashed border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)]">Ngữ cảnh (${cl.contextTcs.length})</span>`
-          : cl.kind === 'meta_identity'
-            ? `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">Định danh Use Case</span>`
-            : cl.kind === 'diagram'
-            ? '<span>Luồng · đối chiếu với mô tả</span>'
-            : cl.kind === 'editorial'
-              ? `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">Chú dẫn / Nguồn</span>`
-              : `<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-xs text-[var(--warning)]">⚠ Chưa gắn nghĩa vụ</span>`;
+      const lr = DATA.audit?.lineReview?.[cid];
+      const isHeadingLine = /^#{1,6}\s+/.test(String(cl.text || '').trim());
+      let badge = '';
+      if (cat === 'ATO_ONLY') {
+        badge = `<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-xs text-[var(--warning)]">⚠ Đã tách mục cần test · Chưa viết TC</span>`;
+      } else if (hasDirect) {
+        badge = `<span class="px-1.5 py-0.5 rounded border border-[var(--primary)] font-mono text-xs" style="color:var(--primary)">✓ Đã có ${cl.directTcs.length} TC kiểm</span>`;
+      } else if (hasCtx) {
+        badge = `<span class="px-1.5 py-0.5 rounded border border-dashed border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)]">ℹ Thông tin nền cho ${cl.contextTcs.length} TC</span>`;
+      } else if (cl.kind === 'meta_identity') {
+        badge = `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">Thông tin định danh Use Case</span>`;
+      } else if (cl.kind === 'diagram') {
+        badge = `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">Sơ đồ luồng (đối chiếu với mô tả)</span>`;
+      } else if (cl.kind === 'editorial') {
+        badge = `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">${isHeadingLine ? 'Tiêu đề mục' : 'Ghi chú / Nguồn tham khảo (không cần TC)'}</span>`;
+      } else if (lr && lr.state === 'decision') {
+        badge = `<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-xs text-[var(--warning)]" title="${esc(lr.reason || '')}">⏳ Chờ BA chốt quy tắc</span>`;
+      } else if (lr && lr.state === 'duplicate') {
+        badge = `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]" title="${esc(lr.reason || '')}">↪ Đã kiểm gộp ở mục khác</span>`;
+      } else if (lr && lr.state === 'context') {
+        badge = `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]" title="${esc(lr.reason || '')}">ℹ Mô tả nền (không tách TC riêng)</span>`;
+      } else {
+        badge = `<span class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-xs text-[var(--warning)]" title="${esc(lr?.reason || 'Đoạn yêu cầu chưa gắn Test Case — cần rà xem có cần viết TC hay chỉ là mô tả nền')}">⚠ Chưa gắn Test Case (chờ QC rà soát)</span>`;
+      }
 
       const obIds = cl.obligationIds || [];
       const ctxAllShown = cl.contextTcs.length <= 6 || state.expandAllClauseCtx || Boolean(state.expandedClauseCtx[cid]);
@@ -2133,19 +2356,19 @@ function paintMapping(hl){
         <div data-clause-anchor="${esc(cid)}" class="p-2.5 rounded-lg border space-y-1.5 ${isFocus ? 'border-[var(--primary)] ring-1' : 'border-[var(--card-border)]'}">
           <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="font-mono font-bold">${esc(cid)}</span>
-              <span class="font-mono text-[var(--muted-foreground)]">#${esc(cl.contentSha256.slice(0, 8))}</span>
+              <span class="font-mono font-bold" title="Mã dòng gốc ${esc(cid)} · SHA-256 #${esc(cl.contentSha256.slice(0, 8))}">Dòng ${esc(String(cid).replace(/^L/, ''))}</span>
+              ${CLAUSE_META[cid]?.ruleCode ? `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--foreground)]">${esc(CLAUSE_META[cid].ruleCode)}</span>` : ''}
               ${badge}
-              <button class="p-1 rounded border border-[var(--card-border)]" data-note-key="${esc(cid)}">Ghi nhận xét</button>
-              ${(cl.questionIds||[]).map(q=>`<button class="p-1 rounded border border-[var(--warning)]" data-open-q="${esc(q)}">${esc(q)}</button>`).join('')}
-              ${obIds.map(oid => `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--foreground)]">#${esc(oid)}</span>`).join('')}
+              <button class="px-1.5 py-0.5 rounded border border-[var(--card-border)] hover:border-[var(--primary)]" data-note-key="${esc(cid)}">Ghi nhận xét</button>
+              ${(cl.questionIds||[]).map(q=>`<button class="px-1.5 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] font-mono" data-open-q="${esc(q)}">${esc(q)} ↗</button>`).join('')}
+              ${obIds.map(oid => `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--muted-foreground)]">#${esc(oid)}</span>`).join('')}
             </div>
-            <span class="font-mono text-[var(--muted-foreground)]">${esc(cl.lineRef)}</span>
+            <span class="font-mono text-[var(--muted-foreground)]" title="SHA-256 #${esc(cl.contentSha256.slice(0, 8))}">${esc(cl.lineRef)}</span>
           </div>
-          <p class="text-sm leading-relaxed">${esc(cl.text)}</p>
+          <div class="text-sm leading-relaxed">${fmtSpecQuote(cl.text)}</div>
           ${obIds.length ? `
             <details class="rounded border border-[var(--card-border)] p-2 text-xs" ${isFocus ? 'open' : ''}>
-              <summary class="cursor-pointer font-semibold text-[var(--muted-foreground)]">Nghĩa vụ kiểm chứng &amp; Bằng chứng thực tế (${obIds.length} nghĩa vụ: ${obIds.map(o => '#' + esc(o)).join(', ')})</summary>
+              <summary class="cursor-pointer font-semibold text-[var(--muted-foreground)]">Mục cần kiểm từ đoạn này &amp; Kết quả Test Case (${obIds.length} mục: ${obIds.map(o => '#' + esc(o)).join(', ')})</summary>
               <div class="mt-2 space-y-2">
                 ${obIds.map(oid => {
                   const ob = DATA.obligations[oid]; if (!ob) return '';
@@ -2159,10 +2382,10 @@ function paintMapping(hl){
                         </div>
                       </div>
                       <div><b>Điều kiện:</b> <span class="text-[var(--muted-foreground)]">${esc(ob.condition)}</span></div>
-                      <div><b>Kỳ vọng nghĩa vụ:</b> <span class="text-[var(--muted-foreground)]">${esc(ob.expected)}</span></div>
-                      <div><b style="color:var(--error)">Bẫy cần bắt:</b> <span class="text-[var(--muted-foreground)]">${esc(ob.faultToCatch)}</span></div>
+                      <div><b>Yêu cầu phải đạt:</b> <span class="text-[var(--muted-foreground)]">${esc(ob.expected)}</span></div>
+                      <div><b style="color:var(--error)">Lỗi dễ lọt cần bắt:</b> <span class="text-[var(--muted-foreground)]">${esc(ob.faultToCatch)}</span></div>
                       <div class="space-y-1 pt-1">
-                        <div class="font-semibold">Đường nối tới Kỳ vọng ca kiểm &amp; Bằng chứng (${ob.tcLinks.length} TC):</div>
+                        <div class="font-semibold">Test Case kiểm chứng &amp; Bằng chứng thực tế (${ob.tcLinks.length} TC):</div>
                         ${ob.tcLinks.map(lk => renderObligationEvidenceRow(oid, lk, impact)).join('')}
                       </div>
                     </div>
@@ -2174,9 +2397,9 @@ function paintMapping(hl){
           ${(hasDirect || hasCtx) ? `
             <div class="flex flex-wrap items-center gap-1 pt-0.5 text-xs">
               ${cl.directTcs.map(tid => tcChip(tid, true)).join('')}
-              ${shownCtxTcs.map(tid => `<button data-jump-tc="${tid}" class="px-1.5 py-0.5 rounded border border-dashed border-[var(--card-border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--muted-foreground)]">${esc(tid)} (NC) ↗</button>`).join('')}
-              ${hiddenCtxCount > 0 ? `<button data-toggle-clause-ctx="${esc(cid)}" class="px-2 py-0.5 rounded border border-[var(--primary)] font-mono text-xs hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]">+${hiddenCtxCount} NC ▾ (Mở đủ ${cl.contextTcs.length})</button>` : ''}
-              ${cl.contextTcs.length > 6 && ctxAllShown && !state.expandAllClauseCtx ? `<button data-toggle-clause-ctx="${esc(cid)}" class="px-2 py-0.5 rounded border border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)] hover:border-[var(--primary)]">Thu gọn NC ▴</button>` : ''}
+              ${shownCtxTcs.map(tid => `<button data-jump-tc="${tid}" class="px-1.5 py-0.5 rounded border border-dashed border-[var(--card-border)] hover:border-[var(--primary)] font-mono text-xs text-[var(--muted-foreground)]">${esc(tid)} (tham chiếu nền) ↗</button>`).join('')}
+              ${hiddenCtxCount > 0 ? `<button data-toggle-clause-ctx="${esc(cid)}" class="px-2 py-0.5 rounded border border-[var(--primary)] font-mono text-xs hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]">+${hiddenCtxCount} TC tham chiếu nền ▾ (Mở đủ ${cl.contextTcs.length})</button>` : ''}
+              ${cl.contextTcs.length > 6 && ctxAllShown && !state.expandAllClauseCtx ? `<button data-toggle-clause-ctx="${esc(cid)}" class="px-2 py-0.5 rounded border border-[var(--card-border)] font-mono text-xs text-[var(--muted-foreground)] hover:border-[var(--primary)]">Thu gọn ▴</button>` : ''}
             </div>
           ` : ''}
         </div>
@@ -2193,9 +2416,21 @@ function paintMapping(hl){
       const cAll = sec.clauseIds.length;
       const cDir = sec.clauseIds.filter(c => getClauseAuditCategory(DATA.clauses[c]) === 'DIRECT').length;
       const cCtx = sec.clauseIds.filter(c => getClauseAuditCategory(DATA.clauses[c]) === 'CONTEXT').length;
+      const cAtoOnly = sec.clauseIds.filter(c => getClauseAuditCategory(DATA.clauses[c]) === 'ATO_ONLY').length;
       const cMissingNorm = sec.clauseIds.filter(c => getClauseAuditCategory(DATA.clauses[c]) === 'MISSING_NORMATIVE').length;
       const cNonNorm = sec.clauseIds.filter(c => getClauseAuditCategory(DATA.clauses[c]) === 'NON_NORMATIVE').length;
       const hasCollapsedCtx = sec.clauseIds.some(c => DATA.clauses[c].contextTcs.length > 6);
+      const cleanHeading = String(sec.heading || '').startsWith(sid + ' ')
+        ? `${sid} — ${String(sec.heading).slice(sid.length + 1)}`
+        : (sec.heading === sid ? sid : `${sid} — ${sec.heading}`);
+      const clauseFilterHints = {
+        ALL: 'Hiển thị toàn bộ các dòng/đoạn nguyên văn trong mục này của tài liệu EPIC.',
+        DIRECT: 'Các đoạn yêu cầu đã có Test Case kiểm trực tiếp.',
+        CONTEXT: 'Các đoạn cung cấp bối cảnh/điều kiện nền cho Test Case (không test đứng riêng một mình).',
+        ATO_ONLY: 'Các đoạn đã tách thành mục cần kiểm nhưng chưa có Test Case.',
+        MISSING_NORMATIVE: 'Các đoạn nội dung chưa gắn Test Case riêng — cần QC/BA rà xem cần viết thêm TC, chờ chốt quyết định, hay chỉ là mô tả chung.',
+        NON_NORMATIVE: 'Tiêu đề mục, sơ đồ minh họa và dòng chú dẫn nguồn (không cần viết Test Case riêng).'
+      };
 
       const blocksHtml = sec.blocks.map(b => {
         if (b.type === 'subheading') return b.level === 3 ? `<h2 class="text-sm font-bold pt-4 pb-1 border-b border-[var(--card-border)]">${esc(b.text)}</h2>` : `<h3 class="text-xs font-bold uppercase tracking-wide pt-3 text-[var(--muted-foreground)]">${esc(b.text)}</h3>`;
@@ -2214,31 +2449,32 @@ function paintMapping(hl){
             <div class="lg:col-span-7 p-4 sm:p-5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-2.5 min-w-0">
               <div class="pb-2.5 border-b border-[var(--card-border)] space-y-2">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Mệnh đề nguyên văn (neo ID &amp; SHA-256 · tách rõ Chưa gắn nghĩa vụ vs Chú dẫn)</span>
-                  ${hasCollapsedCtx ? `<button id="btn-toggle-all-ctx" class="px-2 py-0.5 rounded border border-[var(--card-border)] hover:border-[var(--primary)] text-xs font-mono">${state.expandAllClauseCtx ? 'Thu gọn mọi +NC ▴' : 'Bung đủ mọi +NC ▾'}</button>` : ''}
+                  <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Nội dung đặc tả EPIC &amp; độ phủ Test Case (theo từng đoạn yêu cầu)</span>
+                  ${hasCollapsedCtx ? `<button id="btn-toggle-all-ctx" class="px-2 py-0.5 rounded border border-[var(--card-border)] hover:border-[var(--primary)] text-xs font-mono">${state.expandAllClauseCtx ? 'Thu gọn TC tham chiếu ▴' : 'Mở hết TC tham chiếu nền ▾'}</button>` : ''}
                 </div>
-                <h1 class="text-base font-bold">${esc(sid)} — ${esc(sec.heading)}</h1>
+                <h1 class="text-base font-bold">${esc(cleanHeading)}</h1>
                 <div class="flex flex-wrap gap-1.5 text-xs">
                   ${[
-                    ['ALL', `Tất cả (${cAll})`],
-                    ['DIRECT', `Trực tiếp (${cDir})`],
-                    ['CONTEXT', `Chỉ ngữ cảnh (${cCtx})`],
-                    ['ATO_ONLY', `Có nghĩa vụ, chưa có TC (${sec.clauseIds.filter(c=>getClauseAuditCategory(DATA.clauses[c])==='ATO_ONLY').length})`],
-                    ['MISSING_NORMATIVE', `Chưa gắn nghĩa vụ (${cMissingNorm})`],
-                    ['NON_NORMATIVE', `Chú dẫn, sơ đồ và định danh (${cNonNorm})`]
+                    ['ALL', `Tất cả đoạn (${cAll})`],
+                    ['DIRECT', `Đã có TC kiểm (${cDir})`],
+                    ['CONTEXT', `Thông tin nền cho TC (${cCtx})`],
+                    ['ATO_ONLY', `Đã tách mục cần test, chưa viết TC (${cAtoOnly})`],
+                    ['MISSING_NORMATIVE', `Chưa gắn TC / Chờ rà soát (${cMissingNorm})`],
+                    ['NON_NORMATIVE', `Tiêu đề, sơ đồ & ghi chú (${cNonNorm})`]
                   ].map(([k, lbl]) => `<button data-cfilter="${k}" class="px-2 py-0.5 rounded border ${state.clauseFilter===k?'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold':'border-[var(--card-border)] hover:border-[var(--primary)]'}">${esc(lbl)}</button>`).join('')}
                 </div>
+                <div class="text-xs text-[var(--muted-foreground)]">${esc(clauseFilterHints[state.clauseFilter] || '')}</div>
               </div>
-              <div class="space-y-2">${blocksHtml || `<div class="p-4 text-xs text-[var(--muted-foreground)]">Không có mệnh đề khớp bộ lọc.</div>`}</div>
+              <div class="space-y-2">${blocksHtml || `<div class="p-4 text-xs text-[var(--muted-foreground)]">Không có đoạn Spec nào khớp bộ lọc đang chọn.</div>`}</div>
             </div>
             <div class="lg:col-span-5 space-y-3 min-w-0 lg:sticky lg:top-3">
               <div class="rounded-lg border border-[var(--primary)] bg-[var(--card)] overflow-hidden">
-                <div class="p-2.5 border-b border-[var(--card-border)] text-xs font-bold">TC kiểm trực tiếp mục ${esc(sid)} (${sec.directTcs.length} TC)</div>
+                <div class="p-2.5 border-b border-[var(--card-border)] text-xs font-bold">✓ Test Case kiểm trực tiếp nội dung mục ${esc(sid)} (${sec.directTcs.length} TC)</div>
                 <div class="p-2.5 flex flex-wrap gap-1.5">${sec.directTcs.length ? sec.directTcs.map(tid => tcChip(tid, true)).join('') : '<span class="text-xs text-[var(--muted-foreground)]">Không có TC kiểm trực tiếp mục này.</span>'}</div>
               </div>
               <div class="rounded-lg border border-dashed border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
-                <div class="p-2.5 border-b border-[var(--card-border)] text-xs font-bold text-[var(--muted-foreground)]">TC dùng mục ${esc(sid)} làm ngữ cảnh nền (${sec.contextTcs.length} TC)</div>
-                <div class="p-2.5 flex flex-wrap gap-1.5">${sec.contextTcs.length ? sec.contextTcs.map(tid => tcChip(tid, true)).join('') : '<span class="text-xs text-[var(--muted-foreground)]">Không có TC ngữ cảnh nền.</span>'}</div>
+                <div class="p-2.5 border-b border-[var(--card-border)] text-xs font-bold text-[var(--muted-foreground)]">ℹ Test Case dùng mục ${esc(sid)} làm thông tin nền (${sec.contextTcs.length} TC)</div>
+                <div class="p-2.5 flex flex-wrap gap-1.5">${sec.contextTcs.length ? sec.contextTcs.map(tid => tcChip(tid, true)).join('') : '<span class="text-xs text-[var(--muted-foreground)]">Không có TC tham chiếu mục này làm thông tin nền.</span>'}</div>
               </div>
             </div>
           </div>
@@ -2264,17 +2500,17 @@ function paintMapping(hl){
     function toneStyle(t) { return t==='ok'?'border-[var(--success)]':t==='err'?'border-[var(--error)]':t==='warn'?'border-[var(--warning)]':'border-[var(--card-border)]'; }
     function toneDot(t) { return t==='ok'?'var(--success)':t==='err'?'var(--error)':t==='warn'?'var(--warning)':'var(--muted-foreground)'; }
     function renderSingleMatrix(tbl) {
-      return `<div class="overflow-x-auto">${tbl.title?`<div class="px-4 py-2 text-xs font-bold border-b border-[var(--card-border)]">${esc(tbl.title)}</div>`:''}<table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-[var(--card-border)]"><th class="p-2.5 font-semibold min-w-[170px]">${esc(tbl.rowHeader)}</th>${tbl.colHeaders.map(h=>`<th class="p-2.5 font-semibold min-w-[165px] text-[var(--muted-foreground)]">${esc(h)}</th>`).join('')}</tr></thead><tbody class="divide-y divide-[var(--card-border)]">${tbl.rows.map(r=>`<tr><td class="p-2.5 align-top font-semibold">${esc(r.label)}</td>${r.cells.map(c=>`<td class="p-2 align-top"><div class="p-2 rounded-lg border space-y-1.5 ${toneStyle(c.tone)}"><div class="flex items-start gap-1.5"><span class="w-2 h-2 rounded-full mt-1 shrink-0" style="background:${toneDot(c.tone)}"></span><span>${esc(c.badge)}</span></div><div class="flex flex-wrap gap-1">${c.tcs.map(refChip).join('')}</div></div></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      return `<div class="overflow-x-auto">${tbl.title?`<div class="px-4 py-2 text-xs font-bold border-b border-[var(--card-border)]">${fmtInlineWithVars(tbl.title)}</div>`:''}<table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-[var(--card-border)]"><th class="p-2.5 font-semibold min-w-[170px]">${esc(tbl.rowHeader)}</th>${tbl.colHeaders.map(h=>`<th class="p-2.5 font-semibold min-w-[165px] text-[var(--muted-foreground)]">${esc(h)}</th>`).join('')}</tr></thead><tbody class="divide-y divide-[var(--card-border)]">${tbl.rows.map(r=>`<tr><td class="p-2.5 align-top font-semibold">${fmtInlineWithVars(r.label)}</td>${r.cells.map(c=>`<td class="p-2 align-top"><div class="p-2 rounded-lg border space-y-1.5 ${toneStyle(c.tone)}"><div class="flex items-start gap-1.5"><span class="w-2 h-2 rounded-full mt-1 shrink-0" style="background:${toneDot(c.tone)}"></span><span>${fmtInlineWithVars(c.badge)}</span></div><div class="flex flex-wrap gap-1">${c.tcs.map(refChip).join('')}</div></div></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     }
     function renderModelVisual(vis) {
-      if (vis.type === 'multi_matrix') return `<div class="divide-y divide-[var(--card-border)]">${vis.tables.map(renderSingleMatrix).join('')}${vis.crossNote?`<div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]"><span>${esc(vis.crossNote)}</span>${vis.crossRef?refChip(vis.crossRef):''}</div>`:''}</div>`;
+      if (vis.type === 'multi_matrix') return `<div class="divide-y divide-[var(--card-border)]">${vis.tables.map(renderSingleMatrix).join('')}${vis.crossNote?`<div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]"><span>${fmtInlineWithVars(vis.crossNote)}</span>${vis.crossRef?refChip(vis.crossRef):''}</div>`:''}</div>`;
       if (vis.type === 'matrix_2d') return renderSingleMatrix(vis);
-      if (vis.type === 'decision_table') return `<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-[var(--card-border)]">${vis.columns.map(c=>`<th class="p-2.5 font-semibold text-[var(--muted-foreground)] whitespace-nowrap">${esc(c)}</th>`).join('')}</tr></thead><tbody class="divide-y divide-[var(--card-border)]">${vis.rows.map((r,i)=>`<tr>${r.cells.map((c,ci)=>`<td class="p-2.5 align-top ${ci===0?'font-semibold':'text-[var(--muted-foreground)]'}">${ci===0?`<span class="font-mono text-[var(--muted-foreground)] mr-1">#${i+1}</span>`:''}${esc(c)}</td>`).join('')}<td class="p-2.5 align-top"><div class="flex flex-wrap gap-1">${r.tcs.map(refChip).join('')}</div></td></tr>`).join('')}</tbody></table></div>`;
-      if (vis.type === 'state_flow') return `<div class="p-3 sm:p-4 space-y-2.5">${vis.transitions.map(tr=>`<div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-lg border border-[var(--card-border)] text-xs"><div class="sm:col-span-3 font-medium">${esc(tr.from)}</div><div class="sm:col-span-3 text-center"><span class="px-2 py-0.5 rounded-full border border-[var(--primary)]">${esc(tr.event)}</span></div><div class="sm:col-span-4">${esc(tr.to)}</div><div class="sm:col-span-2 flex sm:justify-end flex-wrap gap-1">${tr.tcs.map(refChip).join('')}</div></div>`).join('')}</div>`;
-      if (vis.type === 'boundary_set') return `<div class="p-4 space-y-3 text-xs"><div class="font-semibold">${esc(vis.rulerTitle)}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${vis.pages.map(pg=>`<div class="p-3 rounded-lg border border-[var(--card-border)] space-y-2"><div class="font-semibold">${esc(pg.label)}</div><div class="flex flex-wrap gap-2">${pg.pins.map(pin=>`<button data-jump-tc="${pin.tc}" class="px-2.5 py-1.5 rounded-lg border border-[var(--primary)] text-left"><div class="font-bold text-sm">${esc(pin.n)}</div><div class="font-mono text-xs">${esc(pin.tc)} ↗</div></button>`).join('')}</div></div>`).join('')}</div><div class="p-2.5 rounded-lg border border-[var(--card-border)] text-[var(--muted-foreground)]"><b class="text-[var(--foreground)]">Bất biến:</b> ${esc(vis.invariant)}</div></div>`;
-      if (vis.type === 'timeline') return `<div class="p-3 sm:p-4 space-y-2">${vis.lanes.map(ln=>`<div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-lg border border-[var(--card-border)] text-xs"><div class="sm:col-span-3 p-2 rounded border border-[var(--card-border)]">${esc(ln.t1)}</div><div class="sm:col-span-4 p-2 rounded border border-[var(--warning)]">⚡ ${esc(ln.t2)}</div><div class="sm:col-span-3 p-2 rounded border border-[var(--success)]">${esc(ln.t3)}</div><div class="sm:col-span-2 flex sm:justify-end flex-wrap gap-1">${ln.tcs.map(refChip).join('')}</div></div>`).join('')}</div>`;
-      if (vis.type === 'entity_tree') return `<div class="p-4 space-y-2.5 text-xs">${vis.nodes.map(nd=>`<div class="p-3 rounded-lg border border-[var(--card-border)] space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-sm">${esc(nd.title)}</span><div class="flex flex-wrap gap-1">${nd.tcs.map(refChip).join('')}</div></div><pre class="p-2.5 rounded border border-[var(--card-border)] font-mono text-xs overflow-x-auto">${esc(nd.branch)}</pre><div class="text-[var(--muted-foreground)]">${esc(nd.note)}</div></div>`).join('')}</div>`;
-      return `<div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">${vis.cards.map(cd=>`<div class="p-3 rounded-lg border ${cd.status==='warn'?'border-[var(--warning)]':'border-[var(--card-border)]'} flex flex-col justify-between gap-2"><div class="space-y-1"><div class="font-bold">${esc(cd.title)}</div><p class="text-[var(--muted-foreground)]">${esc(cd.rule)}</p></div><div class="flex flex-wrap gap-1">${cd.tcs.map(refChip).join('')}</div></div>`).join('')}</div>`;
+      if (vis.type === 'decision_table') return `<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-xs"><thead><tr class="border-b border-[var(--card-border)]">${vis.columns.map(c=>`<th class="p-2.5 font-semibold text-[var(--muted-foreground)] whitespace-nowrap">${esc(c)}</th>`).join('')}</tr></thead><tbody class="divide-y divide-[var(--card-border)]">${vis.rows.map((r,i)=>`<tr>${r.cells.map((c,ci)=>`<td class="p-2.5 align-top ${ci===0?'font-semibold':'text-[var(--muted-foreground)]'}">${ci===0?`<span class="font-mono text-[var(--muted-foreground)] mr-1">#${i+1}</span>`:''}${fmtInlineWithVars(c)}</td>`).join('')}<td class="p-2.5 align-top"><div class="flex flex-wrap gap-1">${r.tcs.map(refChip).join('')}</div></td></tr>`).join('')}</tbody></table></div>`;
+      if (vis.type === 'state_flow') return `<div><div class="viz-hdr sm:grid-cols-12"><div class="sm:col-span-3">① Trạng thái đang đứng</div><div class="sm:col-span-3 text-center">② Sự kiện / Thao tác</div><div class="sm:col-span-4">③ Trạng thái đích &amp; Quy tắc giữ</div><div class="sm:col-span-2 text-right">④ Test Case</div></div><div class="p-3 sm:p-4 space-y-2.5">${vis.transitions.map(tr=>`<div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-xs"><div class="sm:col-span-3 font-medium">${fmtInlineWithVars(tr.from)}</div><div class="sm:col-span-3 text-center"><span class="px-2 py-0.5 rounded-full border border-[var(--primary)]">${fmtInlineWithVars(tr.event)}</span></div><div class="sm:col-span-4">${fmtInlineWithVars(tr.to)}</div><div class="sm:col-span-2 flex sm:justify-end flex-wrap gap-1">${tr.tcs.map(refChip).join('')}</div></div>`).join('')}</div></div>`;
+      if (vis.type === 'boundary_set') return `<div class="p-4 space-y-3 text-xs"><div class="font-semibold">${fmtInlineWithVars(vis.rulerTitle)}</div><div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${vis.pages.map(pg=>`<div class="p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] space-y-2"><div class="font-semibold">${fmtInlineWithVars(pg.label)}</div><div class="flex flex-wrap gap-2">${pg.pins.map(pin=>`<button data-jump-tc="${pin.tc}" class="px-2.5 py-1.5 rounded-lg border border-[var(--primary)] text-left"><div class="font-bold text-sm">${esc(pin.n)}</div><div class="font-mono text-xs">${esc(pin.tc)} ↗</div></button>`).join('')}</div></div>`).join('')}</div><div class="p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)]"><b class="text-[var(--foreground)]">Bất biến phải giữ:</b> ${fmtInlineWithVars(vis.invariant)}</div></div>`;
+      if (vis.type === 'timeline') return `<div><div class="viz-hdr sm:grid-cols-12"><div class="sm:col-span-3">① Bối cảnh / Lệnh trước</div><div class="sm:col-span-4">② Biến cố xen kẽ / Lỗi</div><div class="sm:col-span-3">③ Kết quả bắt buộc</div><div class="sm:col-span-2 text-right">④ Test Case</div></div><div class="p-3 sm:p-4 space-y-2">${vis.lanes.map(ln=>`<div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-xs"><div class="sm:col-span-3 p-2 rounded border border-[var(--card-border)] bg-[var(--card)]">${fmtInlineWithVars(ln.t1)}</div><div class="sm:col-span-4 p-2 rounded border border-[var(--warning)] bg-[var(--card)]">⚡ ${fmtInlineWithVars(ln.t2)}</div><div class="sm:col-span-3 p-2 rounded border border-[var(--success)] bg-[var(--card)]">${fmtInlineWithVars(ln.t3)}</div><div class="sm:col-span-2 flex sm:justify-end flex-wrap gap-1">${ln.tcs.map(refChip).join('')}</div></div>`).join('')}</div></div>`;
+      if (vis.type === 'entity_tree') return `<div class="p-4 space-y-2.5 text-xs">${vis.nodes.map(nd=>`<div class="p-3 rounded-lg border border-[var(--card-border)] bg-[var(--background)] space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-sm">${fmtInlineWithVars(nd.title)}</span><div class="flex flex-wrap gap-1">${nd.tcs.map(refChip).join('')}</div></div><pre class="p-2.5 rounded border border-[var(--card-border)] bg-[var(--card)] font-mono text-xs overflow-x-auto">${esc(nd.branch)}</pre><div class="text-[var(--muted-foreground)]">${fmtInlineWithVars(nd.note)}</div></div>`).join('')}</div>`;
+      return `<div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">${vis.cards.map(cd=>`<div class="p-3 rounded-lg border bg-[var(--background)] ${cd.status==='warn'?'border-[var(--warning)]':'border-[var(--card-border)]'} flex flex-col justify-between gap-2"><div class="space-y-1"><div class="font-bold">${fmtInlineWithVars(cd.title)}</div><p class="text-[var(--muted-foreground)]">${fmtInlineWithVars(cd.rule)}</p></div><div class="flex flex-wrap gap-1">${cd.tcs.map(refChip).join('')}</div></div>`).join('')}</div>`;
     }
     function renderModelDetail() {
       const mid = state.detailId; const mod = DATA.models[mid]; if (!mod) return;
@@ -2282,27 +2518,69 @@ function paintMapping(hl){
       const prev = idx > 0 ? DATA.modelsOrder[idx-1] : null;
       const next = idx < DATA.modelsOrder.length-1 ? DATA.modelsOrder[idx+1] : null;
       appEl.innerHTML = renderTopBar() + `
-        <div class="space-y-3">
+        <div class="space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <button id="btn-back-base" class="px-3 py-1 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">← Quay lại ${esc(VIEW_LABELS[state.baseView])}</button>
             <div class="flex items-center gap-1.5">${prev?`<button data-jump-model="${prev}" class="px-2.5 py-1 rounded border border-[var(--card-border)]">← ${prev}</button>`:''}<button id="btn-open-all-tc" class="px-2.5 py-1 rounded border border-[var(--primary)]">Mở bộ ${mod.tcs.length} TC ↗</button>${next?`<button data-jump-model="${next}" class="px-2.5 py-1 rounded border border-[var(--card-border)]">${next} →</button>`:''}</div>
           </div>
-          <div class="p-4 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2"><h1 class="text-base font-bold">${esc(mid)} — ${esc(mod.title)}</h1><div class="flex items-center gap-2">${miniVerdictStrip(mod.tcs)}<span class="px-2 py-0.5 rounded-full border border-[var(--primary)] text-xs">${esc(CAT[mid][0])} · ${esc(CAT[mid][1])} · ${mod.tcs.length} TC</span></div></div>
-            <p class="text-xs text-[var(--muted-foreground)]"><b class="text-[var(--foreground)]">Kỹ thuật · ${esc(CAT[mid][2])}</b><br><b>Biến và cách phân nhánh</b> ${esc(mod.var)} · ${esc(mod.why)}</p>
-            <div class="p-2.5 rounded-lg border border-[var(--card-border)] text-xs"><b>Ánh xạ thực tế trên môi trường thử:</b> <span class="text-[var(--muted-foreground)]">${esc(mod.surfaceMapping)}</span></div>
-          </div>
-          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
-            <div class="px-4 py-2 border-b border-[var(--card-border)] flex flex-wrap justify-between gap-2 text-xs"><span class="font-bold uppercase tracking-wide">Biểu diễn trực quan logic</span><span class="text-[var(--muted-foreground)]">${esc(mod.visual.subtitle||'')}</span></div>
+
+          <!-- PHẦN 1: ĐẶC TẢ TEST MODEL -->
+          <section class="tc-zone tc-zone-spec">
+            <div class="tc-zone-hd">
+              <span>🧭 PHẦN 1 · ĐẶC TẢ TEST MODEL (${esc(mid)})</span>
+              <div class="flex flex-wrap items-center gap-2" style="text-transform:none;letter-spacing:0">
+                ${miniVerdictStrip(mod.tcs)}
+                <span class="px-2 py-0.5 rounded-full border border-[var(--primary)] font-mono text-xs">${esc(CAT[mid][0])} · ${esc(CAT[mid][1])} · ${mod.tcs.length} TC</span>
+              </div>
+            </div>
+            <div class="tc-zone-body">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md font-mono text-xs font-bold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">${esc(mid)}</span>
+                <h1 class="text-base font-bold">${esc(mod.title)}</h1>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 text-xs">
+                <div class="tc-field tc-field-scenario">
+                  <div class="tc-eyebrow tc-eyebrow-blue"><span>1. Kỹ thuật kiểm thử áp dụng (Testing Technique)</span></div>
+                  <div class="text-sm font-semibold text-[var(--foreground)]">${esc(CAT[mid][2])}</div>
+                </div>
+                <div class="tc-field">
+                  <div class="tc-eyebrow tc-eyebrow-blue"><span>2. Biến đầu vào → Kết quả kiểm chứng (Variables &amp; Output)</span></div>
+                  <div class="text-sm text-[var(--foreground)] leading-relaxed">${fmtInlineWithVars(mod.var || '—')}</div>
+                </div>
+                <div class="tc-field tc-field-expected">
+                  <div class="tc-eyebrow tc-eyebrow-green"><span>3. Mục tiêu &amp; Rủi ro nghiệp vụ cần bắt (Why This Model)</span></div>
+                  <div class="text-sm text-[var(--foreground)] leading-relaxed">${fmtInlineWithVars(mod.why)}</div>
+                </div>
+                <div class="tc-field">
+                  <div class="tc-eyebrow tc-eyebrow-amber"><span>4. Giả định &amp; Ánh xạ trên hệ thống thật (System Surface)</span></div>
+                  <div class="text-[var(--foreground)] leading-relaxed">${fmtRichText(mod.surfaceMapping)}</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PHẦN 2: BẢNG / SƠ ĐỒ PHÂN NHÁNH LOGIC -->
+          <section class="tc-zone">
+            <div class="tc-zone-hd" style="background:var(--background);color:var(--foreground)">
+              <span>📊 PHẦN 2 · BIỂU DIỄN PHÂN NHÁNH LOGIC (${esc(CAT[mid][1])})</span>
+              <span class="font-normal text-[var(--muted-foreground)]" style="text-transform:none;letter-spacing:0">${esc(mod.visual.subtitle||'')}</span>
+            </div>
             ${modelViz(mid,mod)}
-          </div>
-          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-x-auto">
-            <div class="px-4 py-2 border-b border-[var(--card-border)] text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Từ logic trên → Suy ra ${mod.derivedTcs.length} Test Case</div>
-            <table class="w-full text-left border-collapse text-xs">
-              <thead><tr class="border-b border-[var(--card-border)]"><th class="p-2.5 font-semibold w-36">Test Case</th><th class="p-2.5 font-semibold w-28">Kết quả</th><th class="p-2.5 font-semibold w-64">Ô / Nhánh logic</th><th class="p-2.5 font-semibold">Ý đồ kiểm thử</th></tr></thead>
-              <tbody class="divide-y divide-[var(--card-border)]">${mod.derivedTcs.map(d => `<tr data-jump-tc="${d.id}" class="cursor-pointer hover:opacity-85"><td class="p-2.5 align-top">${tcChip(d.id, true)}</td><td class="p-2.5 align-top">${verdictPill(getActiveResult(d.id).verdict, true)}</td><td class="p-2.5 align-top font-medium">${esc(d.fromLogic)}</td><td class="p-2.5 align-top text-[var(--muted-foreground)]">${esc(d.intent)}</td></tr>`).join('')}</tbody>
-            </table>
-          </div>
+          </section>
+
+          <!-- PHẦN 3: TEST CASE SUY RA TỪ MÔ HÌNH -->
+          <section class="tc-zone">
+            <div class="tc-zone-hd" style="background:var(--background);color:var(--foreground)">
+              <span>🧪 PHẦN 3 · ${mod.derivedTcs.length} TEST CASE SUY RA TỪ MÔ HÌNH ${esc(mid)}</span>
+              <span class="font-normal text-[var(--muted-foreground)]" style="text-transform:none;letter-spacing:0">Bấm bất kỳ dòng nào để mở chi tiết Test Case &amp; Test Result</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead><tr class="border-b border-[var(--card-border)]"><th class="p-2.5 font-semibold w-56">Test Case</th><th class="p-2.5 font-semibold w-52">Nhánh logic</th><th class="p-2.5 font-semibold">Tình huống &amp; Ý đồ kiểm thử</th><th class="p-2.5 font-semibold w-36">Kết quả hiện tại</th></tr></thead>
+                <tbody class="divide-y divide-[var(--card-border)]">${mod.derivedTcs.map(d => `<tr data-jump-tc="${d.id}" class="cursor-pointer hover:opacity-85"><td class="p-2.5 align-top space-y-1">${tcChip(d.id, true)}<div class="font-semibold text-[var(--foreground)]">${esc(d.name)}</div></td><td class="p-2.5 align-top font-medium text-[var(--muted-foreground)]">${fmtInlineWithVars(d.fromLogic)}</td><td class="p-2.5 align-top text-[var(--foreground)] leading-relaxed">${fmtInlineWithVars(d.intent)}${d.q ? `<div class="mt-1"><span class="px-1.5 py-0.5 rounded border border-[var(--warning)] font-mono text-[var(--warning)]">⏳ Chờ chốt: ${esc(d.q)}</span></div>` : ''}</td><td class="p-2.5 align-top">${verdictPill(getActiveResult(d.id).verdict, true)}</td></tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </section>
         </div>
       `;
       bindCommonNav();
@@ -2311,30 +2589,28 @@ function paintMapping(hl){
 
     function renderRunEvidenceBody(run) {
       const isRa = run.runSourceKind === 'EVIDENCE_REAUDIT';
-      return `${run.stale?`<b style="color:var(--warning)">Thiết kế cũ · chỉ tham khảo</b>`:""}
-        <div class="space-y-2 text-xs">
-          <div class="flex flex-wrap gap-x-4 gap-y-1">
-            <div><b>Nguồn đợt:</b> <span class="font-mono ${isRa ? 'text-[var(--chart-2,#06b6d4)]' : 'text-[var(--success)]'}">${isRa ? 'EVIDENCE_REAUDIT (Rà lại log, không gọi CRM)' : run.runSourceKind==='SIMULATION' ? 'SIMULATION (Mô phỏng)' : 'LIVE_RUN (Thực thi CRM thật)'}</span></div>
-            <div><b>Mức bằng chứng:</b> ${evidenceLevelBadge(run, false)}</div>
-            <div><b>Môi trường:</b> <span class="text-[var(--muted-foreground)]">${esc(run.envLabel || '—')}</span></div>
-            ${run.caseRevision ? `<div><b>Bản ca lúc ghi:</b> <span class="font-mono">${esc(run.caseRevision)} · #${esc((run.caseSpecSha256||'').slice(0,8))}</span></div>` : ''}
-            ${run.previousVerdict ? `<div><b>Cờ biến động:</b> <span class="font-mono text-[var(--muted-foreground)]">designChanged=${String(run.designChanged)} · verdictChanged=${String(run.verdictChanged)}</span></div>` : ''}
-            ${run.bugRef ? `<div><b>Mã Bug:</b> <span class="font-mono px-1.5 py-0.5 rounded border border-[var(--error)]" style="color:var(--error)">${esc(run.bugRef)}</span></div>` : ''}
+      const uniqueEv = [...new Set(String(run.evidenceRef || '').split(' · ').map(x => x.trim()).filter(Boolean))];
+      return `${run.stale ? `<div class="stale-banner mb-2"><b>⚠ Bản ghi lịch sử (thiết kế cũ):</b> Kết quả này được chạy trước khi cập nhật thiết kế ca, chỉ dùng để đối chiếu tham khảo.</div>` : ''}
+        <div class="space-y-3 text-xs">
+          <div class="res-meta-grid">
+            <div class="res-meta-cell"><span class="lbl">Nguồn đợt chạy</span><span class="font-mono ${isRa ? 'text-[var(--chart-2,#06b6d4)]' : 'text-[var(--success)]'}">${isRa ? 'EVIDENCE_REAUDIT' : run.runSourceKind==='SIMULATION' ? 'SIMULATION' : 'LIVE_RUN (CRM thật)'}</span></div>
+            <div class="res-meta-cell"><span class="lbl">Môi trường</span><span>${esc(run.envLabel || '—')}</span></div>
+            <div class="res-meta-cell"><span class="lbl">Mức bằng chứng</span>${evidenceLevelBadge(run, false)}</div>
+            ${run.caseRevision ? `<div class="res-meta-cell"><span class="lbl">Bản ca lúc chạy</span><span class="font-mono">${esc(run.caseRevision)} · #${esc((run.caseSpecSha256||'').slice(0,8))}</span></div>` : ''}
+            ${run.selectedData ? `<div class="res-meta-cell"><span class="lbl">Dữ liệu thực đã chọn</span><span class="text-[var(--muted-foreground)]">${esc(run.selectedData)}</span></div>` : ''}
+            ${run.bugRef ? `<div class="res-meta-cell"><span class="lbl">Mã Bug</span><span class="font-mono font-bold" style="color:var(--error)">${esc(run.bugRef)}</span></div>` : ''}
           </div>
-          ${run.baseRun?`<p>Đối soát từ ${esc(run.baseRun)} · không chạy lại CRM</p>`:''}
-          ${(run.warnings||[]).map(w=>`<div style="color:var(--warning)" class="evidence-warning">⚠ ${esc(w)}</div>`).join('')}
-          ${run.plannedData?`<details><summary>Điều kiện thiết kế lúc ghi</summary>${fmtRichText(run.plannedData)}</details>`:''}
-          ${run.selectedData ? `<div><b>Dữ liệu thật đã chọn:</b> <span class="text-[var(--muted-foreground)]">${esc(run.selectedData)}</span></div>` : ''}
-          <div><b>Quan sát thực tế:</b><div class="mt-1 text-[var(--muted-foreground)]">${fmtRichText(run.observed || 'Chưa ghi nhận kết quả.')}</div></div>
+          ${run.baseRun ? `<div class="text-[var(--muted-foreground)]">Đối soát từ <code>${esc(run.baseRun)}</code> · không chạy lại CRM</div>` : ''}
+          ${(run.warnings || []).map(w => `<div style="color:var(--warning)" class="evidence-warning">⚠ ${esc(w)}</div>`).join('')}
           ${(run.subChecks || []).length ? `
             <div class="rounded-lg border border-[var(--card-border)] overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
-                <thead><tr class="border-b border-[var(--card-border)]"><th class="p-2 font-semibold w-44">ID subCheck &amp; Nghĩa vụ</th><th class="p-2 font-semibold">Kỳ vọng thành phần</th><th class="p-2 font-semibold w-24">Kết quả</th><th class="p-2 font-semibold">Ghi chú bằng chứng</th></tr></thead>
-                <tbody class="divide-y divide-[var(--card-border)]">${run.subChecks.map(sc => `<tr><td class="p-2 align-top font-mono"><div><b>${esc(sc.id)}</b></div>${sc.obligationId ? `<div class="text-[var(--muted-foreground)]">#${esc(sc.obligationId)}</div>` : ''}</td><td class="p-2 align-top font-medium">${esc(sc.target)}</td><td class="p-2 align-top"><div class="flex flex-col items-start gap-1">${verdictPill(sc.verdict, true, run)}${verificationBadge(sc)}</div></td><td class="p-2 align-top text-[var(--muted-foreground)]">${fmtRichText(sc.note)}${sc.verification?.locator ? `<div class="mt-1 font-mono text-xs text-[var(--muted-foreground)]">📍 ${esc(sc.verification.locator)}</div>` : ''}</td></tr>`).join('')}</tbody>
+                <thead><tr class="border-b border-[var(--card-border)]"><th class="p-2 font-semibold w-44">Phép kiểm &amp; Nghĩa vụ</th><th class="p-2 font-semibold w-28">Kết quả</th><th class="p-2 font-semibold">Thực tế quan sát &amp; Ghi chú</th></tr></thead>
+                <tbody class="divide-y divide-[var(--card-border)]">${run.subChecks.map(sc => `<tr><td class="p-2 align-top font-mono"><div><b>${esc(sc.id)}</b></div>${sc.obligationId ? `<div class="text-[var(--muted-foreground)]">#${esc(sc.obligationId)}</div>` : ''}<div class="font-sans text-[var(--muted-foreground)] mt-0.5">${esc(sc.target)}</div></td><td class="p-2 align-top"><div class="flex flex-col items-start gap-1">${verdictPill(sc.verdict, true, run)}${verificationBadge(sc)}</div></td><td class="p-2 align-top text-[var(--muted-foreground)]">${sc.actual?.observed ? `<div class="text-[var(--foreground)] font-medium mb-1">${esc(sc.actual.observed)}</div>` : ''}${fmtRichText(sc.note)}${sc.verification?.locator ? `<div class="mt-1 font-mono text-xs text-[var(--muted-foreground)]">📍 ${esc(sc.verification.locator)}</div>` : ''}</td></tr>`).join('')}</tbody>
               </table>
             </div>
-          ` : ''}
-          ${run.evidenceRef ? `<div><b>Nguồn bằng chứng:</b> <span class="font-mono text-[var(--muted-foreground)]">${esc(run.evidenceRef)}</span></div>` : ''}
+          ` : `<div class="text-[var(--muted-foreground)]">${fmtRichText(run.observed || 'Chưa ghi nhận kết quả.')}</div>`}
+          ${uniqueEv.length ? `<div class="text-[var(--muted-foreground)]"><b>Nguồn bằng chứng:</b> ${uniqueEv.map(e => `<code class="fmt-code">${esc(e)}</code>`).join(' ')}</div>` : ''}
           ${(run.screenshots || []).length ? `<div class="flex flex-wrap gap-2 pt-1">${run.screenshots.map(s => `<button data-open-shot="${esc(s)}" class="group rounded border border-[var(--card-border)] hover:border-[var(--primary)] overflow-hidden text-left"><img src="${IMG_BASE}${esc(s)}" alt="${esc(s)}" class="w-36 h-20 object-cover block"/><span class="block px-1.5 py-0.5 font-mono text-xs text-[var(--muted-foreground)] truncate max-w-[144px]">${esc(s)}</span></button>`).join('')}</div>` : ''}
         </div>
       `;
@@ -2353,6 +2629,10 @@ function paintMapping(hl){
             <button id="btn-back-base" class="px-3 py-1 rounded-md border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">← Quay lại ${esc(VIEW_LABELS[state.baseView])}</button>
             <div class="flex items-center gap-1.5">${modelChip(mid)}</div>
           </div>
+          ${DATA.audit?.pilotCases?.length ? `<nav class="flex flex-wrap items-center gap-2 text-xs">
+            <b>Pilot · ${DATA.audit.pilotCases.length} ca · Lịch sử thuộc bản gốc</b>
+            ${DATA.audit.pilotCases.map(id=>`<button class="px-2 py-1 border rounded font-mono" style="${af===id?'background:var(--primary);color:var(--primary-foreground)':''}" data-pilot="${esc(id)}">${esc(id)} · ${esc(DATA.tcs[id].migration?.kind)}</button>`).join('')}
+          </nav>`:''}
           <div class="p-2.5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] flex flex-wrap items-center gap-1.5 text-xs">
             <button data-pick-tc="ALL" class="px-2.5 py-1 rounded border ${af==='ALL'?'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-medium':'border-[var(--card-border)]'}">Tất cả (${mod.tcs.length})</button>
             ${mod.tcs.map(tid => {
@@ -2362,7 +2642,7 @@ function paintMapping(hl){
             }).join('')}
           </div>
 
-          <div class="space-y-3">
+          <div class="space-y-4">
             ${shown.map(tid => {
               const tc = DATA.tcs[tid];
               const info = getTcRunInfo(tid);
@@ -2370,29 +2650,43 @@ function paintMapping(hl){
               const prevRuns = isSnapshotModeActive()
                 ? []
                 : (state.excludeReaudit ? (info.previousLiveRuns || []) : (info.previousRuns || []));
+              const displayRun = res.runId ? res : (prevRuns[0] || res);
+              const isFallbackPrev = !res.runId && Boolean(prevRuns[0]);
               const dirClauses = tc.directClauses || [];
               const ctxClauses = (tc.contextClauses || []).filter(c => !dirClauses.includes(c));
               const lockedList = impact.lockedExpectedByTc[tid] || [];
               const options = tc.validBranches || [];
               const groups = [...new Set(options.map(b=>b.questionId||tc.questions?.[0]))].filter(Boolean);
+              const uniqueExpected = fmtExpectedPoints(tc.expectedPoints);
+              const uniqueEv = [...new Set(String(displayRun.evidenceRef || '').split(' · ').map(x => x.trim()).filter(Boolean))];
+              const resultList = displayRun.runId ? (displayRun.subChecks || []) : (tc.requiredSubChecks || []);
+              const resTone = isFallbackPrev ? 'warn' : verdictTone(displayRun.verdict);
               return `
-                <article class="p-4 sm:p-5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-3.5 max-w-4xl">
-                  <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-[var(--card-border)]">
-                    <div class="space-y-1">
-                      <h2 class="text-base font-bold"><span class="font-mono">${esc(tc.id)}</span> · ${esc(tc.name)}</h2>
-                      <div class="flex flex-wrap gap-1.5 text-xs text-[var(--muted-foreground)]">
-                        <span class="px-2 py-0.5 rounded border border-[var(--card-border)] font-mono">Bản hiện hành ${esc(tc.caseRevision)} · #${esc((tc.caseSpecSha256||'').slice(0,8))}</span>
-                        <span class="px-2 py-0.5 rounded border border-[var(--card-border)] font-mono">${(tc.requiredSubChecks||[]).length} subCheck bắt buộc</span>
-                        <span class="px-2 py-0.5 rounded border border-[var(--card-border)]">${esc(MODE_LABELS[tc.execProfile.mode])}</span>
-                        <span class="px-2 py-0.5 rounded border border-[var(--card-border)]">${esc(ACCOUNT_LABELS[tc.execProfile.account])}</span>
-                        <span class="px-2 py-0.5 rounded border border-[var(--card-border)]">${esc(DATA_LABELS[tc.execProfile.data])}</span>
+                <article class="p-4 sm:p-5 rounded-xl border border-[var(--card-border)] bg-[var(--card)] space-y-4 max-w-5xl">
+                  <!-- HEADER -->
+                  <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[var(--card-border)]">
+                    <div class="space-y-1.5 min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md font-mono text-xs font-bold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">${esc(tc.id)}</span>
+                        <h2 class="text-base font-bold">${esc(tc.name)}</h2>
+                      </div>
+                      <div class="tc-meta-strip">
+                        <span class="tc-meta-pill"><b>Model</b> ${esc(tc.model)}</span>
+                        <span class="tc-meta-pill"><b>Branch</b> ${esc(tc.branch)}</span>
+                        <span class="tc-meta-pill"><b>Chế độ</b> ${esc(MODE_LABELS[tc.execProfile.mode])}</span>
+                        <span class="tc-meta-pill"><b>Tài khoản</b> ${esc(ACCOUNT_LABELS[tc.execProfile.account])}</span>
+                        <span class="tc-meta-pill"><b>Dữ liệu</b> ${esc(DATA_LABELS[tc.execProfile.data])}</span>
+                        <span class="tc-meta-pill"><b>Phép kiểm</b> ${(tc.requiredSubChecks||[]).length}</span>
                       </div>
                     </div>
-                    <div class="flex flex-wrap items-center gap-1.5">${changeKindBadge(res)}${evidenceLevelBadge(res, true)}${verdictPill(res.verdict, false, res)}</div>
+                    <div class="flex flex-col items-end gap-1.5 shrink-0">
+                      <div class="flex flex-wrap items-center justify-end gap-1.5">${changeKindBadge(displayRun)}${evidenceLevelBadge(displayRun, true)}${verdictPill(res.verdict, false, res)}</div>
+                      ${info.requiresRetest ? `<span class="px-2 py-0.5 rounded border border-[var(--warning)] text-[var(--warning)] text-xs font-semibold">⚠ Cần kiểm lại · Thiết kế ca đã đổi</span>` : ''}
+                      <span class="font-mono text-xs text-[var(--muted-foreground)]">Bản ${esc(tc.caseRevision)} · #${esc((tc.caseSpecSha256||'').slice(0,8))}</span>
+                    </div>
                   </div>
 
                   ${tc.lineage ? `<div class="p-2.5 rounded-lg border border-[var(--warning)] text-xs"><b class="text-[var(--warning)]">⇄ Phả hệ thiết kế ca:</b> <span class="text-[var(--muted-foreground)]">${esc(tc.lineage)}</span></div>` : ''}
-
                   ${impact.warnings.map(x=>`<p role="alert" style="color:var(--error)">${esc(x)}</p>`).join('')}
                   ${lockedList.length > 0 ? `
                     <div class="p-3 rounded-lg border border-[var(--primary)] space-y-1.5 text-xs">
@@ -2401,121 +2695,292 @@ function paintMapping(hl){
                     </div>
                   ` : ''}
 
-                  <div class="p-3 rounded-lg border-l-4 border-[var(--primary)] space-y-1"><div class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Trường hợp nghiệp vụ</div><p class="text-sm font-medium leading-relaxed">${esc(tc.scenario)}</p></div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs"><div class="p-2.5 rounded-lg border border-[var(--card-border)]"><b>Điều kiện dữ liệu:</b><div class="mt-1 text-[var(--muted-foreground)]">${fmtRichText(tc.setupShort)}</div></div><div class="p-2.5 rounded-lg border border-[var(--card-border)]"><b>Thao tác:</b><div class="mt-1 text-[var(--muted-foreground)]">${fmtSteps(tc.actionShort)}</div></div></div>
-
-                  <div class="p-3.5 rounded-lg border border-[var(--card-border)] space-y-1.5">
-                    <b class="text-xs">${tc.pending?'Kỳ vọng gốc · còn điểm chờ chốt':'Kỳ vọng kết quả gốc (Expected Result)'}</b>
-                    <ul class="space-y-1 text-sm">${tc.expectedPoints.map(pt=>`<li>• ${esc(pt)}</li>`).join('')}</ul>
-                  </div>
-                  ${tc.pending && !groups.length?'<div class="text-xs" style="color:var(--warning)">Chờ xác nhận · chưa khai báo phương án cho ca này.</div>':''}
-                  ${groups.map(qid=>{
-                    const q=DATA.openQuestions.find(q=>q.id===qid);
-                    return `<fieldset class="p-3.5 rounded-lg border border-[var(--warning)] space-y-2 text-xs">
-                     <legend class="font-bold" style="color:var(--warning)">Các phương án hợp lệ chờ chốt · ${esc(qid)}</legend>
-                     <div class="flex justify-between gap-2"><b>${esc(q?.title||qid)}</b><button data-open-q="${esc(qid)}" class="px-2 py-1 rounded border">Mở trong Phiếu BA ↗</button></div>
-                     ${options.filter(b=>(b.questionId||tc.questions?.[0])===qid).map(b=>{
-                        const picked=qDec[qid]?.choice===b.id;
-                        return `<label class="block p-2.5 rounded border ${picked?'border-[var(--primary)]':'border-[var(--card-border)]'} cursor-pointer space-y-1">
-                        <input type="radio" name="tc-ba-${esc(tid)}-${esc(qid)}" data-ba-q="${esc(qid)}" value="${esc(b.id)}" ${picked?'checked':''}> <b>${esc(b.id)}</b> · ${esc(b.label)}
-                        ${b.devObserved?' <b>Đã quan sát trên môi trường thử</b>':''}
-                        <div><b>Kỳ vọng nếu chọn · ${esc(tid)}</b> — ${esc(b.lockedExpected||'Chưa khai báo thay đổi riêng cho ca này.')}</div>
-                        ${b.newTcGap?`<div style="color:var(--warning)">Cần bổ sung · ${esc(b.newTcGap)}</div>`:''}
-                        </label>`
-                     }).join('')}
-                    </fieldset>`
-                  }).join('')}
-                  <div class="px-3 py-2 rounded-lg border border-[var(--error)] text-xs"><b style="color:var(--error)">Không được xảy ra (Hard FAIL):</b> ${esc(tc.mustNot)}</div>
-
-                  <!-- 112 OBLIGATIONS & REQUIRED SUBCHECKS TRACEABILITY -->
-                  ${decisionTrail(tc,res)}
-                  <div class="p-3.5 rounded-lg border border-[var(--card-border)] space-y-2 text-xs">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                      <span class="font-bold uppercase tracking-wide">🎯 Nghĩa vụ kiểm chứng (${(tc.obligationIds||[]).length}) &amp; Danh sách subCheck bắt buộc (${(tc.requiredSubChecks||[]).length})</span>
-                      <span class="font-mono text-[var(--muted-foreground)]">Danh sách phép kiểm</span>
+                  <!-- PHẦN 1: ĐẶC TẢ TEST CASE -->
+                  <section class="tc-zone tc-zone-spec">
+                    <div class="tc-zone-hd">
+                      <span>📋 PHẦN 1 · ĐẶC TẢ TEST CASE (TEST SPECIFICATION)</span>
+                      <span class="font-mono font-normal">${(tc.obligationIds||[]).length} mục cần kiểm · ${(tc.requiredSubChecks||[]).length} phép kiểm</span>
                     </div>
-                    <div class="space-y-2">
-                      ${(tc.obligationIds || []).map(oid => {
-                        const ob = DATA.obligations[oid]; if (!ob) return '';
-                        const isObFocus = state.focusObligationId === oid;
-                        const reqSubs = (tc.requiredSubChecks || []).filter(sc => sc.obligationId === oid);
-                        const runSubs = res.stale ? [] : (res.subChecks || []).filter(sc => sc.obligationId === oid || reqSubs.some(r => r.id === sc.id));
-                        return `
-                          <div data-ob-anchor="${esc(oid)}" class="p-2.5 rounded border ${isObFocus ? 'border-[var(--primary)] ring-1' : 'border-[var(--card-border)]'} space-y-1.5">
-                            <div class="flex flex-wrap items-center justify-between gap-1.5">
-                              <span class="font-bold"><span class="font-mono px-1.5 py-0.5 rounded border border-[var(--primary)] mr-1">#${esc(ob.id)}</span>${esc(ob.title)}</span>
-                              <div class="flex flex-wrap items-center gap-1">
-                                ${ob.question ? `<button data-open-q="${esc(ob.question)}" class="px-1.5 py-0.5 rounded border border-[var(--warning)] font-mono text-[var(--warning)]">${esc(ob.question)} ↗</button>` : ''}
-                                ${ob.clauseIds.map(cid => `<button data-jump-epic="${esc(DATA.clauses[cid].section)}" data-jump-clause="${esc(cid)}" class="px-1.5 py-0.5 rounded border border-[var(--card-border)] hover:border-[var(--primary)] font-mono">${esc(cid)} ↗</button>`).join('')}
-                              </div>
-                            </div>
-                            <div><b>Kỳ vọng nghĩa vụ:</b> <span class="text-[var(--muted-foreground)]">${esc(ob.expected)}</span></div>
-                            <div class="space-y-1">
-                              ${reqSubs.map(rsc => {
-                                const actualSc = runSubs.find(x => x.id === rsc.id);
-                                return `
-                                  <div class="p-2 rounded border border-[var(--card-border)] flex flex-wrap items-start justify-between gap-2">
-                                    <div class="flex-1 min-w-0">
-                                      <div><span class="font-mono font-semibold">${esc(rsc.id)}</span> — ${esc(rsc.target)}</div>
-                                      ${rsc.proof ? `<div class="mt-1 break-words"><b>Cần kiểm</b> · ${esc(rsc.proof.layers.join(' + '))} ${esc(rsc.proof.screen||'')}${rsc.proof.inputs?' · Mẫu '+esc(JSON.stringify(rsc.proof.inputs)):''}${rsc.proof.expected?' · Kỳ vọng '+esc(JSON.stringify(rsc.proof.expected)):''}</div>` : ''}
-                                      ${actualSc?.actual ? `<div class="mt-1 break-words"><b>Đã quan sát</b> · ${esc(actualSc.actual.layers.join(' + '))} · ${esc(actualSc.actual.data)} ${esc(actualSc.actual.screen||'')}</div>` : ''}
-                                      <div class="text-[var(--muted-foreground)] mt-1">${actualSc ? `<div><span class="font-medium">Bằng chứng ${esc(res.runId)} · ${esc(actualSc.fromCheck||actualSc.id)}</span>${fmtRichText(actualSc.note)}</div>` : res.stale?'Thiết kế cũ · xem lịch sử, chưa đối chiếu theo nghĩa vụ hiện tại.':'Chưa có bằng chứng riêng.'}</div>
-                                    </div>
-                                    ${actualSc ? verdictPill(actualSc.verdict, true) : `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--muted-foreground)]">Chưa đối chiếu</span>`}
-                                  </div>
-                                `;
-                              }).join('')}
-                            </div>
-                          </div>
-                        `;
+                    <div class="tc-zone-body">
+                      ${tc.testSurface ? `<div class="tc-field" style="border-left:4px solid #38bdf8">
+                      <div class="tc-eyebrow tc-eyebrow-blue">${esc(tc.testSurface)} · Mục tiêu</div>
+                      <p>${fmtInlineWithVars(tc.objective)}</p>
+                      <p><b>Rủi ro</b> · ${fmtInlineWithVars(tc.riskDetected)}</p>
+                      <p><b>Phạm vi</b> · ${esc(tc.boundary.entry)} → ${esc(tc.boundary.exit)}</p>
+                      <p>${esc(tc.boundary.inScope.join(' · '))}</p>
+                      ${tc.boundary.outOfScope.map(x=>`<p>Ngoài phạm vi · ${esc(x.behavior)} → ${esc(x.owner)}</p>`).join('')}
+                      ${(tc.boundary.open||[]).map(x=>`<p class="font-bold" style="color:var(--warning)">Chưa đủ coverage · ${esc(x)}</p>`).join('')}
+                      ${tc.migration ? `<p><b>Thay đổi ${esc(tc.migration.kind)}</b> · ${esc(tc.migration.reason)}</p>` : ''}
+                      </div>` : ''}
+                      <div class="tc-field tc-field-scenario">
+                        <div class="tc-eyebrow tc-eyebrow-blue"><span>1. Tình huống kiểm thử (Scenario)</span></div>
+                        <p class="text-sm font-medium leading-relaxed">${fmtInlineWithVars(tc.scenario)}</p>
+                      </div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="tc-field">
+                          <div class="tc-eyebrow tc-eyebrow-blue"><span>2. Điều kiện &amp; Dữ liệu đầu vào (Preconditions / Setup)</span></div>
+                          <div class="text-[var(--foreground)]">${fmtSetup(tc.setupShort)}</div>
+                        </div>
+                        <div class="tc-field">
+                          <div class="tc-eyebrow tc-eyebrow-blue"><span>3. Các bước thao tác (Test Steps)</span></div>
+                          <div class="text-[var(--foreground)]">${fmtSteps(tc.actionShort)}</div>
+                        </div>
+                      </div>
+
+                      <div class="tc-field tc-field-expected">
+                        <div class="tc-eyebrow tc-eyebrow-green">
+                          <span>4. ${tc.pending ? 'Kết quả kỳ vọng gốc · Còn điểm chờ BA chốt' : 'Kết quả kỳ vọng (Expected Result)'}</span>
+                          <span class="font-mono font-normal text-[var(--muted-foreground)]">${uniqueExpected.length} tiêu chí</span>
+                        </div>
+                        <ul class="space-y-1.5 text-sm">${uniqueExpected.map(pt => `<li class="flex items-start gap-2"><span style="color:var(--success);font-weight:700">✓</span><span>${fmtInlineWithVars(pt)}</span></li>`).join('')}</ul>
+                      </div>
+
+                      ${tc.pending && !groups.length ? '<div class="text-xs" style="color:var(--warning)">⚠ Chờ xác nhận · chưa khai báo phương án cho ca này.</div>' : ''}
+                      ${groups.map(qid => {
+                        const q = DATA.openQuestions.find(q => q.id === qid);
+                        return `<fieldset class="p-3.5 rounded-lg border border-[var(--warning)] space-y-2 text-xs bg-[var(--background)]">
+                         <legend class="font-bold px-1" style="color:var(--warning)">⚖ Các phương án hợp lệ chờ chốt · ${esc(qid)}</legend>
+                         <div class="flex justify-between gap-2"><b>${esc(q?.title||qid)}</b><button data-open-q="${esc(qid)}" class="px-2 py-1 rounded border border-[var(--card-border)] hover:border-[var(--primary)]">Mở trong Phiếu BA ↗</button></div>
+                         ${options.filter(b => (b.questionId||tc.questions?.[0])===qid).map(b => {
+                            const picked = qDec[qid]?.choice===b.id;
+                            return `<label class="block p-2.5 rounded border ${picked?'border-[var(--primary)]':'border-[var(--card-border)]'} cursor-pointer space-y-1">
+                            <input type="radio" name="tc-ba-${esc(tid)}-${esc(qid)}" data-ba-q="${esc(qid)}" value="${esc(b.id)}" ${picked?'checked':''}> <b>${esc(b.id)}</b> · ${esc(b.label)}
+                            ${b.devObserved?' <b>Đã quan sát trên môi trường thử</b>':''}
+                            <div><b>Kỳ vọng nếu chọn · ${esc(tid)}</b> — ${esc(b.lockedExpected||'Chưa khai báo thay đổi riêng cho ca này.')}</div>
+                            ${b.newTcGap?`<div style="color:var(--warning)">Cần bổ sung · ${esc(b.newTcGap)}</div>`:''}
+                            </label>`;
+                         }).join('')}
+                        </fieldset>`;
                       }).join('')}
-                    </div>
-                  </div>
 
-                  <!-- 2-WAY CLAUSE TRACEABILITY -->
-                  <div class="p-3.5 rounded-lg border border-[var(--card-border)] space-y-2.5 text-xs">
-                    <div class="font-bold uppercase tracking-wide">📌 Căn cứ mệnh đề EPIC (truy vết 2 chiều · neo ID &amp; SHA-256)</div>
-                    <div class="space-y-1.5">
-                      <div class="font-semibold">Mệnh đề kiểm trực tiếp (${dirClauses.length}):</div>
-                      ${dirClauses.map(cid => {
-                        const cl = DATA.clauses[cid]; if (!cl) return '';
-                        return `<div class="p-2 rounded border border-[var(--primary)] space-y-1"><div class="flex flex-wrap items-center justify-between gap-1.5"><button data-jump-epic="${cl.section}" data-jump-clause="${cid}" class="font-mono font-bold hover:underline">${esc(cid)} · #${esc(cl.contentSha256.slice(0,8))} ↗</button><span class="text-[var(--muted-foreground)] font-mono">${esc(cl.section)} ${esc(cl.lineRef)}</span></div><div class="text-[var(--muted-foreground)] leading-snug">${esc(cl.text)}</div></div>`;
-                      }).join('') || '<span class="text-[var(--muted-foreground)]">—</span>'}
-                    </div>
-                    ${ctxClauses.length ? `
-                      <details class="rounded border border-[var(--card-border)] p-2">
-                        <summary class="cursor-pointer font-semibold text-[var(--muted-foreground)]">Mệnh đề ngữ cảnh nền (${ctxClauses.length})</summary>
-                        <div class="mt-1.5 space-y-1.5">
-                          ${ctxClauses.map(cid => {
-                            const cl = DATA.clauses[cid]; if (!cl) return '';
-                            return `<div class="p-2 rounded border border-dashed border-[var(--card-border)] space-y-0.5"><div class="flex items-center justify-between gap-1.5"><button data-jump-epic="${cl.section}" data-jump-clause="${cid}" class="font-mono font-semibold hover:underline">${esc(cid)} · #${esc(cl.contentSha256.slice(0,8))} ↗</button><span class="text-[var(--muted-foreground)] font-mono">${esc(cl.section)} ${esc(cl.lineRef)}</span></div><div class="text-[var(--muted-foreground)]">${esc(cl.text.slice(0, 220))}${cl.text.length>220?'…':''}</div></div>`;
+                      <div class="tc-field tc-field-hardfail">
+                        <div class="tc-eyebrow tc-eyebrow-red"><span>5. Điều kiện cấm tuyệt đối (Must Not / Hard FAIL)</span></div>
+                        <div class="text-sm font-medium">${fmtInlineWithVars(tc.mustNot)}</div>
+                      </div>
+
+                      <div class="tc-field">
+                        <div class="tc-eyebrow tc-eyebrow-blue">
+                          <span>6. Danh sách mục cần kiểm &amp; phép kiểm bắt buộc (Required Checks)</span>
+                          <span class="font-mono font-normal text-[var(--muted-foreground)]">${(tc.obligationIds||[]).length} mục cần kiểm · ${(tc.requiredSubChecks||[]).length} phép kiểm</span>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                          ${(tc.obligationIds || []).map(oid => {
+                            const ob = DATA.obligations[oid]; if (!ob) return '';
+                            const isObFocus = state.focusObligationId === oid;
+                            const reqSubs = (tc.requiredSubChecks || []).filter(sc => sc.obligationId === oid);
+                            return `
+                              <div data-ob-anchor="${esc(oid)}" class="p-2.5 rounded-lg border bg-[var(--card)] ${isObFocus ? 'border-[var(--primary)] ring-1' : 'border-[var(--card-border)]'} space-y-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-1.5">
+                                  <span class="font-bold"><span class="font-mono px-1.5 py-0.5 rounded border border-[var(--primary)] mr-1">#${esc(ob.id)}</span>${esc(ob.title)}</span>
+                                  <div class="flex flex-wrap items-center gap-1">
+                                    ${ob.question ? `<button data-open-q="${esc(ob.question)}" class="px-1.5 py-0.5 rounded border border-[var(--warning)] font-mono text-[var(--warning)]">${esc(ob.question)} ↗</button>` : ''}
+                                    ${ob.clauseIds.map(cid => `<button data-jump-epic="${esc(DATA.clauses[cid].section)}" data-jump-clause="${esc(cid)}" title="${esc(clauseFullHeading(cid) + ' · ' + clauseLocationText(cid))}" class="px-1.5 py-0.5 rounded border border-[var(--card-border)] hover:border-[var(--primary)] font-mono">📖 ${esc(clauseBadgeText(cid))} ↗</button>`).join('')}
+                                  </div>
+                                </div>
+                                <div class="text-[var(--muted-foreground)]"><b class="text-[var(--foreground)]">Yêu cầu phải đạt:</b> ${fmtInlineWithVars(ob.expected)}</div>
+                                <div class="space-y-1">
+                                  ${reqSubs.map(rsc => `
+                                    <div class="px-2.5 py-1.5 rounded border border-[var(--card-border)] bg-[var(--background)] flex flex-wrap items-center justify-between gap-2">
+                                      <div class="min-w-0 flex-1">
+                                        <span class="font-mono font-bold text-[var(--foreground)]">${esc(rsc.id)}</span>
+                                        <span class="text-[var(--muted-foreground)]"> — ${fmtInlineWithVars(rsc.target)}</span>
+                                        ${sampleReview(tc, rsc)}
+                                        ${rsc.minEvidence ? `<p><b>${rsc.expected?'Kỳ vọng riêng':'Kế thừa '+esc(oid)}</b> · ${fmtInlineWithVars(rsc.expected||ob.expected)}</p>
+                                        <p><b>Quan sát</b> · ${fmtInlineWithVars(rsc.minEvidence.observe)}</p>
+                                        <p><b>Đủ khi</b> · ${fmtInlineWithVars(rsc.minEvidence.sufficientWhen)}</p>
+                                        ${rsc.minEvidence.ifUnavailable?`<p>Thiếu nguồn · ${esc(rsc.minEvidence.ifUnavailable)}</p>`:''}
+                                        ${tc.migration?`<p>Mã cũ · ${esc(tc.migration.fromChecks[rsc.id].join(', '))}</p>`:''}`:''}
+                                      </div>
+                                      <div class="flex flex-wrap items-center gap-1 shrink-0">
+                                        ${rsc.proof?.layers ? `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--foreground)]">${esc(rsc.proof.layers.join(' + '))}</span>` : ''}
+                                        ${renderProofRuleBadge(rsc.proof)}
+                                      </div>
+                                    </div>
+                                  `).join('')}
+                                </div>
+                              </div>
+                            `;
                           }).join('')}
                         </div>
-                      </details>
-                    ` : ''}
-                  </div>
-
-                  <!-- ACTIVE / LATEST RUN -->
-                  <div class="p-3.5 rounded-lg border border-[var(--primary)] space-y-2.5 text-xs">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
-                      <div class="flex flex-wrap items-center gap-2"><span class="font-bold uppercase tracking-wide">${isSnapshotModeActive() ? `Kết quả tại đợt ${esc(state.runFilter)}` : (state.excludeReaudit ? 'Kết quả chạy CRM thật mới nhất' : 'Kết quả ghi nhận mới nhất')}</span>${verdictPill(res.verdict, true, res)}<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono">${esc(res.runId || '—')}</span><span class="font-mono text-[var(--muted-foreground)]">${esc(fmtTime(res.executedAt))}</span></div>
-                      <div class="flex flex-wrap items-center gap-1.5">${changeKindBadge(res)}${info.requiresRetest?'<b>Cần kiểm lại · thiết kế đổi</b>':''}<span class="px-2 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--muted-foreground)]">Chạy thật: ${info.liveRunCount}x${info.reauditCount ? ` · Rà log: ${info.reauditCount}x` : ''}</span></div>
-                    </div>
-                    ${renderRunEvidenceBody(res)}
-                  </div>
-
-                  <!-- PREVIOUS RUNS -->
-                  ${prevRuns.length > 0 ? `
-                    <details class="rounded-lg border border-[var(--card-border)] overflow-hidden" ${shown.length === 1 ? 'open' : ''}>
-                      <summary class="px-3.5 py-2.5 cursor-pointer flex flex-wrap items-center justify-between gap-2 text-xs font-bold select-none">
-                        <span>🕒 Lịch sử các đợt trước (${prevRuns.length} đợt cũ)</span>
-                        <span class="flex flex-wrap items-center gap-1 font-normal">${prevRuns.map(old => `<span class="inline-flex items-center gap-1">${verdictPill(old.verdict, true, old)}<span class="font-mono text-[var(--muted-foreground)]">#${old.attemptNo} (${old.runSourceKind === 'EVIDENCE_REAUDIT' ? 'rà log' : 'chạy thật'})</span></span>`).join('<span class="text-[var(--muted-foreground)]">·</span>')}</span>
-                      </summary>
-                      <div class="p-3 pt-2 space-y-2.5 border-t border-[var(--card-border)]">
-                        ${prevRuns.map(old => `<div class="p-3 rounded-lg border border-[var(--card-border)] space-y-2 text-xs"><div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)]"><div class="flex flex-wrap items-center gap-2"><span class="font-mono font-bold">Đợt #${old.attemptNo}</span>${verdictPill(old.verdict, true, old)}<span class="font-mono">${esc(old.runId)}</span><span class="font-mono text-[var(--muted-foreground)]">${esc(fmtTime(old.executedAt))}</span></div>${changeKindBadge(old)}</div>${renderRunEvidenceBody(old)}</div>`).join('')}
                       </div>
-                    </details>
-                  ` : `<div class="px-3.5 py-2 rounded-lg border border-[var(--card-border)] text-xs text-[var(--muted-foreground)]">🕒 <b>Lịch sử trước đó:</b> Chỉ có 1 bản ghi trong chế độ đang xem (<span class="font-mono">${esc(res.runId || '—')}</span>).</div>`}
+                    </div>
+                  </section>
+
+                  <!-- PHẦN 2: KẾT QUẢ THỰC THI & BẰNG CHỨNG -->
+                  <section class="tc-zone tc-zone-result" data-tone="${resTone}">
+                    <div class="tc-zone-hd">
+                      <span>🧪 PHẦN 2 · KẾT QUẢ THỰC THI (TEST EXECUTION RESULT · ${esc(displayRun.runId || 'CHƯA CHẠY')})</span>
+                      <div class="flex flex-wrap items-center gap-1.5" style="text-transform:none;letter-spacing:0">
+                        ${verdictPill(displayRun.verdict, true, displayRun)}
+                        <span class="font-mono font-normal">${esc(fmtTime(displayRun.executedAt))}</span>
+                      </div>
+                    </div>
+                    <div class="tc-zone-body">
+                      ${isFallbackPrev ? `<div class="stale-banner"><b>⚠ Thiết kế ca vừa được cập nhật (chưa chạy lại trên thiết kế mới):</b> Dưới đây là kết quả gần nhất từ đợt <code>${esc(displayRun.runId)}</code> để đối chiếu. Cần chạy lại để xác nhận theo luật kiểm mới.</div>` : ''}
+                      ${(displayRun.warnings || []).map(w => `<div class="stale-banner">⚠ ${esc(w)}</div>`).join('')}
+
+                      <div class="res-meta-grid">
+                        <div class="res-meta-cell"><span class="lbl">Đợt chạy (Run ID)</span><span class="font-mono font-bold">${esc(displayRun.runId || 'Chưa có lượt chạy')}</span></div>
+                        <div class="res-meta-cell"><span class="lbl">Loại &amp; Thời điểm</span><span class="font-mono">${esc(displayRun.runSourceKind || '—')} · ${esc(fmtTime(displayRun.executedAt))}</span></div>
+                        <div class="res-meta-cell"><span class="lbl">Môi trường</span><span>${esc(displayRun.envLabel || '—')}</span></div>
+                        <div class="res-meta-cell"><span class="lbl">Số lần chạy</span><span class="font-mono">Chạy thật: ${info.liveRunCount}x${info.reauditCount ? ` · Rà log: ${info.reauditCount}x` : ''}</span></div>
+                        ${displayRun.selectedData ? `<div class="res-meta-cell"><span class="lbl">Dữ liệu thực tế đã dùng</span><span class="text-[var(--muted-foreground)]">${esc(displayRun.selectedData)}</span></div>` : ''}
+                        ${displayRun.bugRef ? `<div class="res-meta-cell"><span class="lbl">Mã Bug</span><span class="font-mono font-bold" style="color:var(--error)">${esc(displayRun.bugRef)}</span></div>` : ''}
+                      </div>
+
+                      <div class="space-y-2.5 text-xs">
+                        <div class="tc-eyebrow">
+                          <span>Đối chiếu kết quả từng phép kiểm (${resultList.length} sub-checks)</span>
+                          <span class="font-mono font-normal">Kỳ vọng ↔ Thực tế quan sát</span>
+                        </div>
+                        ${resultList.map(s => {
+                          const ob = DATA.obligations[s.obligationId];
+                          const old = displayRun.originalChecks?.find(x => x.id === s.id);
+                          const reqDef = (tc.requiredSubChecks || []).find(x => x.id === s.id);
+                          const refs = old?.lines || Object.fromEntries((ob?.clauseIds || []).map(k => [k, DATA.clauses[k]?.text]));
+                          const expected = old?.expected || s.expected || ob?.expected || 'Xem hồ sơ gốc';
+                          const a = s.actual;
+                          const v = s.verdict || 'NOT_RUN';
+                          const why = s.reason || s.reviewReason || (displayRun.runId ? 'Lượt cũ chưa tách lý do. Đọc ghi chú và kiểm lại bằng chứng.' : 'Chưa có kết quả để đối chiếu.');
+                          const next = s.nextStep || s.blocker || (ob?.pending ? 'Chốt ' + ob.question + ' trước khi kết luận.' : 'Thu thập bằng chứng ' + ((reqDef?.proof?.layers || s.proof?.layers || []).join(' + ') || 'theo yêu cầu') + ' của ca.');
+                          return `
+                            <div class="sc-card" data-v="${esc(v)}">
+                              <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                                  <span class="font-mono font-bold text-sm text-[var(--foreground)]">${esc(s.id)}</span>
+                                  ${s.obligationId ? `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono text-[var(--muted-foreground)]">#${esc(s.obligationId)}</span>` : ''}
+                                  <span class="text-[var(--muted-foreground)]">· ${esc(s.target)}</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                                  ${a?.layers ? `<span class="px-1.5 py-0.5 rounded border border-[var(--card-border)] font-mono">${esc(a.layers.join(' + '))}</span>` : ''}
+                                  ${verdictPill(v, true, displayRun)}
+                                  ${verificationBadge(s)}
+                                </div>
+                              </div>
+
+                              <div class="sc-compare">
+                                <div class="sc-pane sc-pane-exp">
+                                  <div class="tc-eyebrow tc-eyebrow-blue"><span>Kỳ vọng (Expected)</span></div>
+                                  <div class="text-[var(--foreground)] leading-relaxed">${fmtInlineWithVars(expected)}</div>
+                                  ${(s.comparison || []).length ? `<div class="mt-2 pt-2 border-t border-[var(--card-border)] space-y-1">${s.comparison.map(x => `<div class="font-mono"><b>${esc(x.key)}</b>: kỳ vọng <code>${esc(String(x.expected))}</code> · đo <code>${esc(String(x.observed))}</code> · <b style="color:${x.matches ? 'var(--success)' : 'var(--error)'}">${x.matches ? 'Khớp' : 'Khác'}</b></div>`).join('')}</div>` : ''}
+                                </div>
+
+                                <div class="sc-pane sc-pane-act">
+                                  <div class="tc-eyebrow tc-eyebrow-green"><span>Thực tế quan sát (Actual Observed)</span></div>
+                                  ${a ? `
+                                    <div class="space-y-1.5">
+                                      ${a.screen ? `<div><b class="text-[var(--muted-foreground)]">Màn hình:</b> <code class="fmt-code">${esc(a.screen)}</code></div>` : ''}
+                                      ${a.data ? `<div><b class="text-[var(--muted-foreground)]">Dữ liệu:</b> <span>${esc(a.data)}</span></div>` : ''}
+                                      ${a.steps ? `<div><b class="text-[var(--muted-foreground)]">Thao tác:</b> <span class="text-[var(--muted-foreground)]">${esc(a.steps)}</span></div>` : ''}
+                                      <div class="p-2 rounded border border-[var(--card-border)] bg-[var(--background)] text-[var(--foreground)] font-medium leading-relaxed">${esc(a.observed)}</div>
+                                      ${Object.entries(a.byLayer || {}).map(([k, x]) => `<div class="px-2 py-1 rounded border border-[var(--card-border)]"><b class="font-mono">${esc(k)}:</b> ${esc(x)}</div>`).join('')}
+                                      ${renderKvChips(a.inputs, 'Đầu vào (Inputs)')}
+                                      ${renderKvChips(a.outputs, 'Đầu ra đo được (Outputs)')}
+                                    </div>
+                                  ` : fmtRichText(s.note || 'Chưa có quan sát thực tế.')}
+                                  ${s.drift ? `<div class="mt-2 p-2 rounded border border-[var(--warning)]" style="color:var(--warning)">⚑ <b>DRIFT:</b> ${esc(s.drift.expected)} ↔ ${esc(s.drift.observed)}</div>` : ''}
+                                </div>
+                              </div>
+
+                              <div class="sc-footer">
+                                <div><b class="text-[var(--muted-foreground)]">💡 Lý do kết luận:</b> <span>${esc(why)}</span></div>
+                                <div><b class="text-[var(--muted-foreground)]">👉 Bước tiếp theo:</b> <span>${esc(next)}</span></div>
+                              </div>
+
+                              <div class="space-y-1.5 text-[var(--muted-foreground)]">
+                                <details class="rounded-md border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
+                                  <summary class="px-2.5 py-1.5 cursor-pointer hover:text-[var(--foreground)] flex flex-wrap items-center justify-between gap-2 select-none">
+                                    <span>📖 <b class="text-[var(--foreground)]">Yêu cầu gốc trong Spec làm căn cứ chấm:</b> <span class="font-mono text-[var(--foreground)]">${esc(Object.keys(refs).map(clauseBadgeText).join(', ') || '—')}</span></span>
+                                    <span class="text-[11px]">Bấm xem trích dẫn ▾</span>
+                                  </summary>
+                                  <div class="p-2.5 pt-2 border-t border-[var(--card-border)] space-y-2 bg-[var(--background)]">
+                                    ${Object.entries(refs).map(([k, x]) => {
+                                      const sec = DATA.clauses[k]?.section || CLAUSE_META[k]?.secCode || '';
+                                      return `<div class="p-2 rounded border border-[var(--card-border)] bg-[var(--card)] space-y-1">
+                                        <div class="flex flex-wrap items-center justify-between gap-2">
+                                          <span class="font-semibold text-[var(--foreground)]">${esc(clauseFullHeading(k))}</span>
+                                          <div class="flex items-center gap-2 shrink-0">
+                                            <span class="font-mono text-[11px] text-[var(--muted-foreground)]">${esc(clauseLocationText(k))}</span>
+                                            ${sec ? `<button data-jump-epic="${esc(sec)}" data-jump-clause="${esc(k)}" class="px-1.5 py-0.5 rounded border border-[var(--card-border)] hover:border-[var(--primary)] text-[11px] text-[var(--foreground)]">Mở trong EPIC ↗</button>` : ''}
+                                          </div>
+                                        </div>
+                                        <div class="text-[var(--muted-foreground)] leading-relaxed">${fmtSpecQuote(x)}</div>
+                                      </div>`;
+                                    }).join('')}
+                                  </div>
+                                </details>
+                                ${s.evidence ? `
+                                  <details class="rounded-md border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
+                                    <summary class="px-2.5 py-1.5 cursor-pointer hover:text-[var(--foreground)] flex flex-wrap items-center justify-between gap-2 select-none">
+                                      <span>📎 <b class="text-[var(--foreground)]">Tệp bằng chứng kỹ thuật:</b> <code class="fmt-code">${esc(s.verification?.locator || s.locator || a?.locator || s.evidence)}</code></span>
+                                      <span class="text-[11px]">Bấm xem chi tiết ▾</span>
+                                    </summary>
+                                    <div class="p-2.5 border-t border-[var(--card-border)] bg-[var(--background)] font-mono text-[11.5px] space-y-0.5">
+                                      <div><span class="text-[var(--muted-foreground)]">File:</span> ${esc(s.evidence)}</div>
+                                      <div><span class="text-[var(--muted-foreground)]">SHA-256:</span> ${esc(s.evidenceHash || '—')}</div>
+                                      ${(s.verification?.locator || s.locator || a?.locator) ? `<div><span class="text-[var(--muted-foreground)]">Locator:</span> ${esc(s.verification?.locator || s.locator || a?.locator)}</div>` : ''}
+                                      ${s.image?.name ? `<div><span class="text-[var(--muted-foreground)]">Image:</span> ${esc(s.image.name)}</div>` : ''}
+                                    </div>
+                                  </details>
+                                ` : ''}
+                              </div>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+
+                      ${uniqueEv.length ? `<div class="text-xs text-[var(--muted-foreground)]"><b>Tệp bằng chứng của đợt:</b> ${uniqueEv.map(e => `<code class="fmt-code">${esc(e)}</code>`).join(' ')}</div>` : ''}
+                      ${(displayRun.screenshots || []).length ? `
+                        <div class="space-y-1.5">
+                          <div class="tc-eyebrow"><span>📸 Ảnh chụp bằng chứng (${displayRun.screenshots.length})</span></div>
+                          <div class="flex flex-wrap gap-2">${displayRun.screenshots.map(s => `<button data-open-shot="${esc(s)}" class="group rounded border border-[var(--card-border)] hover:border-[var(--primary)] overflow-hidden text-left"><img src="${IMG_BASE}${esc(s)}" alt="${esc(s)}" class="w-36 h-20 object-cover block"/><span class="block px-1.5 py-0.5 font-mono text-xs text-[var(--muted-foreground)] truncate max-w-[144px]">${esc(s)}</span></button>`).join('')}</div>
+                        </div>
+                      ` : ''}
+                    </div>
+                  </section>
+
+                  <!-- PHẦN 3: TRUY VẾT SPEC & LỊCH SỬ -->
+                  <section class="tc-zone tc-zone-trace">
+                    <div class="tc-zone-hd" style="background:var(--background);color:var(--muted-foreground)">
+                      <span>🔗 PHẦN 3 · TRUY VẾT TÀI LIỆU SPEC &amp; LỊCH SỬ ĐỢT CHẠY</span>
+                      <span class="font-mono font-normal">${dirClauses.length} đoạn kiểm trực tiếp · ${ctxClauses.length} đoạn ngữ cảnh · ${prevRuns.length} đợt cũ</span>
+                    </div>
+                    <div class="tc-zone-body text-xs">
+                      <details class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] overflow-hidden">
+                        <summary class="px-3 py-2 cursor-pointer font-bold select-none flex items-center justify-between gap-2">
+                          <span>📖 Yêu cầu trong Spec liên quan tới ca kiểm (${dirClauses.length} trực tiếp${ctxClauses.length ? ` · ${ctxClauses.length} ngữ cảnh` : ''})</span>
+                          <span class="font-normal text-[var(--muted-foreground)]">Bấm để mở ▾</span>
+                        </summary>
+                        <div class="p-3 pt-2 border-t border-[var(--card-border)] space-y-2">
+                          <div class="font-semibold">Đoạn Spec được kiểm trực tiếp (${dirClauses.length}):</div>
+                          ${dirClauses.map(cid => {
+                            const cl = DATA.clauses[cid]; if (!cl) return '';
+                            return `<div class="p-2.5 rounded border border-[var(--primary)] bg-[var(--card)] space-y-1"><div class="flex flex-wrap items-center justify-between gap-1.5"><button data-jump-epic="${cl.section}" data-jump-clause="${cid}" class="font-semibold text-[var(--foreground)] hover:underline text-left">📖 ${esc(clauseFullHeading(cid))} ↗</button><span class="text-[var(--muted-foreground)] font-mono">${esc(clauseLocationText(cid))} · #${esc(cl.contentSha256.slice(0,8))}</span></div><div class="text-[var(--muted-foreground)] leading-relaxed">${fmtSpecQuote(cl.text)}</div></div>`;
+                          }).join('') || '<span class="text-[var(--muted-foreground)]">—</span>'}
+                          ${ctxClauses.length ? `
+                            <div class="font-semibold pt-2 text-[var(--muted-foreground)]">Đoạn Spec ngữ cảnh liên quan (${ctxClauses.length}):</div>
+                            ${ctxClauses.map(cid => {
+                              const cl = DATA.clauses[cid]; if (!cl) return '';
+                              return `<div class="p-2.5 rounded border border-dashed border-[var(--card-border)] bg-[var(--card)] space-y-1"><div class="flex flex-wrap items-center justify-between gap-1.5"><button data-jump-epic="${cl.section}" data-jump-clause="${cid}" class="font-semibold text-[var(--foreground)] hover:underline text-left">📖 ${esc(clauseFullHeading(cid))} ↗</button><span class="text-[var(--muted-foreground)] font-mono">${esc(clauseLocationText(cid))} · #${esc(cl.contentSha256.slice(0,8))}</span></div><div class="text-[var(--muted-foreground)] leading-relaxed">${fmtSpecQuote(cl.text.slice(0, 260) + (cl.text.length > 260 ? '…' : ''))}</div></div>`;
+                            }).join('')}
+                          ` : ''}
+                        </div>
+                      </details>
+
+                      ${prevRuns.length > 0 ? `
+                        <details class="rounded-lg border border-[var(--card-border)] bg-[var(--background)] overflow-hidden">
+                          <summary class="px-3 py-2 cursor-pointer flex flex-wrap items-center justify-between gap-2 font-bold select-none">
+                            <span>🕒 Lịch sử các đợt trước (${prevRuns.length} đợt cũ)</span>
+                            <span class="flex flex-wrap items-center gap-1 font-normal">${prevRuns.map(old => `<span class="inline-flex items-center gap-1">${verdictPill(old.verdict, true, old)}<span class="font-mono text-[var(--muted-foreground)]">#${old.attemptNo} (${old.runSourceKind === 'EVIDENCE_REAUDIT' ? 'rà log' : 'chạy thật'})</span></span>`).join('<span class="text-[var(--muted-foreground)]">·</span>')}</span>
+                          </summary>
+                          <div class="p-3 pt-2 space-y-2.5 border-t border-[var(--card-border)]">
+                            ${prevRuns.map(old => `<div class="p-3 rounded-lg border border-[var(--card-border)] bg-[var(--card)] space-y-2 text-xs"><div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)]"><div class="flex flex-wrap items-center gap-2"><span class="font-mono font-bold">Đợt #${old.attemptNo}</span>${verdictPill(old.verdict, true, old)}<span class="font-mono">${esc(old.runId)}</span><span class="font-mono text-[var(--muted-foreground)]">${esc(fmtTime(old.executedAt))}</span></div>${changeKindBadge(old)}</div>${renderRunEvidenceBody(old)}</div>`).join('')}
+                          </div>
+                        </details>
+                      ` : `<div class="px-3 py-2 rounded-lg border border-[var(--card-border)] bg-[var(--background)] text-[var(--muted-foreground)]">🕒 <b>Lịch sử trước đó:</b> Chỉ có 1 bản ghi trong chế độ đang xem (<span class="font-mono">${esc(res.runId || '—')}</span>).</div>`}
+                    </div>
+                  </section>
 
                   <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
                     <span>Từ Model:</span>${modelChip(tc.model)}<span class="mx-1">·</span><span>Mục trực tiếp:</span>${(tc.directSections||[]).map(epicChip).join('')}
@@ -2528,6 +2993,11 @@ function paintMapping(hl){
       `;
       bindCommonNav();
       bindBaInputs(appEl, () => render());
+      appEl.querySelectorAll('[data-pilot]').forEach(btn=>btn.addEventListener('click',()=>{
+        const id=btn.dataset.pilot;
+        clearAllFilters();
+        openTcDetail(DATA.tcs[id].model,id);
+      }));
       appEl.querySelectorAll('[data-pick-tc]').forEach(b => b.addEventListener('click', () => openTcDetail(mid, b.getAttribute('data-pick-tc'))));
     }
 
@@ -2549,7 +3019,9 @@ function paintMapping(hl){
       }
     });
 
-    render();
+    const pilotFirst=DATA.audit?.pilotCases?.[0];
+    if(pilotFirst) openTcDetail(DATA.tcs[pilotFirst].model,pilotFirst);
+    else render();
     if(DATA.openNotes)openNotes(DATA.epicId);
   </script>
 </body>

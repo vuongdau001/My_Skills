@@ -91,7 +91,7 @@ def history(data, report):
         actual = [h for h in hist if h['runSourceKind']!='SIMULATION']
         latest = actual[-1] if actual and not actual[-1]['stale'] else None
         info[cid] = dict(runCount=len(hist), liveRunCount=len(live), reauditCount=audits,
-                         latest=latest, latestLiveOnly=live[-1] if live else None, requiresRetest=bool(actual and not latest),
+                         latest=latest, latestLiveOnly=live[-1] if live else None, requiresRetest=bool(actual and not latest and case.get('migration',{}).get('kind','S')=='S'),
                          previousRuns=[h for h in reversed(hist) if h is not latest], previousLiveRuns=list(reversed(live[:-1])),
                          transitionType=latest['transitionType'] if latest else 'INITIAL',
                          liveTransitionType=live[-1]['transitionType'] if live else 'INITIAL',
@@ -209,7 +209,12 @@ def bind(report):
                     sections=ds+cs,directSections=ds,contextSections=cs,directClauses=c['sources'],
                     contextClauses=ctx,obligationIds=oids,requiredSubChecks=c['checks'],
                     caseRevision=report['template']['schema'],caseSpecSha256=c['caseHash'],lineage='')
-                derived.append(dict(id=cid,name=c['title'],intent=c['title'],fromLogic=b['condition'],
+                analysis=report.get('audit',{}).get('sampleAnalysis',{}).get(cid)
+                if analysis:
+                    cases[cid]['sampleAnalysis']=analysis
+                if c.get('testSurface'):
+                    cases[cid].update({k:c[k] for k in ('testSurface','objective','riskDetected','boundary','migration') if k in c})
+                derived.append(dict(id=cid,name=c['title'],intent=c.get('scenario',c['title']),fromLogic=b['condition'],
                                     pending=pending,q=', '.join(qids)))
         models[mid] = dict(id=mid,title=m['title'],why=m['why'],kind=m['kind'],cluster='general',
                            var=m.get('variables',''),surfaceMapping=m.get('assumptions','Chưa xác nhận'),
@@ -236,51 +241,62 @@ def presentation(m, cases):
     kind = m['kind']
     name = kind.casefold()
     family = next((v for keys,v in [
-        (('trạng thái','state'),'state_flow'), (('thời gian','timeline'),'timeline'),
-        (('quan hệ','liên kết','entity'),'entity_tree'), (('biên','boundary'),'boundary_set'),
-        (('quyền','matrix','ma trận'),'matrix_2d'), (('checklist','kịch bản'),'set_cards')]
+        (('trạng thái','state','state machine'),'state_flow'),
+        (('thời gian','timeline','event timeline'),'timeline'),
+        (('quan hệ','liên kết','entity','data mapping'),'entity_tree'),
+        (('biên','boundary'),'boundary_set'),
+        (('quyền','matrix','ma trận'),'matrix_2d'),
+        (('checklist','kịch bản','scenario','set reconciliation','calculation oracle'),'set_cards')]
         if any(k in name for k in keys)), 'decision_table')
     style = m.get('presentation', {})
     if not isinstance(style,dict):
-        raise ValueError('Invalid presentation')
+        raise ValueError(f"Invalid presentation for {m['id']}: presentation must be an object")
     shape = style.get('type',family)
-    def require(ok):
+    def require(ok, detail='invalid configuration'):
         if not ok:
-            raise ValueError('Invalid presentation for '+m['id'])
+            raise ValueError(f"Invalid presentation for {m['id']}: {detail}")
     def strings(values):
         return isinstance(values,list) and all(isinstance(v,str) and v.strip() for v in values)
     category = m.get('category',kind)
     technique = m.get('technique',kind)
-    require(strings([category,technique,style.get('subtitle',kind)]))
+    require(strings([category,technique,style.get('subtitle',kind)]), 'category, technique, and subtitle must be non-empty strings')
     def links(ids):
         return [dict(id=t,label=t,mode='primary') for t in ids]
     cols=style.get('columns',['Nhánh','Điều kiện','Kỳ vọng'])
-    require(strings(cols) and len(cols)>=2)
+    require(strings(cols) and len(cols)>=2, 'columns must contain at least 2 non-empty strings')
     records=style.get('rows')
     if records is None:
         cols=['Nhánh','Điều kiện','Kỳ vọng']
         records=[dict(cells=[b['id'],b['condition'],' · '.join(dict.fromkeys(
             e for t in b['cases'] for e in cases[t]['expectedPoints'])) or 'Chưa có ca'],cases=b['cases']) for b in m['branches']]
-    require(isinstance(records,list) and (records or not m['branches']))
+    require(isinstance(records,list) and (records or not m['branches']), 'rows must be a non-empty list when branches exist')
     actual=set()
-    for r in records:
-        require(isinstance(r,dict) and strings(r.get('cells')) and len(r['cells'])==len(cols)
-                and strings(r.get('cases')) and set(r['cases'])<=set(m['cases']))
-        actual.update(r['cases'])
-    require(actual==set(m['cases']))
+    for idx, r in enumerate(records, 1):
+        require(isinstance(r,dict), f'row {idx} must be an object')
+        cells = r.get('cells')
+        require(strings(cells), f'row {idx} cells must be non-empty strings')
+        require(len(cells)==len(cols), f'row {idx} has {len(cells)} cells, expected {len(cols)} matching columns')
+        row_cases = r.get('cases')
+        require(strings(row_cases), f'row {idx} cases must be a list of case ID strings')
+        unknown = sorted(set(row_cases) - set(m['cases']))
+        require(not unknown, f'row {idx} references unknown case(s) {unknown}')
+        actual.update(row_cases)
+    missing = sorted(set(m['cases']) - actual)
+    require(not missing, f'rows miss model cases {missing}')
     rows=[(r['cells'], links(r['cases'])) for r in records]
     v=dict(type=shape,subtitle=style.get('subtitle',kind))
     if shape=='decision_table':
         v.update(columns=cols+['Test Case'],rows=[dict(cells=c,tcs=t) for c,t in rows])
     elif shape=='matrix_2d':
         v.update(rowHeader=cols[0],colHeaders=cols[1:],rows=[])
-        for r,(c,t) in zip(records,rows):
+        for idx, (r,(c,t)) in enumerate(zip(records,rows), 1):
             tones=r.get('tones',['neutral']*(len(c)-1))
-            require(strings(tones) and len(tones)==len(c)-1 and set(tones)<={'ok','err','warn','neutral'})
+            require(strings(tones) and len(tones)==len(c)-1 and set(tones)<={'ok','err','warn','neutral'},
+                    f'row {idx} tones must have {len(c)-1} values in ok/err/warn/neutral')
             v['rows'].append(dict(label=c[0],cells=[dict(badge=val,tone=tone,tcs=t if val!='—' else [])
                                                   for val,tone in zip(c[1:],tones)]))
     elif shape in ('timeline','state_flow','entity_tree'):
-        require(len(cols)>=3)
+        require(len(cols)>=3, f'shape {shape!r} requires at least 3 columns')
         if shape=='timeline':
             v['lanes']=[dict(t1=c[0],t2=c[1],t3=' · '.join(c[2:]),tcs=t) for c,t in rows]
         if shape=='state_flow':
@@ -293,8 +309,8 @@ def presentation(m, cases):
     elif shape=='set_cards':
         v['cards']=[dict(title=c[0],rule=' · '.join(c[1:]),tcs=t,status='warn' if not t else 'ok') for c,t in rows]
     else:
-        require(False)
-    return dict(category=category,technique=technique,checklist=name=='checklist',visual=v)
+        require(False, f'unsupported presentation type {shape!r}')
+    return dict(category=category,technique=technique,checklist=name.startswith('checklist'),visual=v)
 
 
 def render_payload(payload):

@@ -1,4 +1,4 @@
-# CRM Spec Kit 4.8.0
+# CRM Spec Kit 4.8.3
 
 ## Thiết kế và đối soát
 
@@ -64,3 +64,51 @@ Cho phép kiểm mới dùng Markdown hoặc TXT, bắt đầu mỗi phần bằ
 Không có lệnh tạo trong cửa sổ quan sát.
 ~~~
 
+## Chuẩn viết rõ nghĩa Test Model, Test Case và luật kiểm cấp phép kiểm
+
+### 1. Chuẩn phân loại và diễn đạt Test Model
+
+- **Nhãn kỹ thuật dùng tiếng Anh chuẩn ISTQB:**
+  - `category` chọn trong tập nhóm chuẩn tiếng Anh: `Business Rules`, `Access Control`, `State Transition`, `Data & Calculation`, `Concurrency & Timing`, `Data Relationship`, `User Scenario`, `Performance`, `Review Checklist` (không tạo nhóm trùng kiểu vừa `Quy tắc` vừa `Quy tắc nghiệp vụ`).
+  - `kind` nêu cấu trúc mô hình bằng tiếng Anh chuẩn (`Decision Table`, `Permission Matrix`, `Data Scope Matrix`, `State Machine`, `Boundary Analysis`, `Set Reconciliation`, `Calculation Oracle`, `Event Timeline`, `Entity Graph`, `Data Mapping`, `Use Case Scenario`, `Workload Matrix`, `Checklist`). Dùng `Checklist` để Review Hub tự tách bộ đếm `N mô hình + 1 checklist`.
+  - `technique` nêu tên kỹ thuật kiểm thử chuẩn tiếng Anh kèm trục kiểm chính (ví dụ `Equivalence Partitioning · Single & Multi-Code Matching`, `Decision Table · Role × Stage × Action`, `Independent Oracle + Metamorphic Testing`).
+- **Nội dung nghiệp vụ viết tiếng Việt trọn câu, tự giải thích:**
+  - `why` phải trả lời rõ hai ý bằng câu hoàn chỉnh: *(1) quy tắc/tình huống nghiệp vụ nào dễ sai* và *(2) phép kiểm sơ sài nào sẽ bỏ lọt lỗi*. Cấm viết cụm từ cụt hoặc ký hiệu mồ côi chưa định nghĩa (như `"Chỉ sửa B"`, `"Cho F1 về sau F2"`).
+  - `variables` ghi rõ dạng `[Các yếu tố đầu vào thay đổi (và yếu tố giữ cố định)] → [Hành vi / dữ liệu đầu ra phải kiểm chứng]`.
+  - `assumptions` ghi rõ đường dẫn màn hình/API thật và hành vi hiện tại trên môi trường thử, tách khỏi quy định của Spec.
+
+### 2. Chuẩn viết Test Case tự chứa và đồng nhất tên biến
+
+- **Đồng nhất 100% tên biến mẫu:** Mọi biến dữ liệu (`<User_Marketing>`, `<P_MatchAll>`, `<P_Shared>`, `<Filter_1>`, `<Code_NoMatch>`...) dùng trong `action`, `expected` và `checks[].target` phải trùng đúng tên đã khai báo trong `setup`. Cấm để sót ký hiệu cũ không tồn tại trong `setup` (như `A`, `B`, `ACD`, `PL-999`, `D,E`).
+- **Nhất quán hồ sơ thực thi (`execProfile`):** Nếu `setup` chỉ định một vai trò cụ thể (như `Marketing`, `FC`, `AMS`, `BOD`), `execProfile.account` phải là `specific_role` (không để `any_reader`).
+- **Đánh số bước và tách tiêu chí rõ ràng:** `action` ghi từng bước đánh số `1.`, `2.`, `3.` mỗi bước trên một dòng riêng. Trên ca `live_query` không ghi số tổng cứng vô căn cứ (trừ trường hợp tập rỗng xác nhận `0` có `set_relation: confirmed_empty`).
+
+### 3. Luật kiểm tùy chọn ở cấp phép kiểm (`proof.rule`)
+
+Để chặn `PASS` khi thiếu tham số bắt buộc, thiếu tập mã hoặc lệch công thức nhưng vẫn cho phép lưu nháp và ghi nhận các trạng thái khác `PASS` (`PENDING`, `BLOCKED`, `INSUFFICIENT_EVIDENCE`, `FAIL`, `NOT_RUN`), mỗi `checks[].proof` có thể khai báo thêm trường tùy chọn `rule`:
+
+- `required_matrix`: khai báo `dimensions` (và `exclude`, `groupBasis` tùy chọn). Khi chấm `PASS`, `actual.matrix` phải phủ đủ mọi tổ hợp tham số bắt buộc dù gộp dưới cùng một `check.id`.
+- `combinatorial`: tách riêng `recordPairs` (cặp thuộc tính bản ghi) và `activeFilterSets` (tập bộ lọc đang bật). Khi `domainStatus` là `open` hoặc `unknown`, không tính tỷ lệ `%` phủ giả và chặn `PASS` cho tới khi chốt quy tắc.
+- `formula_oracle`: chế độ `absolute` tự tính độc lập `openAmount` và `openEV` từ `actual.records` (khử trùng đa team theo mã bản ghi, loại `Cancel`/`Completed` hoặc `closedStates`); chế độ `delta_plus_absolute` đối chiếu cả mức chênh lệch biến đổi lẫn tổng tuyệt đối trước và sau để bắt sai lệch cộng hằng. Có thể khai báo thêm `openStates` và `closedStates` (hai danh sách khác rỗng, rời nhau) để dùng cho các Capability ngoài Pipeline (ví dụ `Project Code`, `Work Order`, `Customer`).
+- `set_relation`: chế độ `stale_response_guard` bắt buộc khai báo đủ tập mã và số lượng phân biệt của `f1Ids`/`f2Ids`, `renderedIds`, `summaryCount`; chế độ `confirmed_empty` xác nhận tập rỗng (`summaryCount == 0` là hợp lệ).
+
+### 4. Kỷ luật tầng bằng chứng, metadata câu hỏi và kiểm tra sớm (4.8.2)
+
+- **Trung thực tầng bằng chứng (`layers`):** thao tác đọc lại qua REST API là tầng `API`, không gắn `DB`. Chỉ gắn `DB` khi thực sự kiểm chứng truy vấn hoặc đối soát dữ liệu lưu độc lập (SQL/bảng/batch/transaction); chỉ gắn `INTEGRATION` tại ranh giới hệ thống ngoài, không dùng cho validation nội bộ CRM. Trong `run-3`, nếu phép kiểm tầng `DB` (`PASS`/`FAIL`) chỉ dẫn chứng `GET`/`POST`/`PUT`/`PATCH`/`DELETE /api/` hoặc `HTTP 2xx/4xx/5xx` mà thiếu đối soát dữ liệu lưu, hệ thống sẽ phát cảnh báo xác minh.
+- **Metadata câu hỏi `E16/C08`:** các dòng như `- **Người chốt:**`, `- **Phạm vi bị chặn:**`, `- **Mức ưu tiên:**`, `- **Trạng thái chốt:**`, `- **Hạn chốt:**` thuộc `questions[].sources` hoặc `lineReview` (`state: "decision"`), **không** gắn vào `obligations[].sources` (`QUESTION_META_IN_OBLIGATION`).
+- **Tách thuần mô hình `Checklist` và kiểm sớm `presentation`:** giữ các ca `PERFORMANCE` (`Workload Matrix`) và bảng quyết định `Migration` ở mô hình riêng thay vì gộp vào `Checklist` (`MIXED_CHECKLIST_MODEL`). Lỗi cấu trúc bảng `presentation` (lệch số ô so với `columns`, thiếu ca, sai `tones`) được kiểm ngay ở `prepare()` / `--format json` kèm số dòng cụ thể.
+- **Tự động rà biến `<Var_Name>` và vai trò:** `audit_design_checks` kiểm đồng nhất mọi biến `<Var_Name>` giữa `setup` và `action`/`mustNot`/`expected`/`checks[].target` (`UNDECLARED_CASE_VARIABLE`), bắt đủ vai trò CRM cụ thể dạng gạch dưới lẫn dấu cách trên `any_reader` (`ACCOUNT_PROFILE_MISMATCH`), và cảnh báo nhãn ngoài tập ISTQB chuẩn (`NON_STANDARD_MODEL_TAXONOMY`).
+
+### 5. Thu bằng chứng từ Runner (4.8.3)
+
+Khai báo `capturePolicy` ở gốc review-contract-1. Mỗi lượt mới dùng `run-3` và một tệp `<runId>.capture.json` riêng. Lượt lịch sử được xác minh bằng đúng ID và digest chuẩn của JSON. Chỉ ghi vào `legacy` những lượt đã đối soát trước khi bật quy tắc. Nếu digest thay đổi, dừng kiểm tra.
+
+```json
+{"capturePolicy":{"schema":"capture-1","directory":"spec/05-review/evidence","legacy":{}}}
+```
+
+- Dùng [module thu bằng chứng](scripts/kit_capture.py) từ bản cài. Lấy view JSON hiện hành. Gọi `new_capture`, `record` cho từng phép kiểm, `save_capture` để ghi một lần và `assemble` trên file đã chốt hash. Không nhận verdict hoặc expected từ Runner.
+- Chuẩn bị setup độc lập trước khi chạy. Thu role, phạm vi, ID fixture, trạng thái trước thao tác và điều kiện cần từ nguồn thực tế. `setup.required` và `setup.observed` phải khớp cả kiểu và giá trị. Mỗi quan sát cần `source`, `steps`, `observed`, `layers`, `inputs`, `outputs`. Tách từng tầng khi hai tầng có thể cho kết luận khác nhau.
+- Không đủ căn cứ thì ghi INSUFFICIENT_EVIDENCE. Chỉ chấm PASS hoặc FAIL khi có `proof.expected` độc lập và đúng đầu vào. Sai giá trị cần mã lỗi. UI sai cần ảnh chú thích đúng màn hình. DB phải có `db.method` bằng SQL hoặc STORAGE_RECONCILIATION, `queryId`, `recordKey` và `rowCount`. Không đưa mật khẩu, token hay DSN vào bằng chứng.
+- Kit kiểm tra cả JSON và HTML, kể cả lượt cũ hơn trong lịch sử. Khi đánh giá lại, dùng capture của baseRun và caseHash của lần đo. Không chép lại capture từ bảng kết quả. Hash giúp phát hiện dữ liệu bị đổi sau khi lưu. QC vẫn phải xác nhận tài khoản và nguồn đo độc lập.
+- Với hồ sơ cũ dùng `proof.rawScope`, Kit tiếp tục kiểm tra theo từng phép kiểm khi chưa bật capturePolicy. Khi bật capturePolicy, dùng chung định dạng capture-1 cho cả dự án.

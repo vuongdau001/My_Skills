@@ -1,4 +1,4 @@
-# Bắt đầu với CRM Workflow Kit 4.8.0
+# Bắt đầu với CRM Workflow Kit 4.9.5
 
 Hãy nói mục tiêu bằng ngôn ngữ quen thuộc. AI tự chọn bước tiếp theo. Bạn có thể bắt đầu từ một câu, file, mockup hoặc chức năng đang chạy.
 

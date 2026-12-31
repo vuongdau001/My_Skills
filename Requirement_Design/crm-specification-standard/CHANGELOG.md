@@ -1,3 +1,39 @@
+# CRM Spec Kit 4.9.5
+
+- Đối chiếu phản ví dụ với trường chấm điểm, phát hiện sai phạm vi công thức và quyết định. Giữ nguyên khả năng đọc thiết kế cũ.
+
+# CRM Spec Kit 4.9.4
+
+- Đối chiếu mẫu có kiểu với bốn nhóm lỗi giả định, kiểm độ phủ năm kỹ thuật và hiển thị mẫu làm bằng chứng trong Review Hub. Tách kết quả phân tích tĩnh khỏi kết quả chạy.
+
+# CRM Spec Kit 4.9.3
+
+- Kiểm tra phạm vi bằng chứng, báo cáo độc lập và câu hỏi theo từng phép kiểm. Đối chiếu migration với đúng bản trước. Thêm 60 mẫu hồi quy trên ba miền dữ liệu. Giữ tín hiệu DB/SQL trong văn bản ở mức thông tin.
+
+# CRM Spec Kit 4.9.2
+
+- Hướng dẫn chứng minh độ phủ, thiết kế dữ liệu đối chứng và rà ngược từng phép kiểm. Cảnh báo LAYER_ACTION_MISMATCH khi thiếu bước kiểm chứng API. Giữ nguyên review-2 và lịch sử chạy.
+
+# CRM Spec Kit 4.9.1
+
+Bắt buộc ảnh bằng chứng trực tiếp có khoanh chú thích (`annotated: true`) tại đúng màn hình cho **cả PASS UI lẫn FAIL UI** trên `capture-1` / `run-3`. Cấm tái sử dụng cùng ảnh (`name` hoặc `sha256`) giữa 2 test case khác nhau (các check trong cùng 1 case được phép dùng chung). Kit kiểm tra tồn tại file, `name`, `screen`, `sha256` và giữ tương thích ngược cho các lượt lịch sử đã ghim trong `capturePolicy.legacy`.
+
+# CRM Spec Kit 4.9.0
+
+Thiết kế theo mục tiêu trong review-2. Hiển thị phạm vi, nguồn kỳ vọng, bằng chứng và lịch sử trên Hub v8. Kiểm tra chuỗi thực hiện trước khi chấm.
+
+# CRM Spec Kit 4.8.3
+
+Bổ sung capture-1 cho run-3. Runner ghi quan sát trước khi chấm. Kit đối chiếu vai trò, fixture, đầu vào, kỳ vọng, tầng kiểm và lịch sử khi xuất JSON hoặc HTML. Kết quả cũ chỉ được miễn kiểm capture khi khớp mã và hash đã đăng ký. Hồ sơ không bật capturePolicy tiếp tục dùng cơ chế cũ.
+
+# CRM Spec Kit 4.8.2
+
+Siết kiểm tra chất lượng thiết kế kiểm thử ở `prepare()` và `audit_design_checks()`: bắt sớm lỗi cấu trúc `presentation` kèm số dòng/số cột ngay ở `--format json`, thêm `UNDECLARED_CASE_VARIABLE` (đồng nhất biến `<Var_Name>`), mở rộng `ACCOUNT_PROFILE_MISMATCH` cho đủ vai trò CRM dạng gạch dưới và dấu cách, thêm `QUESTION_META_IN_OBLIGATION` (chặn gắn metadata câu hỏi `E16/C08` vào `obligations[].sources`), cảnh báo `NON_STANDARD_MODEL_TAXONOMY` và `MIXED_CHECKLIST_MODEL`, bổ sung cảnh báo `run-3` khi tầng `DB` chỉ dẫn chứng HTTP/REST API, và hỗ trợ `openStates`/`closedStates` tùy chọn trong `proof.rule` (`formula_oracle`) cho các Capability ngoài Pipeline.
+
+# CRM Spec Kit 4.8.1
+
+Chuẩn hóa nhãn Test Model tiếng Anh theo ISTQB, quy chuẩn viết rõ nghĩa cho Test Model và Test Case, bổ sung luật kiểm tùy chọn ở cấp phép kiểm (`proof.rule`: `required_matrix`, `combinatorial`, `formula_oracle`, `set_relation`) và `audit_design_checks`, đồng thời nâng cấp template Review Hub v8 tách bạch 3 phân vùng cho Test Model, Test Case và Test Result, tự ánh xạ `Lxxx` sang mã `BR/AC/STP` và viết lại toàn bộ nhãn hiển thị cho dễ hiểu.
+
 # CRM Spec Kit 4.8.0
 
 Phát hành chính thức (`review-2`, `run-3`, ràng buộc bằng chứng theo phép kiểm/lượt chạy/môi trường, tách đầu vào/đầu ra, chặn placeholder, `byLayer` nhiều tầng, `lineReview`, và trạng thái xác minh độc lập trên Review Hub v8).

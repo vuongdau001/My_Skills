@@ -13,3 +13,7 @@ Khi xuất HTML, dùng duy nhất `kit.py view --view test --format html` trong 
 Với hồ sơ mới dùng [phạm vi bằng chứng từng phép kiểm](../UPGRADE-4.8.md#phạm-vi-bằng-chứng-từng-phép-kiểm) và run-3. Tách riêng UI, API, dữ liệu lưu và tích hợp khi chúng có thể cho kết luận khác nhau. Giữ lại baseline và các lượt chạy khi dựng lại báo cáo.
 
 Áp dụng [định danh và đối chiếu bằng chứng run-3](../UPGRADE-4.8.md#định-danh-và-đối-chiếu-bằng-chứng-run-3). Xác minh riêng runId, environment, ca và phép kiểm. Không dùng chung khóa cho đầu vào và đầu ra.
+
+Với dự án có `capturePolicy`, áp dụng [thu bằng chứng từ Runner](../UPGRADE-4.8.md#5-thu-bằng-chứng-từ-runner-483). Tách điều kiện chuẩn bị, quan sát gốc và kết quả đối chiếu. Chỉ chấm tự động khi đủ căn cứ. Giữ nguyên mọi lượt lịch sử đã ghim.
+
+Với ca mới, áp dụng [thiết kế theo mục tiêu](../UPGRADE-4.9.md). Kiểm tra mục tiêu, rủi ro, phạm vi, bằng chứng tối thiểu và nghĩa vụ chưa gán trước khi kết luận.
